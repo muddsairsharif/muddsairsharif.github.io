@@ -1216,6 +1216,13 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
         .book-how ol { max-width: 75ch; margin: 0; padding-left: 1.3rem; }
         .book-how li { margin-bottom: 0.3rem; }
         .top-topic .paper-top { align-items: center; }
+
+        #sim-diff { margin: 1.75rem 0 1rem; } #sim-diff[hidden] { display: none; } #sim-diff h3 { margin: 0 0 0.75rem; }
+        #sim-diff table { width: 100%; border-collapse: collapse; font-size: 0.98rem; line-height: 1.5; color: #1b2436; }
+        #sim-diff th, #sim-diff td { padding: 10px 14px; border-bottom: 1px solid #cfd8ea; text-align: left; vertical-align: top; } #sim-diff th { font-weight: 500; }
+        #sim-diff :is(th, td):nth-child(3) { background: #e9f7f0; } #sim-diff tbody th { width: 21%; } #sim-diff tbody td:nth-child(2) { width: 27%; } #sim-diff p { margin: 0.9rem 0 0; font-size: 0.95rem; }
+        @media (max-width: 700px) { #sim-diff table { font-size: 0.9rem; } #sim-diff thead td { display: none; } #sim-diff thead th { width: 50%; } #sim-diff thead tr, #sim-diff tbody tr { display: grid; grid-template-columns: 2fr 3fr; } #sim-diff tbody th { grid-column: 1 / -1; width: auto; border: 0; padding-bottom: 2px; } #sim-diff thead th, #sim-diff td { padding: 8px 10px; } #sim-diff thead :is(th, td), #sim-diff tbody td, #sim-diff tbody td:nth-child(2) { width: auto; } }
+        #sim-live { display: none; } @media (max-width: 700px) { #sim-live:not(:empty) { display: block; min-height: 15.5rem; margin-top: 0.9rem; } #sim-live p { margin: 0 0 0.6rem; padding: 10px 12px; border-radius: 6px; background: #eef1f8; color: #1b2436; line-height: 1.5; } #sim-live p + p { background: #e9f7f0; } }
     </style>
 </head>
 <body data-theme="changing">
@@ -2008,6 +2015,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
                     <div class="item-title"><a href="https://doi.org/10.1007/s10791-026-10639-3" target="_blank" rel="noopener">A context-aware multimodal multi-agent deep reinforcement learning framework for autonomous personalized education</a></div>
                     <div class="item-subtitle">Discover Computing 29, no. 1 (2026): 697</div>
                     <div class="pub-meta"><span class="status status-published">Published</span><span class="cited" data-scholar="2"></span></div>
+                    <p class="sim-link"><a href="#simulations" onclick="openSimulation('edu'); return false;">▶ Run the simulation: click here</a></p>
                     <div class="item-description">Sharif, Muddsair, and Huseyin Seker.</div>
                 </div>
 
@@ -2257,6 +2265,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
                     <div class="item-title"><a href="https://doi.org/10.1007/s10791-026-10639-3" target="_blank" rel="noopener">A context-aware multimodal multi-agent deep reinforcement learning framework for autonomous personalized education</a></div>
                     <div class="item-subtitle">Discover Computing 29, no. 1 (2026): 697</div>
                     <div class="pub-meta"><span class="status status-published">Veröffentlicht</span><span class="cited" data-scholar="2"></span></div>
+                    <p class="sim-link"><a href="#simulations" onclick="openSimulation('edu'); return false;">▶ Simulation starten: hier klicken</a></p>
                     <div class="item-description">Sharif, Muddsair, and Huseyin Seker.</div>
                 </div>
 
@@ -2707,8 +2716,9 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
         <!-- Simulations Tab -->
         <div id="simulations" class="tab-content">
             <h2><span class="lang-en">Project Simulations</span><span class="lang-de" style="display:none;">Projektsimulationen</span></h2>
-            <p class="sim-intro"><span class="lang-en">The first simulation shows autonomous AI agents from my latest publications. The others belong to my projects. Every simulation has two variants.</span><span class="lang-de" style="display:none;">Die erste Simulation zeigt autonome KI-Agenten aus meinen neuesten Veröffentlichungen. Die anderen gehören zu meinen Projekten. Jede Simulation hat zwei Varianten.</span></p>
+            <p class="sim-intro"><span class="lang-en">The first simulation shows how my article on personalised education differs from normal personalised learning. The second shows autonomous AI agents from my latest publications. The others belong to my projects. Every simulation has two variants.</span><span class="lang-de" style="display:none;">Die erste Simulation zeigt, wie sich mein Artikel zur personalisierten Bildung von normalem personalisiertem Lernen unterscheidet. Die zweite zeigt autonome KI-Agenten aus meinen neuesten Veröffentlichungen. Die anderen gehören zu meinen Projekten. Jede Simulation hat zwei Varianten.</span></p>
             <div class="sim-list" role="group" aria-label="Projects">
+                <button type="button" data-sim="edu" data-en="Personalised Education" data-de="Personalisierte Bildung">Personalised Education</button>
                 <button type="button" data-sim="auto" data-en="Autonomous AI Agents" data-de="Autonome KI-Agenten">Autonomous AI Agents</button>
                 <button type="button" data-sim="knight" data-en="KNIGHT" data-de="KNIGHT">KNIGHT</button>
                 <button type="button" data-sim="cama" data-en="Agentic CAMA-DRL" data-de="Agentic CAMA-DRL">Agentic CAMA-DRL</button>
@@ -2726,8 +2736,13 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
                 <div class="sim-head"><h3 id="sim-title"></h3><div id="sim-variants" role="group" aria-label="Variant"><button type="button"></button><button type="button"></button></div></div>
                 <p id="sim-about"></p>
                 <div class="sim-stage"><canvas id="sim-canvas" role="img"></canvas><button type="button" id="sim-start"></button></div>
+                <div id="sim-live"></div>
                 <div class="sim-foot"><dl id="sim-stats"></dl><div class="sim-controls"><button type="button" id="sim-restart"></button><button type="button" id="sim-run"></button></div></div>
                 <p id="sim-done" aria-live="polite"></p>
+            </div>
+            <div id="sim-diff"><h3><span class="lang-en">What is different from normal personalised education?</span><span class="lang-de" style="display:none;">Was ist anders als bei normaler personalisierter Bildung?</span></h3>
+                <table><thead><tr><td></td><th scope="col"><span class="lang-en">Normal (rule-based)</span><span class="lang-de" style="display:none;">Normal (regelbasiert)</span></th><th scope="col"><span class="lang-en">My framework (CA-MA-DRL)</span><span class="lang-de" style="display:none;">Mein Framework (CA-MA-DRL)</span></th></tr></thead><tbody><tr><th scope="row"><span class="lang-en">Data</span><span class="lang-de" style="display:none;">Daten</span></th><td><span class="lang-en">Quiz results only</span><span class="lang-de" style="display:none;">Nur Quiz-Ergebnisse</span></td><td><span class="lang-en">Five sources together: learning platform, files, classroom, lab, and AR/VR where available</span><span class="lang-de" style="display:none;">Fünf Quellen zusammen: Lernplattform, Dateien, Unterricht, Labor und, falls vorhanden, AR/VR</span></td></tr><tr><th scope="row"><span class="lang-en">Question it answers</span><span class="lang-de" style="display:none;">Frage, die beantwortet wird</span></th><td><span class="lang-en">What was the result?</span><span class="lang-de" style="display:none;">Wie war das Ergebnis?</span></td><td><span class="lang-en">Why was the result like this, and what helps now?</span><span class="lang-de" style="display:none;">Warum war das Ergebnis so, und was hilft jetzt?</span></td></tr><tr><th scope="row"><span class="lang-en">Who decides</span><span class="lang-de" style="display:none;">Wer entscheidet</span></th><td><span class="lang-en">One fixed rule</span><span class="lang-de" style="display:none;">Eine feste Regel</span></td><td><span class="lang-en">Two agents together: the student agent chooses the help, the teacher agent chooses the level</span><span class="lang-de" style="display:none;">Zwei Agenten gemeinsam: Der Studierenden-Agent wählt die Hilfe, der Lehrenden-Agent die Stufe</span></td></tr><tr><th scope="row"><span class="lang-en">When it is unsure</span><span class="lang-de" style="display:none;">Bei Unsicherheit</span></th><td><span class="lang-en">The rule is applied anyway</span><span class="lang-de" style="display:none;">Die Regel gilt trotzdem</span></td><td><span class="lang-en">Below 60 % confidence, the human teacher decides</span><span class="lang-de" style="display:none;">Unter 60 % Sicherheit entscheidet die Lehrkraft</span></td></tr><tr><th scope="row"><span class="lang-en">Personal goal</span><span class="lang-de" style="display:none;">Persönliches Ziel</span></th><td><span class="lang-en">Not used</span><span class="lang-de" style="display:none;">Nicht berücksichtigt</span></td><td><span class="lang-en">Part of every decision: the same problem leads to different help for an exam than for a lab project</span><span class="lang-de" style="display:none;">Teil jeder Entscheidung: Dasselbe Problem führt für eine Prüfung zu anderer Hilfe als für ein Laborprojekt</span></td></tr><tr><th scope="row"><span class="lang-en">Method</span><span class="lang-de" style="display:none;">Methode</span></th><td><span class="lang-en">If-then rule</span><span class="lang-de" style="display:none;">Wenn-dann-Regel</span></td><td><span class="lang-en">Each agent has its own DQN and learns from rewards. QMIX joins both values, so the agents decide as a team</span><span class="lang-de" style="display:none;">Jeder Agent hat ein eigenes DQN und lernt aus Belohnungen. QMIX verbindet beide Werte, damit die Agenten als Team entscheiden</span></td></tr><tr><th scope="row"><span class="lang-en">Learning and fairness</span><span class="lang-de" style="display:none;">Lernen und Fairness</span></th><td><span class="lang-en">Rules stay the same</span><span class="lang-de" style="display:none;">Regeln bleiben gleich</span></td><td><span class="lang-en">Agents learn from each result. In the article, an institutional agent also checks fairness</span><span class="lang-de" style="display:none;">Agenten lernen aus jedem Ergebnis. Im Artikel prüft zusätzlich ein Institutions-Agent die Fairness</span></td></tr></tbody></table>
+                <p><span class="lang-en">The article presents the design of the framework and a plan for testing it with students. The article uses a DQN to choose the help. In this simulation, QMIX also joins the two agents. They learn from zero at every start, on simulated students with simple rules that I chose, so the values change slightly and are not study results. Article:</span><span class="lang-de" style="display:none;">Der Artikel stellt den Entwurf des Frameworks und einen Plan für die Erprobung mit Studierenden vor. Der Artikel nutzt ein DQN, um die Hilfe auszuwählen. In dieser Simulation verbindet zusätzlich QMIX die beiden Agenten. Sie lernen bei jedem Start von null an simulierten Personen mit einfachen, von mir gewählten Regeln. Deshalb ändern sich die Werte leicht und sind keine Studienergebnisse. Artikel:</span> <a href="https://doi.org/10.1007/s10791-026-10639-3" target="_blank" rel="noopener">A context-aware multimodal multi-agent deep reinforcement learning framework for autonomous personalized education (Discover Computing, 2026)</a></p>
             </div>
             <p class="sim-note"><span class="lang-en">These are simplified simulations that explain the idea behind each project. The numbers come from the simulation itself and are not research results. Smart2Charge uses assumed prices: €0.08 per kWh for solar and wind power, and €0.17 to €0.43 for grid power.</span><span class="lang-de" style="display:none;">Dies sind vereinfachte Simulationen, die die Idee hinter jedem Projekt erklären. Die Zahlen stammen aus der Simulation selbst und sind keine Forschungsergebnisse. Smart2Charge rechnet mit angenommenen Preisen: 0,08 € pro kWh für Solar- und Windstrom und 0,17 bis 0,43 € für Netzstrom.</span></p>
             <div class="lang-section lang-en active">
@@ -3798,8 +3813,140 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
   const dot = (a, b, p, color, r = 6) => circ(mix(a[0], b[0], p), mix(a[1], b[1], p), r, color);
   const person = (x, y, r, ring, bg) => { circ(x, y, r, bg, ring, 4); circ(x, y - r * .3, r * .28, '#fff'); c.beginPath(); c.arc(x, y + r * .55, r * .5, Math.PI, 0); c.fillStyle = '#fff'; c.fill(); };
 
+  // ---------- small DQN agents with a QMIX mixer; they really learn in the browser ----------
+  // state (14): signals of 6 situations, knowledge, practice, well-being, learning speed, 3 goals, lesson
+  const QM = (() => {
+    const NS = 14, NH = 24, NA = [5, 3], E = 8, LEN = 4, GAMMA = .9;
+    const GOAL = [[.7, .1, .2], [.2, .65, .15], [.15, .1, .75]];                                // weights of knowledge, practice, well-being
+    const BASE = [[0, 0, .24], [.3, .04, 0], [.08, .32, 0], [.13, .25, .05], [.03, 0, .2]];     // break, example, lab practice, project, talk
+    const FIT = [[.4, 1, .4, .2, .5], [.3, .5, .5, .6, 1], [1, .3, .3, .2, .6], [.3, .75, 1, .3, .4], [1, .5, .3, .2, .5], [.3, .15, .6, 1, .6]];
+    const ideal = (cause, fast) => [0, 1, 0, 1, 0, 2][cause] + (fast && (cause === 1 || cause === 3) ? 1 : 0);
+    const score = (x, g) => x.k * GOAL[g][0] + x.p * GOAL[g][1] + x.w * GOAL[g][2];
+    // what one lesson does to the student: help h, level l, true cause
+    const act = (x, h, l, cause) => {
+      const f = FIT[cause][h], d = Math.abs(l - ideal(cause, x.fast)), q = f * [1, .6, .3][d] * (x.fast ? 1.15 : .9) * (.35 + .75 * x.w) * [.85, 1, 1.15][l], b = BASE[h];
+      return { k: clamp(x.k + b[0] * q), p: clamp(x.p + b[1] * q), w: clamp(x.w + b[2] * f - .13 * (1 - f) - (l > ideal(cause, x.fast) ? .07 : 0)), fast: x.fast };
+    };
+    const rule = (x, cause) => { const low = x.k < .6, f = Math.max(.35, FIT[cause][1] * .8), q = f * [1, .6, .3][Math.abs((low ? 1 : 2) - ideal(cause, x.fast))] * (x.fast ? 1.15 : .9) * (.35 + .75 * x.w); return { k: clamp(x.k + .3 * q), p: clamp(x.p + .12 * q), w: clamp(x.w - .06 * (1 - f)), fast: x.fast }; };
+    const state = (x, sig, g, n) => { const s = new Float64Array(NS); for (let i = 0; i < 6; i++) s[i] = sig[i]; s[6] = x.k; s[7] = x.p; s[8] = x.w; s[9] = x.fast ? 1 : 0; s[10 + g] = 1; s[13] = n / LEN; return s; };
+    const signals = (a, b) => { const s = [0, 0, 0, 0, 0, 0]; if (b === undefined) s[a] = 1; else { s[a] = .48; s[b] = .42; } return s; };
+    return seed => {
+      let z = seed >>> 0; const R = () => { z = z + 0x6D2B79F5 | 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+      // all weights in one array: two agents (state, hidden layer, actions) and the mixer (weights made from the state)
+      const at = []; let N = 0; const add = n => { const o = N; N += n; return o; };
+      for (const n of NA) at.push([add(NH * (NS + 1)), add(n * (NH + 1)), n]);
+      const W1 = add(E * 2 * (NS + 1)), B1 = add(E * (NS + 1)), W2 = add(E * (NS + 1)), V = add(NS + 1);
+      const W = new Float64Array(N), G = new Float64Array(N), M1 = new Float64Array(N), M2 = new Float64Array(N); for (let i = 0; i < N; i++) W[i] = (R() - .5) * .5; for (const a of at) for (let i = 0; i < NH * (NS + 1); i++) W[a[0] + i] *= 1.6; let T = W.slice(), step = 0;
+      const lin = (w, o, s, row) => { let v = w[o + row * (NS + 1) + NS]; const q = o + row * (NS + 1); for (let i = 0; i < NS; i++) v += w[q + i] * s[i]; return v; };
+      const agent = (w, a, s) => { const [o, u, n] = at[a], h = new Float64Array(NH), q = new Float64Array(n); for (let j = 0; j < NH; j++) h[j] = Math.max(0, lin(w, o, s, j)); for (let k = 0; k < n; k++) { let v = w[u + k * (NH + 1) + NH]; for (let j = 0; j < NH; j++) v += w[u + k * (NH + 1) + j] * h[j]; q[k] = v; } return { h, q }; };
+      // QMIX: weights are absolute values, so a better value of one agent never lowers the joint value
+      const mixer = (w, s, a, b) => { let y = lin(w, V, s, 0); const m = []; for (let e = 0; e < E; e++) { const u = lin(w, W1, s, e * 2), v = lin(w, W1, s, e * 2 + 1), o = lin(w, W2, s, e), x = Math.abs(u) * a + Math.abs(v) * b + lin(w, B1, s, e), r = x > 0 ? x : .2 * x; m.push([u, v, o, x, r]); y += Math.abs(o) * r; } return { y, m }; };
+      const best = q => { let k = 0; for (let i = 1; i < q.length; i++) if (q[i] > q[k]) k = i; return k; };
+      const D = []; let d = 0, x, g, n, cause, sig, s, start, done = 0, avg = null, curve = [], ruleAvg = 0;
+      const next = () => { const list = x.fast ? [5, 5, 1, 4, 3, 0, 2] : [2, 2, 0, 3, 3, 1, 4]; cause = x.w < .3 && R() < .5 ? 2 : list[Math.floor(R() * list.length)]; if (R() < .15) { let o = Math.floor(R() * 6); if (o === cause) o = (o + 1) % 6; sig = R() < .5 ? signals(cause, o) : signals(o, cause); } else sig = signals(cause); };
+      const fresh = () => { x = { k: .15 + R() * .4, p: .1 + R() * .4, w: .35 + R() * .4, fast: R() < .5 }; g = Math.floor(R() * 3); n = 0; next(); s = state(x, sig, g, 0); start = score(x, g); };
+      { let q = 0; for (let i = 0; i < 600; i++) { fresh(); while (n < LEN) { x = rule(x, cause); n++; next(); } q += score(x, g) - start; } ruleAvg = q / 600; } fresh();
+      const learn = () => {
+        G.fill(0); const B = 24;
+        for (let c0 = 0; c0 < B; c0++) {
+          const e = D[Math.floor(R() * D.length)], A = agent(W, 0, e.s), C = agent(W, 1, e.s), qa = A.q[e.a], qb = C.q[e.b], X = mixer(W, e.s, qa, qb);
+          let y = e.r; if (!e.end) { const a = agent(T, 0, e.t), b = agent(T, 1, e.t); y += GAMMA * mixer(T, e.t, a.q[best(a.q)], b.q[best(b.q)]).y; }
+          const err = clamp(X.y - y, -1, 1) / B, inp = (o, row, v) => { const q = o + row * (NS + 1); for (let i = 0; i < NS; i++) G[q + i] += v * e.s[i]; G[q + NS] += v; };
+          let ga = 0, gb = 0; inp(V, 0, err); X.m.forEach(([u, v, o, h, r], k) => { inp(W2, k, err * Math.sign(o) * r); const p = err * Math.abs(o) * (h > 0 ? 1 : .2); inp(B1, k, p); inp(W1, k * 2, p * Math.sign(u) * qa); inp(W1, k * 2 + 1, p * Math.sign(v) * qb); ga += p * Math.abs(u); gb += p * Math.abs(v); });
+          [[A, e.a, ga], [C, e.b, gb]].forEach(([net, k, v], i) => { const [o, u] = at[i], q = u + k * (NH + 1); for (let j = 0; j < NH; j++) { G[q + j] += v * net.h[j]; if (net.h[j] > 0) inp(o, j, v * W[q + j]); } G[q + NH] += v; });
+        }
+        step++; const c1 = 1 - Math.pow(.9, step), c2 = 1 - Math.pow(.999, step), lr = .004; for (let i = 0; i < N; i++) { M1[i] = .9 * M1[i] + .1 * G[i]; M2[i] = .999 * M2[i] + .001 * G[i] * G[i]; W[i] -= lr * (M1[i] / c1) / (Math.sqrt(M2[i] / c2) + 1e-8); }
+        if (step % 100 === 0) T = W.slice();
+      };
+      return {
+        get done() { return done; }, get steps() { return step; }, get curve() { return curve; }, ruleAvg, state, signals, act, rule, score, ideal, FIT,
+        // one lesson with a simulated student, then one learning step
+        train(total) {
+          const eps = Math.max(.05, 1 - done / (total * .6)), a = R() < eps ? Math.floor(R() * 5) : best(agent(W, 0, s).q), b = R() < eps ? Math.floor(R() * 3) : best(agent(W, 1, s).q), o = score(x, g); x = act(x, a, b, cause); n++; const end = n >= LEN; next(); const t = state(x, sig, g, n);
+          D[d++ % 6000] = { s, a, b, r: (score(x, g) - o - .004) * 5, t, end }; s = t; if (end) { done++; const v = score(x, g) - start; avg = avg === null ? v : avg + (v - avg) * .03; if (done % 10 === 0) curve.push(avg); fresh(); } if (D.length > 200) learn();
+        },
+        choose(s) { const a = agent(W, 0, s).q, b = agent(W, 1, s).q, i = best(a), j = best(b); return { a: i, b: j, qa: a, qb: b, q: mixer(W, s, a[i], b[j]).y / 5 }; }
+      };
+    };
+  })();
+
   // ---------- the simulations ----------
   const S = {};
+
+  // The same student twice: rule-based personalisation (quiz only) next to the framework from the article in Discover Computing (2026).
+  // First the DQN agents and QMIX learn on simulated students, then they support one student with a personal goal.
+  S.edu = { bg: '#1d2440', TOTAL: 900, variants: [['Needs support, goal: exam', 'Braucht Hilfe, Ziel: Prüfung'], ['Learns fast, goal: lab project', 'Lernt schnell, Ziel: Laborprojekt']],
+    about: ['Two agents learn live in your browser, then help one student. They read the context (five data sources), the person (knowledge, practice, well-being) and the personal goal. Each agent uses a DQN, and QMIX joins their two values into one decision. Normal personalisation sees only the quiz result and follows a fixed rule.', 'Zwei Agenten lernen live in Ihrem Browser und helfen dann einer Person. Sie lesen den Kontext (fünf Datenquellen), die Person (Wissen, Praxis, Wohlbefinden) und das persönliche Ziel. Jeder Agent nutzt ein DQN, und QMIX verbindet ihre zwei Werte zu einer Entscheidung. Normale Personalisierung sieht nur das Quiz-Ergebnis und folgt einer festen Regel.'],
+    WHY: [['basics are missing', 'Grundlagen fehlen'], ['files hardly opened', 'Dateien kaum geöffnet'], ['tired in class', 'müde im Unterricht'], ['one lab step fails', 'ein Laborschritt misslingt'], ['too long in virtual reality', 'zu lange in Virtual Reality'], ['bored in class', 'gelangweilt im Unterricht']], SRC: [0, 1, 2, 3, 4, 2],
+    HELP: [['short break', 'kurze Pause'], ['worked example', 'Musterlösung'], ['lab practice', 'Laborübung'], ['project task', 'Projektaufgabe'], ['personal talk', 'persönliches Gespräch']], LEVEL: [['easier', 'leichter'], ['same level', 'gleiche Stufe'], ['harder', 'schwerer']], GOALS: [['pass the exam', 'Prüfung bestehen'], ['lab project', 'Laborprojekt'], ['well-being', 'Wohlbefinden']],
+    CASES: [{ x: { k: .3, p: .25, w: .4, fast: false }, g: 0, plan: [[2], [3], [1, 0], [0]] }, { x: { k: .45, p: .2, w: .5, fast: true }, g: 1, plan: [[5], [3], [1, 5], [4]] }],
+    init(v) { const C = this.CASES[v]; return { v, t: 0, k: 0, C, net: QM(Math.floor(Math.random() * 1e9)), train: true, a: C.x, b: C.x, human: 0, flash: 0 }; },
+    plan(s) {
+      const c0 = s.C.plan[s.k], N = s.net, g = s.C.g, o = N.choose(N.state(s.b, N.signals(...c0), g, s.k)); s.o = o; s.pick = [o.a, o.b]; s.unsure = c0.length > 1;
+      if (s.unsure) { let top = -9; for (let h = 0; h < 5; h++) for (let l = 0; l < 3; l++) { const r = N.score(N.act(s.b, h, l, c0[0]), g); if (r > top) { top = r; s.pick = [h, l]; } } }  // the teacher knows the student and finds the true reason
+      s.nb = N.act(s.b, ...s.pick, c0[0]); s.na = N.rule(s.a, c0[0]); s.low = s.a.k < .6;
+    },
+    step(s, dt) {
+      s.t += dt;
+      if (s.train) {
+        for (let i = 0; i < 8 && s.net.done < this.TOTAL; i++) s.net.train(this.TOTAL);
+        if (s.net.done >= this.TOTAL) { s.hold = (s.hold || 0) + dt; if (s.hold > 1.6) { s.train = false; s.t = 0; this.plan(s); } } return false;
+      }
+      if (s.over) { s.over += dt; return s.over > 2; }
+      if (s.t > 3.1 && s.unsure && !s.asked) { s.asked = 1; s.human++; }
+      if (s.t > 5.8) { s.a = s.na; s.b = s.nb; s.k++; s.t = 0; s.asked = 0; if (s.k >= 4) { s.over = .01; s.alt = [0, 1].map(g => s.net.choose(s.net.state(this.CASES[0].x, s.net.signals(3), g, 1))); } else this.plan(s); }
+      return false;
+    },
+    goal(s, side) { const g = s.C.g, N = s.net, p = s.train || s.over ? 0 : ease(clamp((s.t - 4.6) / 1)), A = N.score(s[side], g); return p ? mix(A, N.score(s['n' + side], g), p) : A; },
+    say(s, pick) { return L(this.HELP[pick[0]]) + ', ' + L(this.LEVEL[pick[1]]); },
+    lines(s) {   // text of both sides: [text, colour]
+      const g = '#5ee0a0', y = '#ffd166', b = '#6fd3ff', p = '#ff9ec4', dim = '#a3aed6', t = s.t;
+      if (s.train) return [[[['A fixed rule does not learn.', 'Eine feste Regel lernt nicht.'], dim]], []];
+      if (s.over) return [[[['Reason and goal were not used.', 'Grund und Ziel blieben ungenutzt.'], dim]], [[s.alt[0].a === s.alt[1].a && s.alt[0].b === s.alt[1].b ? ['If one lab step fails:', 'Misslingt ein Laborschritt:'] : ['Same problem (lab step fails), other goal:', 'Gleiches Problem (Laborschritt), anderes Ziel:'], y], ...s.alt.map((o, i) => [L(['Goal ', 'Ziel ']) + L([['exam: ', 'Prüfung: '], ['lab project: ', 'Laborprojekt: ']][i]) + this.say(s, [o.a, o.b]), i ? g : b])]];
+      const l = [[L(['Quiz ', 'Quiz ']) + Math.round(s.a.k * 100) + ' %: ' + L(s.low ? ['below 60 %', 'unter 60 %'] : ['60 % or more', '60 % oder mehr']), '#fff']], r = [], c0 = s.C.plan[s.k];
+      if (t > 1.3) l.push([s.low ? ['Rule: repeat the lesson', 'Regel: Lektion wiederholen'] : ['Rule: next lesson', 'Regel: nächste Lektion'], '#fff']); if (t > 2.4) l.push([['Reason and goal: not used', 'Grund und Ziel: ungenutzt'], dim]);
+      if (t > 1.1) r.push([L(['Context: ', 'Kontext: ']) + (s.unsure ? L(['unclear, only 48 % sure', 'unklar, nur 48 % sicher']) : L(this.WHY[c0[0]])), y]);
+      if (t > 2) r.push([L(['Agents (DQN): ', 'Agenten (DQN): ']) + this.say(s, [s.o.a, s.o.b]), b]);
+      if (t > 3.2) r.push(s.unsure ? [L(s.pick[0] === s.o.a && s.pick[1] === s.o.b ? ['Teacher agrees: ', 'Lehrkraft stimmt zu: '] : ['Teacher changes it: ', 'Lehrkraft ändert: ']) + this.say(s, s.pick), p] : [L(['QMIX: joint value ', 'QMIX: gemeinsamer Wert ']) + (s.o.q >= 0 ? '+' : '−') + Math.abs(s.o.q).toFixed(2).replace('.', L(['.', ','])) + ' ✓', g]);
+      return [l, r];
+    },
+    live(s) { const n = this.lines(s), j = q => q.map(x => L(x[0])).join(/[.:]$/.test('') ? ' ' : '. ').replace(/\.\. /g, '. ').replace(/:\. /g, ': '); return [L(['Normal: ', 'Normal: ']) + j(n[0]), 'Framework: ' + (s.train ? L(['the agents are learning on simulated students.', 'Die Agenten lernen an simulierten Personen.']) : j(n[1]) || '…')]; },
+    face(x, y, r, mood, ring) { circ(x, y, r, '#2b3560', ring, 4); circ(x - r * .35, y - r * .2, r * .11, '#fff'); circ(x + r * .35, y - r * .2, r * .11, '#fff'); const h = clamp((mood - .45) * 1.6, -.5, .5) * r * .9; c.beginPath(); c.moveTo(x - r * .42, y + r * .38 - h / 2); c.quadraticCurveTo(x, y + r * .38 + h, x + r * .42, y + r * .38 - h / 2); c.strokeStyle = '#fff'; c.lineWidth = 3.5; c.lineCap = 'round'; c.stroke(); },
+    draw(s) {
+      const t = s.train ? 0 : s.over ? 9 : s.t, g = '#5ee0a0', y = '#ffd166', b = '#6fd3ff', p = '#ff9ec4', off = '#3f6d88', c0 = s.C.plan[Math.min(s.k, 3)], hot = s.train ? (s.net.done % 5) : this.SRC[c0[0]], hot2 = s.train || c0.length < 2 ? -1 : this.SRC[c0[1]], quiz = s.train ? '' : ' ' + Math.round(s.a.k * 100) + ' %';
+      const N = [['Quiz', 'Quiz'], ['Files', 'Dateien'], ['Classroom', 'Unterricht'], ['Lab', 'Labor'], ['AR/VR', 'AR/VR']], Y = i => 52 + i * 38, go = (q, a) => clamp((t - q) / a);
+      rect(10, 8, 338, 384, '#262f55', 10); rect(360, 8, 530, 384, '#203a52', 10, g, 2);
+      text(26, 35, ['Normal personalisation', 'Normale Personalisierung'], 19, '#fff', 'left', 500); text(376, 35, ['My framework', 'Mein Framework'], 19, g, 'left', 500); text(876, 35, s.train ? ['1. The agents learn', '1. Die Agenten lernen'] : L(['2. Personal goal: ', '2. Eigenes Ziel: ']) + L(this.GOALS[s.C.g]), 17, y, 'right', 500);
+      const chip = (x, i, on, h) => { rect(x, Y(i), 112, 31, on ? (h ? y : '#3b6c8c') : 'transparent', 6, on ? null : '#4a5583', 1.5); text(x + 56, Y(i) + 21, i ? N[i] : 'Quiz' + (x < 200 ? quiz : s.train ? '' : ' ' + Math.round(s.b.k * 100) + ' %'), 16, on ? (h ? '#1d2440' : '#fff') : '#7a86b3', 'center', on ? 500 : 400); };
+      for (let i = 0; i < 5; i++) { chip(26, i, i === 0, false); chip(376, i, true, (i === hot || i === hot2) && (s.train || t > 1.1)); }
+      // left: one source and one fixed rule
+      line([[138, 67], [188, 130]], '#5c689a', 2); line([[232, 145], [262, 145]], '#5c689a', 2); if (!s.train && t < 1.1) dot([138, 67], [188, 130], ease(go(0, 1.1)), '#fff');
+      rect(176, 116, 58, 58, '#39457a', 8, t > 1.1 && t < 4.5 ? '#fff' : '#5c689a', 3); text(205, 152, ['Rule', 'Regel'], 17, '#fff', 'center', 500); this.face(302, 145, 34, s.a.w, '#8f9bc4'); if (t > 4.2 && t < 5) dot([234, 145], [268, 145], ease(go(4.2, .8)), '#fff');
+      // right: two DQN agents, QMIX and the teacher
+      const A = [570, 100], T = [700, 100], Q = [635, 214], F = [830, 112], H = [770, 206];
+      for (let i = 0; i < 5; i++) { line([[488, Y(i) + 15], [A[0] - 30, A[1]]], off, 2); if (s.train ? i === hot : t < 1.1) dot([488, Y(i) + 15], [A[0] - 30, A[1]], s.train ? (s.t * 5) % 1 : ease(go(0, 1.1)), i === hot ? y : '#fff', 5); }
+      const busy = s.train || (t > 1.1 && t < 4.4), o = s.train ? null : s.o, qs = o && t > 1.5 ? [o.qa, o.qb] : null;
+      line([[A[0] + 28, A[1]], [T[0] - 28, T[1]]], busy ? '#7fb2cf' : off, 2, [3, 8]);
+      [[A, b, 0, 5], [T, y, 1, 3]].forEach(([q, col, k, n]) => {
+        line([[q[0], 172], [Q[0] + (k ? 26 : -26), Q[1] - 17]], busy ? col : off, busy ? 3 : 2); if (s.train || (t > 2.4 && t < 3.2)) dot([q[0], 172], [Q[0] + (k ? 26 : -26), Q[1] - 17], s.train ? (s.t * 3 + k * .5) % 1 : go(2.4, .8), '#fff', 5);
+        circ(q[0], q[1], 28, '#2a4f6e', col, 4); text(q[0], q[1] + 6, 'DQN', 16, '#fff', 'center', 500);
+        const lo = qs ? Math.min(...qs[k]) : 0, hi = qs ? Math.max(...qs[k]) : 1; for (let i = 0; i < n; i++) { const w = 13, x = q[0] - (n * (w + 4) - 4) / 2 + i * (w + 4), z = qs ? (qs[k][i] - lo) / (hi - lo || 1) : s.train ? .5 + .45 * Math.sin(s.t * 9 + i * 2.1 + k) : 0, m = 4 + 24 * z; rect(x, 168 - m, w, m, qs && z === 1 ? col : '#5d86a3', 2); }
+      });
+      text(A[0], 62, ['Student agent', 'Studi-Agent'], 16, b, 'center', 500); text(T[0], 62, ['Teacher agent', 'Lehr-Agent'], 16, y, 'center', 500);
+      const hum = !s.train && s.unsure && t > 3 && t < 4.8; rect(Q[0] - 46, Q[1] - 17, 92, 34, '#2a4f6e', 8, busy ? g : off, 3); text(Q[0], Q[1] + 6, 'QMIX', 17, '#fff', 'center', 500);
+      line([[Q[0] + 46, Q[1] - 2], [H[0] - 20, H[1]]], hum ? p : off, hum ? 4 : 2, hum ? [] : [3, 8]); person(H[0], H[1], 19, hum ? p : '#5d86a3', '#203a52'); text(H[0] + 28, H[1] + 6, ['Teacher', 'Lehrkraft'], 16, hum ? p : '#b9d3e4', 'left', 500);
+      line([[Q[0] + 46, Q[1] - 12], [F[0] - 34, F[1] + 20]], off, 2); if (t > 4.2 && t < 5) hum ? dot([H[0], H[1] - 20], [F[0] - 10, F[1] + 38], ease(go(4.2, .8)), p) : dot([Q[0] + 46, Q[1] - 12], [F[0] - 34, F[1] + 20], ease(go(4.2, .8)), g); this.face(F[0], F[1], 38, s.b.w, g);
+      // what each side does, or how the agents learn
+      rect(20, 252, 318, 92, '#1a2142', 7); rect(370, 252, 510, 92, '#142a3d', 7); const R = this.lines(s); R[0].forEach((q, i) => text(32, 276 + i * 28, q[0], 17, q[1], 'left', 500)); R[1].forEach((q, i) => text(382, 276 + i * 28, q[0], 17, q[1], 'left', 500));
+      if (s.train) {
+        const C = s.net.curve, X = i => 384 + i / (this.TOTAL / 10 - 1) * 330, Z = v => 330 - clamp((v + .12) / .5) * 66; line([[384, Z(s.net.ruleAvg)], [714, Z(s.net.ruleAvg)]], '#a3aed6', 2, [4, 7]); if (C.length > 1) line(C.map((v, i) => [X(i), Z(v)]), g, 4);
+        text(728, Math.min(Z(C.length ? C[C.length - 1] : -.1), Z(s.net.ruleAvg) - 22) + 6, ['DQN + QMIX', 'DQN + QMIX'], 16, g, 'left', 500); text(728, Z(s.net.ruleAvg) + 6, ['Fixed rule', 'Feste Regel'], 16, '#a3aed6', 'left', 500);
+        text(376, 372, ['Simulated students', 'Simulierte Personen'], 17, '#fff', 'left'); gauge(548, 360, 240, s.net.done / this.TOTAL, y); text(878, 372, s.net.done + ' / ' + this.TOTAL, 17, '#fff', 'right', 500);
+      } else {
+        const a = this.goal(s, 'a'), q = this.goal(s, 'b'); text(26, 372, ['Goal', 'Ziel'], 17, '#fff', 'left'); gauge(78, 360, 200, a, '#8f9bc4'); text(334, 372, pc(a), 17, '#fff', 'right', 500); text(376, 372, ['Goal', 'Ziel'], 17, '#fff', 'left'); gauge(428, 360, 388, q, g); text(878, 372, pc(q), 17, '#fff', 'right', 500);
+      }
+    },
+    stats(s) { return [[['Learned on simulated students', 'Gelernt an simulierten Personen'], s.net.done], [['Goal reached: normal / framework', 'Ziel erreicht: normal / Framework'], s.train ? '…' : pc(this.goal(s, 'a')) + ' / ' + pc(this.goal(s, 'b'))], [['Cases decided by the teacher', 'Von der Lehrkraft entschieden'], s.human]]; } };
 
   // Autonomous agents: a planner and three specialist agents work in a loop; a person approves critical steps
   S.auto = { bg: '#14233f', variants: [['Smart2Charge charging park', 'Smart2Charge-Ladepark'], ['Personalised learning', 'Personalisiertes Lernen']],
@@ -4143,17 +4290,18 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
     stats: s => [[['Search steps', 'Suchschritte'], s.n + ' / 60'], [['Best edge share', 'Bester Edge-Anteil'], pc(s.gx)], [['Tasks edge / cloud', 'Aufgaben Edge / Cloud'], s.edge + ' / ' + s.cloud]] };
 
   // ---------- player ----------
-  let id = 'auto', v = 0, s = null, mode = 'ready', last = 0, looping = false;
+  let id = 'edu', v = 0, s = null, mode = 'ready', last = 0, looping = false;
   function size() { const w = canvas.clientWidth; if (!w) return; const d = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(w * d); canvas.height = Math.round(w * d * 4 / 9); paint(); }
   function paint() {
     if (!s || !canvas.width) return; const k = canvas.width / 900, sim = S[id];
     c.setTransform(k, 0, 0, k, 0, 0); c.fillStyle = sim.bg; c.fillRect(0, 0, 900, 400); sim.draw(s);
+    const said = sim.live ? sim.live(s) : [], live = $('sim-live'); if (live.dataset.t !== said.join('|')) { live.dataset.t = said.join('|'); live.replaceChildren(...said.map(q => { const o = document.createElement('p'); o.textContent = q; return o; })); }
     const rows = sim.stats(s); $('sim-stats').replaceChildren(...rows.map(([n, x]) => { const box = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = L(n); dd.textContent = x; box.append(dt, dd); return box; }));
   }
   function words() {
     const sim = S[id], chip = document.querySelector('[data-sim="' + id + '"]');
     document.querySelectorAll('[data-sim]').forEach(b => { b.classList.toggle('active', b === chip); b.setAttribute('aria-pressed', b === chip); b.textContent = L([b.dataset.en, b.dataset.de]); });
-    $('sim-title').textContent = L([chip.dataset.en, chip.dataset.de]); $('sim-about').textContent = L(sim.about); canvas.setAttribute('aria-label', L(sim.about));
+    $('sim-title').textContent = L([chip.dataset.en, chip.dataset.de]); $('sim-about').textContent = L(sim.about); $('sim-diff').hidden = id !== 'edu'; canvas.setAttribute('aria-label', L(sim.about));
     [...$('sim-variants').children].forEach((b, i) => { b.textContent = L(sim.variants[i]); b.classList.toggle('active', i === v); b.setAttribute('aria-pressed', i === v); });
     $('sim-run').textContent = L({ ready: ['▶ Start simulation', '▶ Simulation starten'], run: ['❚❚ Pause', '❚❚ Pause'], pause: ['▶ Continue', '▶ Fortsetzen'], done: ['↻ Run again', '↻ Noch einmal'] }[mode]);
     $('sim-start').hidden = mode !== 'ready'; $('sim-start').textContent = L(['▶ Start simulation', '▶ Simulation starten']); $('sim-restart').textContent = L(['↻ Restart', '↻ Neu starten']); $('sim-restart').hidden = mode === 'ready' || mode === 'done'; $('sim-done').textContent = mode === 'done' ? L(['Simulation finished. Try the other variant.', 'Simulation beendet. Probieren Sie die andere Variante.']) : '';
@@ -4389,7 +4537,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
 
   // ---- Bookings: change these settings to update the calendar and the assistant ----
   const BOOKING = {
-    // Everything is free until prices are announced. Nothing is booked until it is confirmed by email.
+    // Nothing is booked until it is confirmed by email.
     // weekday (1 = Monday ... 7 = Sunday): from, to
     students: { 2: ['17:00', '18:15'], 4: ['17:00', '18:15'] },
     others: { 1: ['09:00', '17:00'], 2: ['09:00', '17:00'], 3: ['09:00', '17:00'], 4: ['09:00', '17:00'], 5: ['09:00', '17:00'] },   // universities, companies, guests
@@ -4512,7 +4660,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
     const first = kind === 'student' && !askedFirst;
     $('b-go').disabled = !time && !first;
     $('b-go').textContent = first ? ['Ask the assistant first', 'Zuerst den Assistenten fragen'][de()] : ['Reserve with the assistant', 'Mit dem Assistenten reservieren'][de()];
-    $('book-open').textContent = (kind === 'student' ? ['Normal questions: the assistant answers them free of charge, so please ask it first. For more, reserve a one-to-one session.', 'Normale Fragen beantwortet der Assistent kostenlos, fragen Sie ihn deshalb bitte zuerst. Für mehr reservieren Sie ein Einzelgespräch.'] : ['The assistant takes your reservation.', 'Der Assistent nimmt Ihre Reservierung auf.'])[de()] + [' Nothing is booked until I confirm it by email.', ' Nichts ist gebucht, bis ich es per E-Mail bestätige.'][de()];
+    $('book-open').textContent = (kind === 'student' ? ['Normal questions: please ask the assistant first. For more, reserve a one-to-one session.', 'Normale Fragen stellen Sie bitte zuerst dem Assistenten. Für mehr reservieren Sie ein Einzelgespräch.'] : ['The assistant takes your reservation.', 'Der Assistent nimmt Ihre Reservierung auf.'])[de()] + [' Nothing is booked until I confirm it by email.', ' Nichts ist gebucht, bis ich es per E-Mail bestätige.'][de()];
   }
   function choose(k, t) {
     day = k; time = t; shown = monthOf(k); calendar();
@@ -4584,6 +4732,8 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
     ["who about muddsair sharif profile wer uber person vorstellen background yourself","Dr. Muddsair Sharif is an applied AI researcher and digital transformation consultant in Germany. He works on deep reinforcement learning and multi-agent systems.","Dr. Muddsair Sharif ist Forscher für angewandte KI und Berater für digitale Transformation in Deutschland. Er arbeitet an Deep Reinforcement Learning und Multi-Agenten-Systemen.","experience"],
     ["research forsch interest drl multi agent agentic focus schwerpunkt","His research is on context-aware multi-agent systems and deep reinforcement learning, mainly for EV charging, delivery and personalised education.","Er forscht zu kontextbewussten Multi-Agenten-Systemen und Deep Reinforcement Learning, vor allem für das Laden von E-Fahrzeugen, Lieferverkehr und personalisierte Bildung.","projects"],
     ["project projekt","The website shows 11 projects, for example KNIGHT for education, Smart2Charge for EV charging and Agentic CAMA-DRL for delivery fleets.","Die Website zeigt 11 Projekte, zum Beispiel KNIGHT für Bildung, Smart2Charge für das Laden von E-Fahrzeugen und Agentic CAMA-DRL für Lieferflotten.","projects"],
+    ["qmix mixing","QMIX lets several agents learn as a team. Each agent has its own DQN, and QMIX joins their values into one joint value. If one agent finds a better action, the joint value never falls. The first simulation shows it with two agents that support a student.","Mit QMIX lernen mehrere Agenten als Team. Jeder Agent hat ein eigenes DQN, und QMIX verbindet ihre Werte zu einem gemeinsamen Wert. Findet ein Agent eine bessere Aktion, sinkt der gemeinsame Wert nie. Die erste Simulation zeigt das mit zwei Agenten, die eine Person beim Lernen unterstützen.","simulations"],
+    ["personalised personalized personalisiert personalisierte bildung education","Normal personalised learning looks at quiz results and follows a fixed rule. The framework by Dr. Sharif (CA-MA-DRL) combines five data sources to find the reason behind a result. A student agent proposes help, a teacher agent checks it, and the human teacher decides when they are unsure. The first simulation shows the difference.","Normales personalisiertes Lernen betrachtet Quiz-Ergebnisse und folgt einer festen Regel. Das Framework von Dr. Sharif (CA-MA-DRL) verbindet fünf Datenquellen, um den Grund für ein Ergebnis zu finden. Ein Studierenden-Agent schlägt Hilfe vor, ein Lehrenden-Agent prüft sie, und bei Unsicherheit entscheidet die Lehrkraft. Die erste Simulation zeigt den Unterschied.","simulations"],
     ["simulation simulat demo animation","Every project has a short interactive simulation with two variants. Choose one and press start.","Jedes Projekt hat eine kurze interaktive Simulation mit zwei Varianten. Wählen Sie eine aus und starten Sie sie.","simulations"],
     ["publication publi paper article artikel journal konferenzbeitrag veroffentlich citation zitat scholar scopus index doi","He has published 8 journal and 17 conference papers. The Publications tab shows their status, links and citations.","Er hat 8 Zeitschriften- und 17 Konferenzbeiträge. Der Bereich Publikationen zeigt Status, Links und Zitationen.","publications"],
     ["phd doctor doktor promotion education study studied degree master bachelor bildung abschluss studiert studium","He holds a PhD in Computing from Birmingham City University (2025) and an MSc from Linnaeus University in Sweden, and completed post-doctoral research in 2026.","Er hat einen PhD in Computing der Birmingham City University (2025) und einen MSc der Linnaeus University in Schweden. 2026 schloss er seine Post-Doc-Forschung ab.","education"],
@@ -4593,7 +4743,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
     ["teach course lecture lehre kurs vorlesung unterricht modul","He teaches machine learning, reinforcement learning, distributed computing, IoT, DevOps, high-performance computing and digital maturity assessment.","Er lehrt maschinelles Lernen, Reinforcement Learning, verteiltes Rechnen, IoT, DevOps, Hochleistungsrechnen und digitale Reifegradbewertung.","teaching"],
     ["talk workshop guest vortrag gastvortrag university universitat hochschule invite einlad speaker seminar","Dr. Sharif gives talks and workshops of 45 minutes to 3 hours at universities, online or on site. I can reserve a time for you.","Dr. Sharif hält Vorträge und Workshops von 45 Minuten bis 3 Stunden an Hochschulen, online oder vor Ort. Ich kann eine Zeit für Sie reservieren.","book-uni"],
     ["book booking monday tuesday wednesday thursday friday montag dienstag mittwoch donnerstag freitag session appointment calendar slot reserve termin buchen gesprach kalender reservier meeting available free frei","I can reserve a time for you now. Who are you?","Ich kann jetzt eine Zeit für Sie reservieren. Wer sind Sie?","book"],
-    ["kostenlos gratis price cost charge fee euro much pay preis kosten kostet gebuhr zahl bezahl","Everything is free until further notice: my answers, student sessions, university talks and company sessions. Nothing is booked until Dr. Sharif confirms it by email. If prices come later, they will be announced on this website first.","Bis auf Weiteres ist alles kostenlos: meine Antworten, Gespräche für Studierende, Vorträge an Hochschulen und Termine für Unternehmen. Nichts ist gebucht, bis Dr. Sharif es per E-Mail bestätigt. Falls später Preise kommen, werden sie zuerst auf dieser Website angekündigt.","book"],
+    ["kostenlos gratis price cost charge fee euro much pay preis kosten kostet gebuhr zahl bezahl","Nothing is booked until Dr. Sharif confirms it by email. If you have a question about costs, please ask it through the contact form.","Nichts ist gebucht, bis Dr. Sharif es per E-Mail bestätigt. Fragen zu Kosten stellen Sie bitte über das Kontaktformular.","contact"],
     ["thesis supervis abschlussarbeit masterarbeit bachelorarbeit betreu","He has supervised 8 Master's and 3 Bachelor's theses. If you have a question about your own thesis, choose \"I am a student\" here.","Er hat 8 Master- und 3 Bachelorarbeiten betreut. Bei einer Frage zu Ihrer eigenen Abschlussarbeit wählen Sie hier „Ich bin Student/in“.","supervision"],
     ["award prize honour honor auszeichnung preisgekront ehrung","He received the Best Researcher Award of the HFT Stuttgart in 2025, and best researcher awards for his PhD and post-doctoral research in 2026.","Er wurde 2025 von der HFT Stuttgart als bester Forscher ausgezeichnet und 2026 für seine PhD- und Post-Doc-Forschung.","awards"],
     ["podcast episode folge trustworthy vertrauen","The podcast is coming soon. You can already see the proposed topics, for example trustworthy AI and how to write a strong article.","Der Podcast startet demnächst. Die vorgeschlagenen Themen sehen Sie schon jetzt, zum Beispiel vertrauenswürdige KI und das Schreiben starker Artikel.","podcast"],
@@ -4604,7 +4754,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
     ["privacy data cookie rights copyright misuse datenschutz daten rechte urheber missbrauch impressum","The website sets no cookies. The notice explains which services are used, your rights and the copyright rules.","Die Website setzt keine Cookies. Der Hinweis erklärt die genutzten Dienste, Ihre Rechte und das Urheberrecht.","legal"],
     ["github code repository software","His open-source code is on GitHub, for example CAMADRL and CAMAC-DRA. You find the links in the Projects tab.","Sein offener Code liegt auf GitHub, zum Beispiel CAMADRL und CAMAC-DRA. Die Links finden Sie im Bereich Projekte.","projects"],
     ["company firma unternehmen consult beratung business geschaft industry industrie maturity reifegrad","Dr. Sharif advises companies on AI, digital maturity and digital transformation. I can reserve a meeting for you.","Dr. Sharif berät Unternehmen zu KI, digitaler Reife und digitaler Transformation. Ich kann einen Termin für Sie reservieren.","book-other"],
-    ["autonomous autonom autonomy selbststandig autonome","Autonomous AI agents plan, act and check their own work to reach a goal, and ask a person before critical steps. Dr. Sharif applies this to Smart2Charge charging parks and to personalised education. The first simulation shows it live.","Autonome KI-Agenten planen, handeln und prüfen ihre Arbeit selbst, um ein Ziel zu erreichen, und fragen vor kritischen Schritten einen Menschen. Dr. Sharif nutzt das für Smart2Charge-Ladeparks und personalisierte Bildung. Die erste Simulation zeigt es live.","simulations"],
+    ["autonomous autonom autonomy selbststandig autonome","Autonomous AI agents plan, act and check their own work to reach a goal, and ask a person before critical steps. Dr. Sharif applies this to Smart2Charge charging parks and to personalised education. The simulation Autonomous AI Agents shows it live.","Autonome KI-Agenten planen, handeln und prüfen ihre Arbeit selbst, um ein Ziel zu erreichen, und fragen vor kritischen Schritten einen Menschen. Dr. Sharif nutzt das für Smart2Charge-Ladeparks und personalisierte Bildung. Die Simulation Autonome KI-Agenten zeigt es live.","simulations"],
     ["abroad ausland auslandsstudium overseas foreign international","To study abroad, choose the programme first. Then check its entry requirements, language certificate, deadlines and costs, and start about a year ahead. For Germany, good starting points are daad.de and, for many universities, uni-assist.de.","Für ein Studium im Ausland wählen Sie zuerst das Programm. Prüfen Sie dann Voraussetzungen, Sprachnachweis, Fristen und Kosten, und beginnen Sie etwa ein Jahr vorher. Für Deutschland sind daad.de und bei vielen Hochschulen uni-assist.de gute Startpunkte.",null],
     ["visa visum residence aufenthalt immigration","Visa rules change, so please use the official pages of the embassy and the international office of your university. Dr. Sharif can share his experience of studying and working abroad, but not legal advice.","Visaregeln ändern sich. Nutzen Sie bitte die offiziellen Seiten der Botschaft und das International Office Ihrer Hochschule. Dr. Sharif kann Erfahrungen vom Studieren und Arbeiten im Ausland weitergeben, aber keine Rechtsberatung.",null],
     ["scholarship stipendi funding finanzier daad","For funding, search the DAAD scholarship database, ask the university about its own scholarships and look for paid PhD positions. Check early whether you may apply before you have an admission.","Für die Finanzierung suchen Sie in der Stipendiendatenbank des DAAD, fragen die Hochschule nach eigenen Stipendien und achten auf bezahlte Promotionsstellen. Klären Sie früh, ob Sie sich schon vor der Zulassung bewerben dürfen.",null],
@@ -4635,7 +4785,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
   const log = $('chat-log'), panel = $('chat');
   const small = new Set('hi hey cv m4 age who wer bot pay fee job bye uber drl phd pdf hft doi real live free frei data code work mail demo book talk much index alter human focus offer study reach number person topic thema start learn write idea idee netz firma abschluss'.split(' '));
   const weak = new Set('hello hi hey hallo guten who about wer uber muddsair sharif work arbeit much free frei available number real university universitat hochschule german deutsch english study message nachricht thesis abschlussarbeit masterarbeit bachelorarbeit paper article artikel lernen learn research data daten network netz training course kurs company firma unternehmen master bachelor'.split(' '));
-  const strong = new Set('email gmail autonomous autonom autonomy autonome price cost charge preis kosten kostet phone telefon address adresse trustworthy podcast abroad ausland auslandsstudium visa visum scholarship stipendi motivation motivationsschreiben career karriere promotionsstelle doktorandenstelle doctoral interview vorstellungsgesprach improve verbesser federated foderiert qlearning dqn ppo reward belohnung book booking reserve reservier buchen termin appointment'.split(' '));
+  const strong = new Set('email gmail qmix autonomous autonom autonomy autonome price cost charge preis kosten kostet phone telefon address adresse trustworthy podcast abroad ausland auslandsstudium visa visum scholarship stipendi motivation motivationsschreiben career karriere promotionsstelle doktorandenstelle doctoral interview vorstellungsgesprach improve verbesser federated foderiert qlearning dqn ppo reward belohnung book booking reserve reservier buchen termin appointment'.split(' '));
   function find(question) {
     const words = plain(question); let best = null, top = 0;
     for (const a of ANSWERS) {
@@ -4776,7 +4926,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
   function student(k = '') {
     mode = 'student'; booking = null; step = ''; area = AREAS[k] ? k : '';
     if (area) bot('What would you like to know? Choose a question or write your own.', 'Was möchten Sie wissen? Wählen Sie eine Frage oder schreiben Sie eine eigene.');
-    else bot('Asking me is free. What is it about? You can also write your question below.', 'Fragen an mich sind kostenlos. Worum geht es? Sie können Ihre Frage auch unten schreiben.');
+    else bot('What is your question about? You can also write your question below.', 'Worum geht es bei Ihrer Frage? Sie können Ihre Frage auch unten schreiben.');
     const all = {
       agents: [['What are autonomous AI agents?', 'Was sind autonome KI-Agenten?'], ['What is SENTINEL-CAMA?', 'Was ist SENTINEL-CAMA?'], ['What is Smart2Charge?', 'Was ist Smart2Charge?']],
       thesis: [['How do I find a thesis topic?', 'Wie finde ich ein Thema für meine Abschlussarbeit?'], ['How do I write a good article?', 'Wie schreibe ich einen guten Artikel?']],
@@ -4834,7 +4984,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
     if (step === 'name') { bot('What is your name?', 'Wie heißen Sie?'); chips([cancel()]); }
     if (step === 'email') { bot('What is your email address? Dr. Sharif will answer there.', 'Wie lautet Ihre E-Mail-Adresse? Dr. Sharif antwortet dorthin.'); chips([cancel()]); }
     if (step === 'confirm') {
-      bot('Please check your request:\n' + summary() + '\n\nThis is free. Nothing is booked until Dr. Sharif confirms it by email. When you send the request, these details go to him through the service FormSubmit.', 'Bitte prüfen Sie Ihre Anfrage:\n' + summary() + '\n\nDas ist kostenlos. Nichts ist gebucht, bis Dr. Sharif es per E-Mail bestätigt. Beim Senden gehen diese Angaben über den Dienst FormSubmit an ihn.');
+      bot('Please check your request:\n' + summary() + '\n\nNothing is booked until Dr. Sharif confirms it by email. When you send the request, these details go to him through the service FormSubmit.', 'Bitte prüfen Sie Ihre Anfrage:\n' + summary() + '\n\nNichts ist gebucht, bis Dr. Sharif es per E-Mail bestätigt. Beim Senden gehen diese Angaben über den Dienst FormSubmit an ihn.');
       chips([[L('Send the request', 'Anfrage senden'), confirm], [L('Change the time', 'Zeit ändern'), () => { booking.day = booking.time = null; next(); }], cancel()]);
     }
   }

@@ -1024,7 +1024,7 @@ body[data-theme=changing] .banner-note{display:flex;align-items:center;gap:10px;
 body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;--page:#eceff6;--head:#0b1f3f}
 @media(max-width:768px){body[data-theme] .header-info h1{font-size:2rem}body[data-theme] nav{position:static}}
     
-        /* Contact form, podcast and visitor ranking */
+        /* Contact form and podcast */
         #contact-form { max-width: 640px; }
         .contact-intro, .podcast-ask { margin-bottom: 1.2rem; }
         .field { margin-bottom: 1rem; }
@@ -1034,7 +1034,6 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
         .field :is(input, select, textarea):focus-visible { outline: 3px solid #f0b429; outline-offset: 1px; }
         .field [aria-invalid=true] { border: 2px solid #b3261e; }
         .field-error { margin: 0.3rem 0 0; color: #b3261e; font-size: 0.9rem; }
-        .field-error:empty, #c-status:empty, #visit-state:empty { display: none; }
         #contact-form { margin-bottom: 1.4rem; }
         .trap { position: absolute; left: -9999px; }
         .contact-privacy { margin: 0.4rem 0 1rem; font-size: 0.88rem; line-height: 1.5; color: #4a5265; }
@@ -1045,16 +1044,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
         #c-status.sent { background: #e5f4ea; color: #14532d; }
         #c-status a { color: inherit; font-weight: 500; }
         .podcast-title { margin: 0 0 0.5rem; font-size: 2.6rem; font-weight: 300; line-height: 1.15; }
-        .visit-totals { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 1.6rem; }
-        .visit-totals div { display: flex; flex-direction: column-reverse; min-width: 170px; padding: 14px 16px; border: 1px solid #cfd8ea; border-radius: 6px; }
-        .visit-totals dt { font-size: 0.88rem; color: #4a5265; }
-        .visit-totals dd { margin: 0; font-size: 2rem; font-weight: 500; line-height: 1.2; color: #1b2436; }
-        #visit-rank { list-style: none; margin: 0 0 1rem; padding: 0; }
-        #visit-rank li { display: grid; grid-template-columns: 2rem 11rem 1fr 3.5rem; align-items: center; gap: 10px; padding: 6px 0; color: #1b2436; }
-        #visit-rank .place { font-weight: 500; text-align: right; color: #4a5265; }
-        #visit-rank .bar { height: 14px; border-radius: 0 4px 4px 0; background: #2f5fc4; }
-        #visit-rank .views { text-align: right; font-variant-numeric: tabular-nums; }
-        @media (max-width: 768px) { #visit-rank li { grid-template-columns: 1.5rem 7.5rem 1fr 2.6rem; gap: 7px; font-size: 0.92rem; } .podcast-title { font-size: 1.9rem; } }
+        @media (max-width: 768px) { .podcast-title { font-size: 1.9rem; } }
 
         /* All tabs in one line on computer screens */
         @media (min-width: 1180px) {
@@ -1088,7 +1078,6 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
             .pod-slide svg { width: min(100%, 270px); }
             .pod-dots { left: 0; right: 0; justify-content: center; }
         }
-        @media (min-width: 900px) { .visit-totals div { flex: 1; } }
 
         /* Footer and legal notice */
         .site-foot { max-width: 1200px; margin: 0 auto; padding: 0.5rem 20px 2rem; text-align: center; font-size: 0.9rem; line-height: 1.7; color: #4a5265; }
@@ -1169,11 +1158,11 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
         #chat-log { flex: 1; min-height: 130px; overflow-y: auto; padding: 12px; font-size: 0.95rem; line-height: 1.45; }
         #chat-log > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 10px; }
         #chat-log .chat-me { align-items: flex-end; }
-        #chat-log p { max-width: 88%; margin: 0; padding: 8px 12px; border-radius: 8px; background: #eaf0fb; overflow-wrap: anywhere; }
+        #chat-log p { max-width: 88%; margin: 0; padding: 8px 12px; border-radius: 8px; background: #eaf0fb; overflow-wrap: anywhere; white-space: pre-line; }
         #chat-log .chat-me p { background: #1d3f8f; color: white; }
         #chat-log button, #chat-chips button { padding: 6px 11px; border: 1px solid #1d3f8f; border-radius: 5px; background: white; color: #1d3f8f; font-size: 0.88rem; text-align: left; cursor: pointer; }
         #chat-log button:hover, #chat-chips button:hover { background: #eaf0fb; }
-        #chat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 10px; }
+        #chat-chips { display: flex; flex-wrap: wrap; flex: none; gap: 6px; max-height: 190px; overflow-y: auto; padding: 0 12px 10px; }
         #chat-form { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; padding: 9px 12px 12px; border-top: 1px solid #cfd8ea; }
         #chat-label { grid-column: 1 / -1; font-size: 0.86rem; color: #4a5265; }
         #chat-text { min-width: 0; padding: 9px 11px; border: 1px solid #7d879c; border-radius: 5px; font: inherit; font-size: 1rem; }
@@ -1181,6 +1170,13 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
         #chat-send { padding: 0 16px; border: 0; border-radius: 5px; background: #1d3f8f; color: white; font-size: 1rem; cursor: pointer; }
         @media (max-width: 768px) { body:has(.build-note) :is(#chat-open, #chat) { bottom: 94px; right: 12px; } #chat { max-height: calc(100vh - 190px); } body:has(.build-note) .site-foot { padding-bottom: 10.5rem; } }
         @media print { #chat-open, #chat { display: none; } }
+        .book-kinds b[hidden] { display: none; }
+        #b-left { margin: 0 0 0.8rem; font-size: 0.92rem; color: #4a5265; }
+        #b-left:empty { display: none; }
+        .book #b-student { margin-bottom: 1rem; }
+        #b-student[hidden] { display: none; }
+        #b-hint { margin: 0.35rem 0 0; font-size: 0.9rem; line-height: 1.45; color: #4a5265; }
+        #b-hint:empty { display: none; }
     </style>
 </head>
 <body data-theme="changing">
@@ -1200,7 +1196,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
                 <div class="header-actions">
                     <div class="language-switcher">
                         <button onclick="switchLanguage('en')" id="btn-en" class="active">English</button>
-                        <button onclick="switchLanguage('de')" id="btn-de">Deutsch</button>
+                        <button onclick="switchLanguage('de')" id="btn-de">German</button>
                     </div>
                     <div class="cv-downloads">
                         <a href="#" class="cv-btn" data-lang="en" data-cv="cv-pdf-en" download="CV_Dr_Muddsair_Sharif_EN.pdf">⬇ Download CV (PDF)</a>
@@ -1227,7 +1223,6 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
             <li><button class="tab-btn" onclick="switchTab('supervision')"><span class="lang-en">Supervision</span><span class="lang-de" style="display:none;">Betreuung</span></button></li>
             <li><button class="tab-btn" onclick="switchTab('podcast')"><span class="lang-en">Podcast</span><span class="lang-de" style="display:none;">Podcast</span></button></li>
             <li><button class="tab-btn" onclick="switchTab('booking')"><span class="lang-en">Booking</span><span class="lang-de" style="display:none;">Termine</span></button></li>
-            <li><button class="tab-btn" onclick="switchTab('visitors')"><span class="lang-en">Visitors</span><span class="lang-de" style="display:none;">Besucher</span></button></li>
             <li><button class="tab-btn" onclick="switchTab('contact')"><span class="lang-en">Contact</span><span class="lang-de" style="display:none;">Kontakt</span></button></li>
         </ul>
     </nav>
@@ -1944,11 +1939,11 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
             </figure>
 
             <div class="pub-filter" role="group" aria-label="Filter by status">
-                <button type="button" class="active" data-filter="all"><span class="lang-en">All</span><span class="lang-de" style="display:none;">Alle</span> (<span>30</span>)</button>
+                <button type="button" class="active" data-filter="all"><span class="lang-en">All</span><span class="lang-de" style="display:none;">Alle</span> (<span>33</span>)</button>
                 <button type="button" data-filter="published"><span class="lang-en">Published</span><span class="lang-de" style="display:none;">Veröffentlicht</span> (<span>24</span>)</button>
                 <button type="button" data-filter="press"><span class="lang-en">In press</span><span class="lang-de" style="display:none;">Im Druck</span> (<span>1</span>)</button>
                 <button type="button" data-filter="submission" hidden><span class="lang-en">In submission</span><span class="lang-de" style="display:none;">Eingereicht</span> (<span>0</span>)</button>
-                <button type="button" data-filter="preprint"><span class="lang-en">Preprint</span><span class="lang-de" style="display:none;">Preprint</span> (<span>3</span>)</button>
+                <button type="button" data-filter="preprint"><span class="lang-en">Preprint</span><span class="lang-de" style="display:none;">Preprint</span> (<span>6</span>)</button>
                 <button type="button" data-filter="thesis"><span class="lang-en">Thesis</span><span class="lang-de" style="display:none;">Abschlussarbeit</span> (<span>2</span>)</button>
             </div>
 
@@ -2139,13 +2134,34 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
                 </div>
 
                 <div class="pub-group">
-                <h3>Other (Preprints &amp; Theses) (<span class="pub-count">5</span>)</h3>
+                <h3>Other (Preprints &amp; Theses) (<span class="pub-count">8</span>)</h3>
 
                 <div class="publication-item" data-status="preprint" data-doi="10.21203/rs.3.rs-10115746/v1" data-title="Agentic CAMA-DRL: A Context-Aware Multi-Agent Deep Reinforcement Learning Framework for Multi-Stakeholder Charging Coordination of Last-Mile Delivery E-Bikes" data-year="2026" data-topic="charging">
                     <div class="item-title"><a href="https://doi.org/10.21203/rs.3.rs-10115746/v1" target="_blank" rel="noopener">Agentic CAMA-DRL: A Context-Aware Multi-Agent Deep Reinforcement Learning Framework for Multi-Stakeholder Charging Coordination of Last-Mile Delivery E-Bikes</a></div>
                     <div class="item-subtitle">Research Square preprint (2026)</div>
                     <div class="pub-meta"><span class="status status-preprint">Preprint</span><span class="cited" data-scholar=""></span></div>
                     <div class="item-description">Sharif, Muddsair, and Huseyin Seker.</div>
+                </div>
+
+                <div class="publication-item" data-status="preprint" data-doi="" data-title="SENTINEL-CAMA: Cyber-Situationally-Aware Multi-Agent Deep Reinforcement Learning for Autonomous Threat Response in Smart EV and Last-Mile E-Bike Charging Ecosystems" data-year="2027" data-topic="charging">
+                    <div class="item-title">SENTINEL-CAMA: Cyber-Situationally-Aware Multi-Agent Deep Reinforcement Learning for Autonomous Threat Response in Smart EV and Last-Mile E-Bike Charging Ecosystems</div>
+                    <div class="item-subtitle">Preprint (December 2026), planned for IEEE Access (2027)</div>
+                    <div class="pub-meta"><span class="status status-preprint">Preprint</span><span class="cited" data-scholar=""></span></div>
+                    <div class="item-description">Sharif, Muddsair, Muhammad Azam Sheikh, Megat Farez Zuhairi, and Sheikh Tahir Bakhsh.</div>
+                </div>
+
+                <div class="publication-item" data-status="preprint" data-doi="" data-title="Trustworthy Context-Aware Multi-Agent AI for Personalised Information Systems" data-year="2027" data-topic="other">
+                    <div class="item-title">Trustworthy Context-Aware Multi-Agent AI for Personalised Information Systems</div>
+                    <div class="item-subtitle">Preprint, planned for Discover Artificial Intelligence, Springer Nature (2027)</div>
+                    <div class="pub-meta"><span class="status status-preprint">Preprint</span><span class="cited" data-scholar=""></span></div>
+                    <div class="item-description">Sharif, Muddsair.</div>
+                </div>
+
+                <div class="publication-item" data-status="preprint" data-doi="" data-title="CAQ-BS: Context-Aware Multi-Agent Basis Sharing for Hardware-Adaptive LLM Compression" data-year="2027" data-topic="other">
+                    <div class="item-title">CAQ-BS: Context-Aware Multi-Agent Basis Sharing for Hardware-Adaptive LLM Compression</div>
+                    <div class="item-subtitle">Preprint, planned for Discover Artificial Intelligence, Springer Nature (2027)</div>
+                    <div class="pub-meta"><span class="status status-preprint">Preprint</span><span class="cited" data-scholar=""></span></div>
+                    <div class="item-description">Sharif, Muddsair.</div>
                 </div>
 
                 <div class="publication-item" data-status="preprint" data-doi="10.21203/rs.3.rs-9675199/v1" data-title="From Learning Analytics to Autonomous Agents: A Context-Aware Multimodal DRL Framework for Personalized Education" data-year="2026" data-topic="education">
@@ -2367,13 +2383,34 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
                 </div>
 
                 <div class="pub-group">
-                <h3>Weitere (Preprints &amp; Abschlussarbeiten) (<span class="pub-count">5</span>)</h3>
+                <h3>Weitere (Preprints &amp; Abschlussarbeiten) (<span class="pub-count">8</span>)</h3>
 
                 <div class="publication-item" data-status="preprint" data-doi="10.21203/rs.3.rs-10115746/v1" data-title="Agentic CAMA-DRL: A Context-Aware Multi-Agent Deep Reinforcement Learning Framework for Multi-Stakeholder Charging Coordination of Last-Mile Delivery E-Bikes" data-year="2026" data-topic="charging">
                     <div class="item-title"><a href="https://doi.org/10.21203/rs.3.rs-10115746/v1" target="_blank" rel="noopener">Agentic CAMA-DRL: A Context-Aware Multi-Agent Deep Reinforcement Learning Framework for Multi-Stakeholder Charging Coordination of Last-Mile Delivery E-Bikes</a></div>
                     <div class="item-subtitle">Research Square preprint (2026)</div>
                     <div class="pub-meta"><span class="status status-preprint">Preprint</span><span class="cited" data-scholar=""></span></div>
                     <div class="item-description">Sharif, Muddsair, and Huseyin Seker.</div>
+                </div>
+
+                <div class="publication-item" data-status="preprint" data-doi="" data-title="SENTINEL-CAMA: Cyber-Situationally-Aware Multi-Agent Deep Reinforcement Learning for Autonomous Threat Response in Smart EV and Last-Mile E-Bike Charging Ecosystems" data-year="2027" data-topic="charging">
+                    <div class="item-title">SENTINEL-CAMA: Cyber-Situationally-Aware Multi-Agent Deep Reinforcement Learning for Autonomous Threat Response in Smart EV and Last-Mile E-Bike Charging Ecosystems</div>
+                    <div class="item-subtitle">Preprint (December 2026), planned for IEEE Access (2027)</div>
+                    <div class="pub-meta"><span class="status status-preprint">Preprint</span><span class="cited" data-scholar=""></span></div>
+                    <div class="item-description">Sharif, Muddsair, Muhammad Azam Sheikh, Megat Farez Zuhairi, and Sheikh Tahir Bakhsh.</div>
+                </div>
+
+                <div class="publication-item" data-status="preprint" data-doi="" data-title="Trustworthy Context-Aware Multi-Agent AI for Personalised Information Systems" data-year="2027" data-topic="other">
+                    <div class="item-title">Trustworthy Context-Aware Multi-Agent AI for Personalised Information Systems</div>
+                    <div class="item-subtitle">Preprint, planned for Discover Artificial Intelligence, Springer Nature (2027)</div>
+                    <div class="pub-meta"><span class="status status-preprint">Preprint</span><span class="cited" data-scholar=""></span></div>
+                    <div class="item-description">Sharif, Muddsair.</div>
+                </div>
+
+                <div class="publication-item" data-status="preprint" data-doi="" data-title="CAQ-BS: Context-Aware Multi-Agent Basis Sharing for Hardware-Adaptive LLM Compression" data-year="2027" data-topic="other">
+                    <div class="item-title">CAQ-BS: Context-Aware Multi-Agent Basis Sharing for Hardware-Adaptive LLM Compression</div>
+                    <div class="item-subtitle">Preprint, planned for Discover Artificial Intelligence, Springer Nature (2027)</div>
+                    <div class="pub-meta"><span class="status status-preprint">Preprint</span><span class="cited" data-scholar=""></span></div>
+                    <div class="item-description">Sharif, Muddsair.</div>
                 </div>
 
                 <div class="publication-item" data-status="preprint" data-doi="10.21203/rs.3.rs-9675199/v1" data-title="From Learning Analytics to Autonomous Agents: A Context-Aware Multimodal DRL Framework for Personalized Education" data-year="2026" data-topic="education">
@@ -2690,8 +2727,8 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
                     <div class="talk-text"><div class="item-title">Birmingham City University, UK</div><p>Multi-agent systems</p></div>
                 </div>
                 <div class="talk-card">
-                    <svg class="cover" viewBox="0 0 800 450" role="img" aria-label="Title page: Cardiff Metropolitan University, United Kingdom" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#17375c"/><rect width="10" height="450" fill="#ffb86b"/><circle cx="700" cy="112" r="30" fill="#ffb86b" stroke="none" stroke-width="2"/><rect x="520" y="150" width="46" height="150" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="520.0" y="138" width="9.506666666666668" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="535.3333333333334" y="138" width="9.506666666666668" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="550.6666666666666" y="138" width="9.506666666666668" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="690" y="150" width="46" height="150" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="690.0" y="138" width="9.506666666666668" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="705.3333333333334" y="138" width="9.506666666666668" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="720.6666666666666" y="138" width="9.506666666666668" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="566" y="196" width="124" height="104" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="566.0" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="583.7142857142857" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="601.4285714285714" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="619.1428571428571" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="636.8571428571429" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="654.5714285714286" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="672.2857142857143" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><path d="M606 300V262a22 22 0 0 1 44 0V300z" fill="#17375c"/><rect x="539" y="190" width="8" height="24" rx="3" fill="#17375c" stroke="none" stroke-width="2"/><rect x="709" y="190" width="8" height="24" rx="3" fill="#17375c" stroke="none" stroke-width="2"/><rect x="539" y="238" width="8" height="24" rx="3" fill="#17375c" stroke="none" stroke-width="2"/><rect x="709" y="238" width="8" height="24" rx="3" fill="#17375c" stroke="none" stroke-width="2"/><path d="M476 318q18-12 36 0t36 0 36 0 36 0 36 0 36 0 36 0 36 0" fill="none" stroke="#ffb86b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M476 336q18-12 36 0t36 0 36 0 36 0 36 0 36 0 36 0 36 0" fill="none" stroke="#6ea3d8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M476 354q18-12 36 0t36 0 36 0 36 0 36 0 36 0 36 0 36 0" fill="none" stroke="#6ea3d8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="66" font-size="16" fill="#ffb86b" text-anchor="start" font-weight="500">GUEST LECTURE</text><text x="48" y="170" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Cardiff</text><text x="48" y="214" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Metropolitan</text><text x="48" y="258" font-size="36" fill="#fff" text-anchor="start" font-weight="700">University</text><text x="48" y="306" font-size="20" fill="#dfe6f2" text-anchor="start" font-weight="400">United Kingdom</text><path d="M48 376H150" fill="none" stroke="#ffb86b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="408" font-size="20" fill="#fff" text-anchor="start" font-weight="500">Muddsair Sharif, PhD</text></svg>
-                    <div class="talk-text"><div class="item-title">Cardiff Metropolitan University, UK</div><p>Guest lecture</p></div>
+                    <svg class="cover" viewBox="0 0 800 450" role="img" aria-label="Title page: DRL and GNN in Context-Aware Smart2Charge App, Cardiff Metropolitan University" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#17375c"/><rect width="10" height="450" fill="#ffb86b"/><path d="M526 118L714 104" fill="none" stroke="#5f86b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><path d="M714 104L750 236" fill="none" stroke="#5f86b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><path d="M750 236L632 330" fill="none" stroke="#5f86b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><path d="M632 330L504 248" fill="none" stroke="#5f86b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><path d="M504 248L526 118" fill="none" stroke="#5f86b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><path d="M632 206L526 118" fill="none" stroke="#9fc3e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="584.3" cy="166.4" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><circle cx="566.28" cy="151.44" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><path d="M632 206L714 104" fill="none" stroke="#ffb86b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="668.9" cy="160.1" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><circle cx="682.84" cy="142.76" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><path d="M632 206L504 248" fill="none" stroke="#9fc3e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="574.4" cy="224.9" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><circle cx="552.64" cy="232.04" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><path d="M632 206L750 236" fill="none" stroke="#9fc3e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="685.1" cy="219.5" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><circle cx="705.16" cy="224.6" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><path d="M632 206L632 330" fill="none" stroke="#ffb86b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="632.0" cy="261.8" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><circle cx="632.0" cy="282.88" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><circle cx="526" cy="118" r="35" fill="#0d2440" stroke="#5ee0a0" stroke-width="4"/><g transform="translate(526 131) scale(.5)"><g transform="translate(0 -9.0) scale(1)"><path d="M-45 1V-14Q-45-21-37-22L-23-25-11-40Q-8-44-2-44H14Q20-44 24-39L34-24Q46-22 46-12V1z" fill="#fff"/><path d="M-14-26L-5-37H1V-26zM6-37H16L24-26H6z" fill="#0d2440"/><circle cx="-25" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/><circle cx="27" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/></g><rect x="-24" y="-66" width="48" height="13" rx="4" fill="#052226" stroke="#fff" stroke-width="2"/><rect x="-22" y="-64" width="15" height="9" rx="3" fill="#4adea0"/></g><circle cx="714" cy="104" r="35" fill="#0d2440" stroke="#7cc8ff" stroke-width="4"/><g transform="translate(714 117) scale(.5)"><g transform="translate(0 -9.0) scale(1)"><path d="M-45 1V-14Q-45-21-37-22L-23-25-11-40Q-8-44-2-44H14Q20-44 24-39L34-24Q46-22 46-12V1z" fill="#fff"/><path d="M-14-26L-5-37H1V-26zM6-37H16L24-26H6z" fill="#0d2440"/><circle cx="-25" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/><circle cx="27" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/></g><rect x="-24" y="-66" width="48" height="13" rx="4" fill="#052226" stroke="#fff" stroke-width="2"/><rect x="-22" y="-64" width="35" height="9" rx="3" fill="#4adea0"/></g><circle cx="504" cy="248" r="35" fill="#0d2440" stroke="#5ee0a0" stroke-width="4"/><g transform="translate(504 261) scale(.5)"><g transform="translate(0 -9.0) scale(1)"><path d="M-45 1V-14Q-45-21-37-22L-23-25-11-40Q-8-44-2-44H14Q20-44 24-39L34-24Q46-22 46-12V1z" fill="#fff"/><path d="M-14-26L-5-37H1V-26zM6-37H16L24-26H6z" fill="#0d2440"/><circle cx="-25" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/><circle cx="27" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/></g><rect x="-24" y="-66" width="48" height="13" rx="4" fill="#052226" stroke="#fff" stroke-width="2"/><rect x="-22" y="-64" width="24" height="9" rx="3" fill="#4adea0"/></g><circle cx="750" cy="236" r="35" fill="#0d2440" stroke="#7cc8ff" stroke-width="4"/><g transform="translate(750 249) scale(.5)"><g transform="translate(0 -9.0) scale(1)"><path d="M-45 1V-14Q-45-21-37-22L-23-25-11-40Q-8-44-2-44H14Q20-44 24-39L34-24Q46-22 46-12V1z" fill="#fff"/><path d="M-14-26L-5-37H1V-26zM6-37H16L24-26H6z" fill="#0d2440"/><circle cx="-25" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/><circle cx="27" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/></g><rect x="-24" y="-66" width="48" height="13" rx="4" fill="#052226" stroke="#fff" stroke-width="2"/><rect x="-22" y="-64" width="11" height="9" rx="3" fill="#ffb454"/></g><circle cx="632" cy="330" r="35" fill="#0d2440" stroke="#5ee0a0" stroke-width="4"/><g transform="translate(632 343) scale(.5)"><g transform="translate(0 -9.0) scale(1)"><path d="M-45 1V-14Q-45-21-37-22L-23-25-11-40Q-8-44-2-44H14Q20-44 24-39L34-24Q46-22 46-12V1z" fill="#fff"/><path d="M-14-26L-5-37H1V-26zM6-37H16L24-26H6z" fill="#0d2440"/><circle cx="-25" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/><circle cx="27" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/></g><rect x="-24" y="-66" width="48" height="13" rx="4" fill="#052226" stroke="#fff" stroke-width="2"/><rect x="-22" y="-64" width="31" height="9" rx="3" fill="#4adea0"/></g><circle cx="632" cy="206" r="50" fill="#ffb86b" stroke="#fff" stroke-width="5"/><path d="M639 176L617 211H634L625 237L649 200H632z" fill="none" stroke="#17375c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-linejoin="round"/><text x="48" y="66" font-size="16" fill="#ffb86b" text-anchor="start" font-weight="500">GUEST LECTURE</text><text x="48" y="170" font-size="36" fill="#fff" text-anchor="start" font-weight="700">DRL and GNN in</text><text x="48" y="214" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Context-Aware</text><text x="48" y="258" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Smart2Charge App</text><text x="48" y="306" font-size="20" fill="#dfe6f2" text-anchor="start" font-weight="400">Cardiff Metropolitan University</text><path d="M48 376H150" fill="none" stroke="#ffb86b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="408" font-size="20" fill="#fff" text-anchor="start" font-weight="500">Muddsair Sharif, PhD</text></svg>
+                    <div class="talk-text"><div class="item-title">Cardiff Metropolitan University, UK</div><p>DRL and GNN in Context-Aware Smart2Charge App</p></div>
                 </div>
                 </div>
 
@@ -2765,8 +2802,8 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
                     <div class="talk-text"><div class="item-title">Birmingham City University, Großbritannien</div><p>Multi-Agenten-Systeme</p></div>
                 </div>
                 <div class="talk-card">
-                    <svg class="cover" viewBox="0 0 800 450" role="img" aria-label="Titelseite: Cardiff Metropolitan University, Großbritannien" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#17375c"/><rect width="10" height="450" fill="#ffb86b"/><circle cx="700" cy="112" r="30" fill="#ffb86b" stroke="none" stroke-width="2"/><rect x="520" y="150" width="46" height="150" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="520.0" y="138" width="9.506666666666668" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="535.3333333333334" y="138" width="9.506666666666668" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="550.6666666666666" y="138" width="9.506666666666668" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="690" y="150" width="46" height="150" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="690.0" y="138" width="9.506666666666668" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="705.3333333333334" y="138" width="9.506666666666668" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="720.6666666666666" y="138" width="9.506666666666668" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="566" y="196" width="124" height="104" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="566.0" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="583.7142857142857" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="601.4285714285714" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="619.1428571428571" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="636.8571428571429" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="654.5714285714286" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><rect x="672.2857142857143" y="184" width="10.982857142857144" height="14" rx="0" fill="#dbe4ee" stroke="none" stroke-width="2"/><path d="M606 300V262a22 22 0 0 1 44 0V300z" fill="#17375c"/><rect x="539" y="190" width="8" height="24" rx="3" fill="#17375c" stroke="none" stroke-width="2"/><rect x="709" y="190" width="8" height="24" rx="3" fill="#17375c" stroke="none" stroke-width="2"/><rect x="539" y="238" width="8" height="24" rx="3" fill="#17375c" stroke="none" stroke-width="2"/><rect x="709" y="238" width="8" height="24" rx="3" fill="#17375c" stroke="none" stroke-width="2"/><path d="M476 318q18-12 36 0t36 0 36 0 36 0 36 0 36 0 36 0 36 0" fill="none" stroke="#ffb86b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M476 336q18-12 36 0t36 0 36 0 36 0 36 0 36 0 36 0 36 0" fill="none" stroke="#6ea3d8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M476 354q18-12 36 0t36 0 36 0 36 0 36 0 36 0 36 0 36 0" fill="none" stroke="#6ea3d8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="66" font-size="16" fill="#ffb86b" text-anchor="start" font-weight="500">GASTVORTRAG</text><text x="48" y="170" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Cardiff</text><text x="48" y="214" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Metropolitan</text><text x="48" y="258" font-size="36" fill="#fff" text-anchor="start" font-weight="700">University</text><text x="48" y="306" font-size="20" fill="#dfe6f2" text-anchor="start" font-weight="400">Großbritannien</text><path d="M48 376H150" fill="none" stroke="#ffb86b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="408" font-size="20" fill="#fff" text-anchor="start" font-weight="500">Muddsair Sharif, PhD</text></svg>
-                    <div class="talk-text"><div class="item-title">Cardiff Metropolitan University, Großbritannien</div><p>Gastvortrag</p></div>
+                    <svg class="cover" viewBox="0 0 800 450" role="img" aria-label="Titelseite: DRL und GNN in der kontextbewussten Smart2Charge-App, Cardiff Metropolitan University" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#17375c"/><rect width="10" height="450" fill="#ffb86b"/><path d="M526 118L714 104" fill="none" stroke="#5f86b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><path d="M714 104L750 236" fill="none" stroke="#5f86b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><path d="M750 236L632 330" fill="none" stroke="#5f86b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><path d="M632 330L504 248" fill="none" stroke="#5f86b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><path d="M504 248L526 118" fill="none" stroke="#5f86b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><path d="M632 206L526 118" fill="none" stroke="#9fc3e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="584.3" cy="166.4" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><circle cx="566.28" cy="151.44" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><path d="M632 206L714 104" fill="none" stroke="#ffb86b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="668.9" cy="160.1" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><circle cx="682.84" cy="142.76" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><path d="M632 206L504 248" fill="none" stroke="#9fc3e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="574.4" cy="224.9" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><circle cx="552.64" cy="232.04" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><path d="M632 206L750 236" fill="none" stroke="#9fc3e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="685.1" cy="219.5" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><circle cx="705.16" cy="224.6" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><path d="M632 206L632 330" fill="none" stroke="#ffb86b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="632.0" cy="261.8" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><circle cx="632.0" cy="282.88" r="5" fill="#5ee0a0" stroke="none" stroke-width="2"/><circle cx="526" cy="118" r="35" fill="#0d2440" stroke="#5ee0a0" stroke-width="4"/><g transform="translate(526 131) scale(.5)"><g transform="translate(0 -9.0) scale(1)"><path d="M-45 1V-14Q-45-21-37-22L-23-25-11-40Q-8-44-2-44H14Q20-44 24-39L34-24Q46-22 46-12V1z" fill="#fff"/><path d="M-14-26L-5-37H1V-26zM6-37H16L24-26H6z" fill="#0d2440"/><circle cx="-25" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/><circle cx="27" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/></g><rect x="-24" y="-66" width="48" height="13" rx="4" fill="#052226" stroke="#fff" stroke-width="2"/><rect x="-22" y="-64" width="15" height="9" rx="3" fill="#4adea0"/></g><circle cx="714" cy="104" r="35" fill="#0d2440" stroke="#7cc8ff" stroke-width="4"/><g transform="translate(714 117) scale(.5)"><g transform="translate(0 -9.0) scale(1)"><path d="M-45 1V-14Q-45-21-37-22L-23-25-11-40Q-8-44-2-44H14Q20-44 24-39L34-24Q46-22 46-12V1z" fill="#fff"/><path d="M-14-26L-5-37H1V-26zM6-37H16L24-26H6z" fill="#0d2440"/><circle cx="-25" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/><circle cx="27" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/></g><rect x="-24" y="-66" width="48" height="13" rx="4" fill="#052226" stroke="#fff" stroke-width="2"/><rect x="-22" y="-64" width="35" height="9" rx="3" fill="#4adea0"/></g><circle cx="504" cy="248" r="35" fill="#0d2440" stroke="#5ee0a0" stroke-width="4"/><g transform="translate(504 261) scale(.5)"><g transform="translate(0 -9.0) scale(1)"><path d="M-45 1V-14Q-45-21-37-22L-23-25-11-40Q-8-44-2-44H14Q20-44 24-39L34-24Q46-22 46-12V1z" fill="#fff"/><path d="M-14-26L-5-37H1V-26zM6-37H16L24-26H6z" fill="#0d2440"/><circle cx="-25" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/><circle cx="27" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/></g><rect x="-24" y="-66" width="48" height="13" rx="4" fill="#052226" stroke="#fff" stroke-width="2"/><rect x="-22" y="-64" width="24" height="9" rx="3" fill="#4adea0"/></g><circle cx="750" cy="236" r="35" fill="#0d2440" stroke="#7cc8ff" stroke-width="4"/><g transform="translate(750 249) scale(.5)"><g transform="translate(0 -9.0) scale(1)"><path d="M-45 1V-14Q-45-21-37-22L-23-25-11-40Q-8-44-2-44H14Q20-44 24-39L34-24Q46-22 46-12V1z" fill="#fff"/><path d="M-14-26L-5-37H1V-26zM6-37H16L24-26H6z" fill="#0d2440"/><circle cx="-25" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/><circle cx="27" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/></g><rect x="-24" y="-66" width="48" height="13" rx="4" fill="#052226" stroke="#fff" stroke-width="2"/><rect x="-22" y="-64" width="11" height="9" rx="3" fill="#ffb454"/></g><circle cx="632" cy="330" r="35" fill="#0d2440" stroke="#5ee0a0" stroke-width="4"/><g transform="translate(632 343) scale(.5)"><g transform="translate(0 -9.0) scale(1)"><path d="M-45 1V-14Q-45-21-37-22L-23-25-11-40Q-8-44-2-44H14Q20-44 24-39L34-24Q46-22 46-12V1z" fill="#fff"/><path d="M-14-26L-5-37H1V-26zM6-37H16L24-26H6z" fill="#0d2440"/><circle cx="-25" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/><circle cx="27" cy="0" r="9" fill="#0d2440" stroke="#fff" stroke-width="3"/></g><rect x="-24" y="-66" width="48" height="13" rx="4" fill="#052226" stroke="#fff" stroke-width="2"/><rect x="-22" y="-64" width="31" height="9" rx="3" fill="#4adea0"/></g><circle cx="632" cy="206" r="50" fill="#ffb86b" stroke="#fff" stroke-width="5"/><path d="M639 176L617 211H634L625 237L649 200H632z" fill="none" stroke="#17375c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-linejoin="round"/><text x="48" y="66" font-size="16" fill="#ffb86b" text-anchor="start" font-weight="500">GASTVORTRAG</text><text x="48" y="170" font-size="36" fill="#fff" text-anchor="start" font-weight="700">DRL und GNN in der</text><text x="48" y="214" font-size="36" fill="#fff" text-anchor="start" font-weight="700">kontextbewussten</text><text x="48" y="258" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Smart2Charge-App</text><text x="48" y="306" font-size="20" fill="#dfe6f2" text-anchor="start" font-weight="400">Cardiff Metropolitan University</text><path d="M48 376H150" fill="none" stroke="#ffb86b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="408" font-size="20" fill="#fff" text-anchor="start" font-weight="500">Muddsair Sharif, PhD</text></svg>
+                    <div class="talk-text"><div class="item-title">Cardiff Metropolitan University, Großbritannien</div><p>DRL und GNN in der kontextbewussten Smart2Charge-App</p></div>
                 </div>
                 </div>
 
@@ -3207,7 +3244,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
             <p class="podcast-ask"><span class="lang-en">These are proposed episodes and talks. Dates will follow.</span><span class="lang-de" style="display:none;">Dies sind vorgeschlagene Folgen und Vorträge. Termine folgen.</span></p>
             <h3><span class="lang-en">Trustworthy AI</span><span class="lang-de" style="display:none;">Vertrauenswürdige KI</span></h3>
             <div class="episodes">
-                <div class="episode"><span class="lang-en"><svg class="cover" viewBox="0 0 800 450" role="img" aria-label="Title page: Can We Trust This Model? Building Trustworthy AI" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#12324a"/><rect width="10" height="450" fill="#5ee0c0"/><path d="M628 74L726 108V206C726 266 684 306 628 332C572 306 530 266 530 206V108z" fill="#5ee0c038" stroke="#5ee0c0" stroke-width="6" stroke-linejoin="round"/><g transform="translate(628 190) scale(1.55)"><rect x="-26" y="-20" width="52" height="40" rx="10" fill="#fff" stroke="none" stroke-width="2"/><circle cx="-11" cy="-2" r="5" fill="#12324a" stroke="none" stroke-width="2"/><circle cx="11" cy="-2" r="5" fill="#12324a" stroke="none" stroke-width="2"/><path d="M-9 10Q0 16 9 10" fill="none" stroke="#12324a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M0-20V-32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-36" r="5" fill="#5ee0c0" stroke="none" stroke-width="2"/></g><path d="M598 268l20 20 40-44" fill="none" stroke="#5ee0c0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><circle cx="492" cy="128" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><circle cx="764" cy="128" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><circle cx="492" cy="276" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><circle cx="764" cy="276" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><path d="M492 113V141M478 119H506M478 119l-6 12h12zM506 119l-6 12h12z" fill="none" stroke="#ffd166" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M748 128Q764 112 780 128Q764 144 748 128" fill="none" stroke="#7cc8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="764" cy="128" r="5" fill="#7cc8ff" stroke="none" stroke-width="2"/><g transform="translate(492 274) scale(0.72)"><path d="M-10-4V-13a10 10 0 0 1 20 0V-4" fill="none" stroke="#ff9ec4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="-17" y="-5" width="34" height="27" rx="5" fill="#ff9ec4" stroke="none" stroke-width="2"/><circle cx="0" cy="6" r="4" fill="#0d2536" stroke="none" stroke-width="2"/><path d="M0 7V13" fill="none" stroke="#0d2536" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(764 280) scale(0.5)"><circle cx="0" cy="-26" r="15" fill="#5ee0a0" stroke="none" stroke-width="2"/><path d="M-28 26a28 30 0 0 1 56 0z" fill="#5ee0a0"/></g><text x="48" y="66" font-size="16" fill="#5ee0c0" text-anchor="start" font-weight="500">TALK</text><text x="48" y="148" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Can We Trust</text><text x="48" y="192" font-size="36" fill="#fff" text-anchor="start" font-weight="700">This Model?</text><text x="48" y="236" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Building</text><text x="48" y="280" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Trustworthy AI</text><path d="M48 376H150" fill="none" stroke="#5ee0c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="408" font-size="20" fill="#fff" text-anchor="start" font-weight="500">Muddsair Sharif, PhD</text></svg></span><span class="lang-de" style="display:none;"><svg class="cover" viewBox="0 0 800 450" role="img" aria-label="Titelseite: Können wir diesem Modell vertrauen? Vertrauenswürdige KI entwickeln" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#12324a"/><rect width="10" height="450" fill="#5ee0c0"/><path d="M628 74L726 108V206C726 266 684 306 628 332C572 306 530 266 530 206V108z" fill="#5ee0c038" stroke="#5ee0c0" stroke-width="6" stroke-linejoin="round"/><g transform="translate(628 190) scale(1.55)"><rect x="-26" y="-20" width="52" height="40" rx="10" fill="#fff" stroke="none" stroke-width="2"/><circle cx="-11" cy="-2" r="5" fill="#12324a" stroke="none" stroke-width="2"/><circle cx="11" cy="-2" r="5" fill="#12324a" stroke="none" stroke-width="2"/><path d="M-9 10Q0 16 9 10" fill="none" stroke="#12324a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M0-20V-32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-36" r="5" fill="#5ee0c0" stroke="none" stroke-width="2"/></g><path d="M598 268l20 20 40-44" fill="none" stroke="#5ee0c0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><circle cx="492" cy="128" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><circle cx="764" cy="128" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><circle cx="492" cy="276" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><circle cx="764" cy="276" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><path d="M492 113V141M478 119H506M478 119l-6 12h12zM506 119l-6 12h12z" fill="none" stroke="#ffd166" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M748 128Q764 112 780 128Q764 144 748 128" fill="none" stroke="#7cc8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="764" cy="128" r="5" fill="#7cc8ff" stroke="none" stroke-width="2"/><g transform="translate(492 274) scale(0.72)"><path d="M-10-4V-13a10 10 0 0 1 20 0V-4" fill="none" stroke="#ff9ec4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="-17" y="-5" width="34" height="27" rx="5" fill="#ff9ec4" stroke="none" stroke-width="2"/><circle cx="0" cy="6" r="4" fill="#0d2536" stroke="none" stroke-width="2"/><path d="M0 7V13" fill="none" stroke="#0d2536" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(764 280) scale(0.5)"><circle cx="0" cy="-26" r="15" fill="#5ee0a0" stroke="none" stroke-width="2"/><path d="M-28 26a28 30 0 0 1 56 0z" fill="#5ee0a0"/></g><text x="48" y="66" font-size="16" fill="#5ee0c0" text-anchor="start" font-weight="500">VORTRAG</text><text x="48" y="148" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Können wir diesem</text><text x="48" y="192" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Modell vertrauen?</text><text x="48" y="236" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Vertrauenswürdige KI</text><text x="48" y="280" font-size="36" fill="#fff" text-anchor="start" font-weight="700">entwickeln</text><path d="M48 376H150" fill="none" stroke="#5ee0c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="408" font-size="20" fill="#fff" text-anchor="start" font-weight="500">Muddsair Sharif, PhD</text></svg></span><div class="episode-text"><p class="episode-title"><span class="lang-en">Can We Trust This Model? Building Trustworthy AI</span><span class="lang-de" style="display:none;">Können wir diesem Modell vertrauen? Vertrauenswürdige KI entwickeln</span></p><p><span class="lang-en">Four questions to ask before using a model: is it fair, transparent, private and under human control?</span><span class="lang-de" style="display:none;">Vier Fragen vor dem Einsatz eines Modells: Ist es fair, transparent, datenschutzgerecht und unter menschlicher Kontrolle?</span></p><p class="episode-from"><span class="lang-en">New topic</span><span class="lang-de" style="display:none;">Neues Thema</span></p></div></div>
+                <div class="episode"><span class="lang-en"><svg class="cover" viewBox="0 0 800 450" role="img" aria-label="Title page: Can We Trust This Model? Building Trustworthy AI" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#12324a"/><rect width="10" height="450" fill="#5ee0c0"/><path d="M628 74L726 108V206C726 266 684 306 628 332C572 306 530 266 530 206V108z" fill="#5ee0c038" stroke="#5ee0c0" stroke-width="6" stroke-linejoin="round"/><g transform="translate(628 190) scale(1.55)"><rect x="-26" y="-20" width="52" height="40" rx="10" fill="#fff" stroke="none" stroke-width="2"/><circle cx="-11" cy="-2" r="5" fill="#12324a" stroke="none" stroke-width="2"/><circle cx="11" cy="-2" r="5" fill="#12324a" stroke="none" stroke-width="2"/><path d="M-9 10Q0 16 9 10" fill="none" stroke="#12324a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M0-20V-32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-36" r="5" fill="#5ee0c0" stroke="none" stroke-width="2"/></g><path d="M598 268l20 20 40-44" fill="none" stroke="#5ee0c0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><circle cx="492" cy="128" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><circle cx="764" cy="128" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><circle cx="492" cy="276" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><circle cx="764" cy="276" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><path d="M492 113V141M478 119H506M478 119l-6 12h12zM506 119l-6 12h12z" fill="none" stroke="#ffd166" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M748 128Q764 112 780 128Q764 144 748 128" fill="none" stroke="#7cc8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="764" cy="128" r="5" fill="#7cc8ff" stroke="none" stroke-width="2"/><g transform="translate(492 274) scale(0.72)"><path d="M-10-4V-13a10 10 0 0 1 20 0V-4" fill="none" stroke="#ff9ec4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="-17" y="-5" width="34" height="27" rx="5" fill="#ff9ec4" stroke="none" stroke-width="2"/><circle cx="0" cy="6" r="4" fill="#0d2536" stroke="none" stroke-width="2"/><path d="M0 7V13" fill="none" stroke="#0d2536" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(764 280) scale(0.5)"><circle cx="0" cy="-26" r="15" fill="#5ee0a0" stroke="none" stroke-width="2"/><path d="M-28 26a28 30 0 0 1 56 0z" fill="#5ee0a0"/></g><text x="48" y="66" font-size="16" fill="#5ee0c0" text-anchor="start" font-weight="500">TALK</text><text x="48" y="148" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Can We Trust</text><text x="48" y="192" font-size="36" fill="#fff" text-anchor="start" font-weight="700">This Model?</text><text x="48" y="236" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Building</text><text x="48" y="280" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Trustworthy AI</text><path d="M48 376H150" fill="none" stroke="#5ee0c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="408" font-size="20" fill="#fff" text-anchor="start" font-weight="500">Muddsair Sharif, PhD</text></svg></span><span class="lang-de" style="display:none;"><svg class="cover" viewBox="0 0 800 450" role="img" aria-label="Titelseite: Können wir diesem Modell vertrauen? Vertrauenswürdige KI entwickeln" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#12324a"/><rect width="10" height="450" fill="#5ee0c0"/><path d="M628 74L726 108V206C726 266 684 306 628 332C572 306 530 266 530 206V108z" fill="#5ee0c038" stroke="#5ee0c0" stroke-width="6" stroke-linejoin="round"/><g transform="translate(628 190) scale(1.55)"><rect x="-26" y="-20" width="52" height="40" rx="10" fill="#fff" stroke="none" stroke-width="2"/><circle cx="-11" cy="-2" r="5" fill="#12324a" stroke="none" stroke-width="2"/><circle cx="11" cy="-2" r="5" fill="#12324a" stroke="none" stroke-width="2"/><path d="M-9 10Q0 16 9 10" fill="none" stroke="#12324a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M0-20V-32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-36" r="5" fill="#5ee0c0" stroke="none" stroke-width="2"/></g><path d="M598 268l20 20 40-44" fill="none" stroke="#5ee0c0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><circle cx="492" cy="128" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><circle cx="764" cy="128" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><circle cx="492" cy="276" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><circle cx="764" cy="276" r="27" fill="#0d2536" stroke="#fff" stroke-width="3"/><path d="M492 113V141M478 119H506M478 119l-6 12h12zM506 119l-6 12h12z" fill="none" stroke="#ffd166" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M748 128Q764 112 780 128Q764 144 748 128" fill="none" stroke="#7cc8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="764" cy="128" r="5" fill="#7cc8ff" stroke="none" stroke-width="2"/><g transform="translate(492 274) scale(0.72)"><path d="M-10-4V-13a10 10 0 0 1 20 0V-4" fill="none" stroke="#ff9ec4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="-17" y="-5" width="34" height="27" rx="5" fill="#ff9ec4" stroke="none" stroke-width="2"/><circle cx="0" cy="6" r="4" fill="#0d2536" stroke="none" stroke-width="2"/><path d="M0 7V13" fill="none" stroke="#0d2536" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(764 280) scale(0.5)"><circle cx="0" cy="-26" r="15" fill="#5ee0a0" stroke="none" stroke-width="2"/><path d="M-28 26a28 30 0 0 1 56 0z" fill="#5ee0a0"/></g><text x="48" y="66" font-size="16" fill="#5ee0c0" text-anchor="start" font-weight="500">VORTRAG</text><text x="48" y="148" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Können wir diesem</text><text x="48" y="192" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Modell vertrauen?</text><text x="48" y="236" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Vertrauenswürdige KI</text><text x="48" y="280" font-size="36" fill="#fff" text-anchor="start" font-weight="700">entwickeln</text><path d="M48 376H150" fill="none" stroke="#5ee0c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="408" font-size="20" fill="#fff" text-anchor="start" font-weight="500">Muddsair Sharif, PhD</text></svg></span><div class="episode-text"><p class="episode-title"><span class="lang-en">Can We Trust This Model? Building Trustworthy AI</span><span class="lang-de" style="display:none;">Können wir diesem Modell vertrauen? Vertrauenswürdige KI entwickeln</span></p><p><span class="lang-en">Four questions to ask before using a model: is it fair, transparent, private and under human control?</span><span class="lang-de" style="display:none;">Vier Fragen vor dem Einsatz eines Modells: Ist es fair, transparent, datenschutzgerecht und unter menschlicher Kontrolle?</span></p><p class="episode-from"><span class="lang-en">Linked to my preprint on trustworthy multi-agent AI</span><span class="lang-de" style="display:none;">Passend zu meinem Preprint über vertrauenswürdige Multi-Agenten-KI</span></p></div></div>
                 <div class="episode"><span class="lang-en"><svg class="cover" viewBox="0 0 800 450" role="img" aria-label="Title page: Explain Yourself! Making Deep Reinforcement Learning Clear" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#33260f"/><rect width="10" height="450" fill="#ffc15e"/><path d="M500 130L588 110" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 130L588 174" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 130L588 238" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 130L588 302" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 206L588 110" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 206L588 174" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 206L588 238" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 206L588 302" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 282L588 110" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 282L588 174" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 282L588 238" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 282L588 302" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="500" cy="130" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><circle cx="500" cy="206" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><circle cx="500" cy="282" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><circle cx="588" cy="110" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><circle cx="588" cy="174" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><circle cx="588" cy="238" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><circle cx="588" cy="302" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><path d="M500 206L588 174L664 190" fill="none" stroke="#ffc15e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="500" cy="206" r="15" fill="#ffc15e" stroke="none" stroke-width="2"/><circle cx="588" cy="174" r="15" fill="#ffc15e" stroke="none" stroke-width="2"/><circle cx="690" cy="188" r="72" fill="#fff" stroke="#ffc15e" stroke-width="9"/><path d="M742 242L784 288" fill="none" stroke="#ffc15e" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" /><rect x="650" y="156" width="84" height="14" rx="3" fill="#2f8f5b" stroke="none" stroke-width="2"/><rect x="650" y="180" width="56" height="14" rx="3" fill="#e08a1e" stroke="none" stroke-width="2"/><rect x="650" y="204" width="32" height="14" rx="3" fill="#b9573f" stroke="none" stroke-width="2"/><text x="48" y="66" font-size="16" fill="#ffc15e" text-anchor="start" font-weight="500">PODCAST</text><text x="48" y="148" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Explain Yourself!</text><text x="48" y="192" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Making Deep</text><text x="48" y="236" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Reinforcement</text><text x="48" y="280" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Learning Clear</text><path d="M48 376H150" fill="none" stroke="#ffc15e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="408" font-size="20" fill="#fff" text-anchor="start" font-weight="500">Muddsair Sharif, PhD</text></svg></span><span class="lang-de" style="display:none;"><svg class="cover" viewBox="0 0 800 450" role="img" aria-label="Titelseite: Erklär dich! Deep Reinforcement Learning verständlich machen" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#33260f"/><rect width="10" height="450" fill="#ffc15e"/><path d="M500 130L588 110" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 130L588 174" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 130L588 238" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 130L588 302" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 206L588 110" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 206L588 174" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 206L588 238" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 206L588 302" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 282L588 110" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 282L588 174" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 282L588 238" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 282L588 302" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="500" cy="130" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><circle cx="500" cy="206" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><circle cx="500" cy="282" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><circle cx="588" cy="110" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><circle cx="588" cy="174" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><circle cx="588" cy="238" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><circle cx="588" cy="302" r="12" fill="#a8926a" stroke="none" stroke-width="2"/><path d="M500 206L588 174L664 190" fill="none" stroke="#ffc15e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="500" cy="206" r="15" fill="#ffc15e" stroke="none" stroke-width="2"/><circle cx="588" cy="174" r="15" fill="#ffc15e" stroke="none" stroke-width="2"/><circle cx="690" cy="188" r="72" fill="#fff" stroke="#ffc15e" stroke-width="9"/><path d="M742 242L784 288" fill="none" stroke="#ffc15e" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" /><rect x="650" y="156" width="84" height="14" rx="3" fill="#2f8f5b" stroke="none" stroke-width="2"/><rect x="650" y="180" width="56" height="14" rx="3" fill="#e08a1e" stroke="none" stroke-width="2"/><rect x="650" y="204" width="32" height="14" rx="3" fill="#b9573f" stroke="none" stroke-width="2"/><text x="48" y="66" font-size="16" fill="#ffc15e" text-anchor="start" font-weight="500">PODCAST</text><text x="48" y="148" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Erklär dich!</text><text x="48" y="192" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Deep Reinforcement</text><text x="48" y="236" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Learning verständlich</text><text x="48" y="280" font-size="36" fill="#fff" text-anchor="start" font-weight="700">machen</text><path d="M48 376H150" fill="none" stroke="#ffc15e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="408" font-size="20" fill="#fff" text-anchor="start" font-weight="500">Muddsair Sharif, PhD</text></svg></span><div class="episode-text"><p class="episode-title"><span class="lang-en">Explain Yourself! Making Deep Reinforcement Learning Clear</span><span class="lang-de" style="display:none;">Erklär dich! Deep Reinforcement Learning verständlich machen</span></p><p><span class="lang-en">How to show people why an agent chose an action, with EV charging as the example.</span><span class="lang-de" style="display:none;">Wie man Menschen zeigt, warum ein Agent eine Aktion gewählt hat, am Beispiel des Ladens von E-Autos.</span></p><p class="episode-from"><span class="lang-en">New topic</span><span class="lang-de" style="display:none;">Neues Thema</span></p></div></div>
                 <div class="episode"><span class="lang-en"><svg class="cover" viewBox="0 0 800 450" role="img" aria-label="Title page: Learning Together, Keeping Data Private: Federated Learning" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0f3040"/><rect width="10" height="450" fill="#7cd4ff"/><path d="M628 142V178" fill="none" stroke="#7cd4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/><path transform="translate(628 118) scale(.98)" d="M-60 30a30 30 0 0 1 4-60a42 42 0 0 1 78-12a34 34 0 0 1 40 36a19 19 0 0 1-4 36z" fill="#7cd4ff3f" stroke="#7cd4ff" stroke-width="4"/><circle cx="612" cy="112" r="7" fill="#fff" stroke="none" stroke-width="2"/><circle cx="640" cy="98" r="7" fill="#fff" stroke="none" stroke-width="2"/><circle cx="642" cy="128" r="7" fill="#fff" stroke="none" stroke-width="2"/><path d="M612 112L640 98L642 128z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M522 226L594 164" fill="none" stroke="#7cd4ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><rect x="482" y="230" width="80" height="58" rx="6" fill="#0c2233" stroke="#ffd166" stroke-width="2"/><path d="M472 298H572" fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(522 256) scale(1)"><path d="M-10-4V-13a10 10 0 0 1 20 0V-4" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="-17" y="-5" width="34" height="27" rx="5" fill="#ffd166" stroke="none" stroke-width="2"/><circle cx="0" cy="6" r="4" fill="#0c2233" stroke="none" stroke-width="2"/><path d="M0 7V13" fill="none" stroke="#0c2233" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M628 226L628 158" fill="none" stroke="#7cd4ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><rect x="588" y="230" width="80" height="58" rx="6" fill="#0c2233" stroke="#ff9ec4" stroke-width="2"/><path d="M578 298H678" fill="none" stroke="#ff9ec4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(628 256) scale(1)"><path d="M-10-4V-13a10 10 0 0 1 20 0V-4" fill="none" stroke="#ff9ec4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="-17" y="-5" width="34" height="27" rx="5" fill="#ff9ec4" stroke="none" stroke-width="2"/><circle cx="0" cy="6" r="4" fill="#0c2233" stroke="none" stroke-width="2"/><path d="M0 7V13" fill="none" stroke="#0c2233" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M734 226L662 164" fill="none" stroke="#7cd4ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><rect x="694" y="230" width="80" height="58" rx="6" fill="#0c2233" stroke="#7cc8ff" stroke-width="2"/><path d="M684 298H784" fill="none" stroke="#7cc8ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(734 256) scale(1)"><path d="M-10-4V-13a10 10 0 0 1 20 0V-4" fill="none" stroke="#7cc8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="-17" y="-5" width="34" height="27" rx="5" fill="#7cc8ff" stroke="none" stroke-width="2"/><circle cx="0" cy="6" r="4" fill="#0c2233" stroke="none" stroke-width="2"/><path d="M0 7V13" fill="none" stroke="#0c2233" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><text x="48" y="66" font-size="16" fill="#7cd4ff" text-anchor="start" font-weight="500">TALK</text><text x="48" y="170" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Learning Together,</text><text x="48" y="214" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Keeping Data Private:</text><text x="48" y="258" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Federated Learning</text><path d="M48 376H150" fill="none" stroke="#7cd4ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="408" font-size="20" fill="#fff" text-anchor="start" font-weight="500">Muddsair Sharif, PhD</text></svg></span><span class="lang-de" style="display:none;"><svg class="cover" viewBox="0 0 800 450" role="img" aria-label="Titelseite: Gemeinsam lernen, Daten schützen: Föderiertes Lernen" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0f3040"/><rect width="10" height="450" fill="#7cd4ff"/><path d="M628 142V178" fill="none" stroke="#7cd4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/><path transform="translate(628 118) scale(.98)" d="M-60 30a30 30 0 0 1 4-60a42 42 0 0 1 78-12a34 34 0 0 1 40 36a19 19 0 0 1-4 36z" fill="#7cd4ff3f" stroke="#7cd4ff" stroke-width="4"/><circle cx="612" cy="112" r="7" fill="#fff" stroke="none" stroke-width="2"/><circle cx="640" cy="98" r="7" fill="#fff" stroke="none" stroke-width="2"/><circle cx="642" cy="128" r="7" fill="#fff" stroke="none" stroke-width="2"/><path d="M612 112L640 98L642 128z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M522 226L594 164" fill="none" stroke="#7cd4ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><rect x="482" y="230" width="80" height="58" rx="6" fill="#0c2233" stroke="#ffd166" stroke-width="2"/><path d="M472 298H572" fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(522 256) scale(1)"><path d="M-10-4V-13a10 10 0 0 1 20 0V-4" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="-17" y="-5" width="34" height="27" rx="5" fill="#ffd166" stroke="none" stroke-width="2"/><circle cx="0" cy="6" r="4" fill="#0c2233" stroke="none" stroke-width="2"/><path d="M0 7V13" fill="none" stroke="#0c2233" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M628 226L628 158" fill="none" stroke="#7cd4ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><rect x="588" y="230" width="80" height="58" rx="6" fill="#0c2233" stroke="#ff9ec4" stroke-width="2"/><path d="M578 298H678" fill="none" stroke="#ff9ec4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(628 256) scale(1)"><path d="M-10-4V-13a10 10 0 0 1 20 0V-4" fill="none" stroke="#ff9ec4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="-17" y="-5" width="34" height="27" rx="5" fill="#ff9ec4" stroke="none" stroke-width="2"/><circle cx="0" cy="6" r="4" fill="#0c2233" stroke="none" stroke-width="2"/><path d="M0 7V13" fill="none" stroke="#0c2233" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M734 226L662 164" fill="none" stroke="#7cd4ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9"/><rect x="694" y="230" width="80" height="58" rx="6" fill="#0c2233" stroke="#7cc8ff" stroke-width="2"/><path d="M684 298H784" fill="none" stroke="#7cc8ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(734 256) scale(1)"><path d="M-10-4V-13a10 10 0 0 1 20 0V-4" fill="none" stroke="#7cc8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="-17" y="-5" width="34" height="27" rx="5" fill="#7cc8ff" stroke="none" stroke-width="2"/><circle cx="0" cy="6" r="4" fill="#0c2233" stroke="none" stroke-width="2"/><path d="M0 7V13" fill="none" stroke="#0c2233" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><text x="48" y="66" font-size="16" fill="#7cd4ff" text-anchor="start" font-weight="500">VORTRAG</text><text x="48" y="170" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Gemeinsam lernen,</text><text x="48" y="214" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Daten schützen:</text><text x="48" y="258" font-size="36" fill="#fff" text-anchor="start" font-weight="700">Föderiertes Lernen</text><path d="M48 376H150" fill="none" stroke="#7cd4ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><text x="48" y="408" font-size="20" fill="#fff" text-anchor="start" font-weight="500">Muddsair Sharif, PhD</text></svg></span><div class="episode-text"><p class="episode-title"><span class="lang-en">Learning Together, Keeping Data Private: Federated Learning</span><span class="lang-de" style="display:none;">Gemeinsam lernen, Daten schützen: Föderiertes Lernen</span></p><p><span class="lang-en">How models can learn from many places while the personal data stays where it is.</span><span class="lang-de" style="display:none;">Wie Modelle an vielen Orten lernen, während die persönlichen Daten dort bleiben, wo sie sind.</span></p><p class="episode-from"><span class="lang-en">From the KNIGHT project</span><span class="lang-de" style="display:none;">Aus dem Projekt KNIGHT</span></p></div></div>
             </div>
@@ -3230,8 +3267,8 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
         <div id="booking" class="tab-content">
             <h2><span class="lang-en">Book a Session or Talk</span><span class="lang-de" style="display:none;">Gespräch oder Vortrag reservieren</span></h2>
             <p id="book-open" class="book-open"></p>
-            <fieldset class="book-kinds"><legend><span class="lang-en">What would you like to reserve?</span><span class="lang-de" style="display:none;">Was möchten Sie reservieren?</span></legend><label><input type="radio" name="b-who" value="student" checked><span><strong><span class="lang-en">Student session</span><span class="lang-de" style="display:none;">Gespräch für Studierende</span></strong><b><span class="lang-en">5 € per 15 minutes</span><span class="lang-de" style="display:none;">5 € pro 15 Minuten</span></b><small><span class="lang-en">Your thesis, a research article, AI or your career</span><span class="lang-de" style="display:none;">Abschlussarbeit, Forschungsartikel, KI oder Karriere</span></small></span></label><label><input type="radio" name="b-who" value="uni"><span><strong><span class="lang-en">University talk or workshop</span><span class="lang-de" style="display:none;">Vortrag oder Workshop für Hochschulen</span></strong><b><span class="lang-en">On request</span><span class="lang-de" style="display:none;">Auf Anfrage</span></b><small><span class="lang-en">Any university, on site or online, 45 minutes to 3 hours</span><span class="lang-de" style="display:none;">Jede Hochschule, vor Ort oder online, 45 Minuten bis 3 Stunden</span></small></span></label><label><input type="radio" name="b-who" value="other"><span><strong><span class="lang-en">Company or other guest</span><span class="lang-de" style="display:none;">Unternehmen oder andere Gäste</span></strong><b><span class="lang-en">On request</span><span class="lang-de" style="display:none;">Auf Anfrage</span></b><small><span class="lang-en">Consulting on AI and digital transformation</span><span class="lang-de" style="display:none;">Beratung zu KI und digitaler Transformation</span></small></span></label></fieldset>
-            <p class="book-note"><span class="lang-en">Prices on request depend on demand. You receive the exact price before you decide. Sessions and talks start in April 2027.</span><span class="lang-de" style="display:none;">Preise auf Anfrage richten sich nach der Nachfrage. Sie erhalten den genauen Preis, bevor Sie sich entscheiden. Gespräche und Vorträge beginnen im April 2027.</span></p>
+            <fieldset class="book-kinds"><legend><span class="lang-en">What would you like to reserve?</span><span class="lang-de" style="display:none;">Was möchten Sie reservieren?</span></legend><label><input type="radio" name="b-who" value="student" checked><span><strong><span class="lang-en">Student session</span><span class="lang-de" style="display:none;">Gespräch für Studierende</span></strong><b id="b-offer"><span class="lang-en">Free until 31 March 2027</span><span class="lang-de" style="display:none;">Kostenlos bis 31. März 2027</span></b><b id="b-normal" hidden><span class="lang-en">5 € per 15 minutes</span><span class="lang-de" style="display:none;">5 € pro 15 Minuten</span></b><small><span class="lang-en">Thesis, AI, study abroad or career. 10 places every week. From April 2027 the price is 5 € per 15 minutes</span><span class="lang-de" style="display:none;">Abschlussarbeit, KI, Auslandsstudium oder Karriere. Jede Woche 10 Plätze. Ab April 2027 kosten 15 Minuten 5 €</span></small></span></label><label><input type="radio" name="b-who" value="uni"><span><strong><span class="lang-en">University talk or workshop</span><span class="lang-de" style="display:none;">Vortrag oder Workshop für Hochschulen</span></strong><b><span class="lang-en">On request</span><span class="lang-de" style="display:none;">Auf Anfrage</span></b><small><span class="lang-en">Any university, on site or online, 45 minutes to 3 hours</span><span class="lang-de" style="display:none;">Jede Hochschule, vor Ort oder online, 45 Minuten bis 3 Stunden</span></small></span></label><label><input type="radio" name="b-who" value="other"><span><strong><span class="lang-en">Company or other guest</span><span class="lang-de" style="display:none;">Unternehmen oder andere Gäste</span></strong><b><span class="lang-en">On request</span><span class="lang-de" style="display:none;">Auf Anfrage</span></b><small><span class="lang-en">Consulting on AI and digital transformation</span><span class="lang-de" style="display:none;">Beratung zu KI und digitaler Transformation</span></small></span></label></fieldset>
+            <p class="book-note"><span class="lang-en">Prices on request depend on demand. You receive the exact price before you decide. University talks and company meetings start in April 2027.</span><span class="lang-de" style="display:none;">Preise auf Anfrage richten sich nach der Nachfrage. Sie erhalten den genauen Preis, bevor Sie sich entscheiden. Vorträge an Hochschulen und Firmentermine beginnen im April 2027.</span></p>
             <div class="book">
                 <div class="book-cal">
                     <div class="book-head"><button type="button" id="b-prev">‹</button><h3 id="b-month" aria-live="polite"></h3><button type="button" id="b-next">›</button></div>
@@ -3241,6 +3278,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
                 </div>
                 <div class="book-side">
                     <fieldset id="b-len"><legend><span class="lang-en">Length</span><span class="lang-de" style="display:none;">Dauer</span></legend><div id="b-lens"></div></fieldset>
+                    <div id="b-student" class="field"><label for="b-area"><span class="lang-en">What is it about?</span><span class="lang-de" style="display:none;">Worum geht es?</span></label><select id="b-area"><option value="thesis" data-en="Thesis or research article" data-de="Abschlussarbeit oder Forschungsartikel">Thesis or research article</option><option value="ai" data-en="AI and reinforcement learning" data-de="KI und Reinforcement Learning">AI and reinforcement learning</option><option value="abroad" data-en="Study abroad advice" data-de="Beratung zum Auslandsstudium">Study abroad advice</option><option value="career" data-en="Career guidance" data-de="Karriereberatung">Career guidance</option></select><p id="b-hint"></p></div>
                     <div id="b-uni" hidden>
                         <div class="field"><label for="b-name"><span class="lang-en">University and department</span><span class="lang-de" style="display:none;">Hochschule und Fakultät</span></label><input id="b-name" type="text" maxlength="90" autocomplete="organization" aria-describedby="b-name-error"><p class="field-error" id="b-name-error"></p></div>
                         <div class="field"><label for="b-topic"><span class="lang-en">Topic</span><span class="lang-de" style="display:none;">Thema</span></label><select id="b-topic"><optgroup data-en="Guest Lectures" data-de="Gastvorträge" label="Guest Lectures"><option value="From Q-Learning to Multi-Agent Deep Reinforcement Learning" data-en="From Q-Learning to Multi-Agent Deep Reinforcement Learning" data-de="Von Q-Learning zu Multi-Agenten-Deep-Reinforcement-Learning">From Q-Learning to Multi-Agent Deep Reinforcement Learning</option><option value="Context-Aware Agents for Smart EV and E-Bike Charging" data-en="Context-Aware Agents for Smart EV and E-Bike Charging" data-de="Kontextbewusste Agenten für das intelligente Laden von E-Fahrzeugen und E-Bikes">Context-Aware Agents for Smart EV and E-Bike Charging</option><option value="AI for Personalised Education" data-en="AI for Personalised Education" data-de="KI für personalisierte Bildung">AI for Personalised Education</option></optgroup><optgroup data-en="Hands-on Workshops" data-de="Praxis-Workshops" label="Hands-on Workshops"><option value="Deep Reinforcement Learning with Python and PyTorch" data-en="Deep Reinforcement Learning with Python and PyTorch" data-de="Deep Reinforcement Learning mit Python und PyTorch">Deep Reinforcement Learning with Python and PyTorch</option><option value="Building Agentic AI Systems with CrewAI" data-en="Building Agentic AI Systems with CrewAI" data-de="Agentische KI-Systeme mit CrewAI entwickeln">Building Agentic AI Systems with CrewAI</option><option value="Digital Maturity and AI-Driven Business Models" data-en="Digital Maturity and AI-Driven Business Models" data-de="Digitale Reife und KI-getriebene Geschäftsmodelle">Digital Maturity and AI-Driven Business Models</option></optgroup><optgroup data-en="Proposed talks" data-de="Vorgeschlagene Vorträge" label="Proposed talks"><option value="Can We Trust This Model? Building Trustworthy AI" data-en="Can We Trust This Model? Building Trustworthy AI" data-de="Können wir diesem Modell vertrauen? Vertrauenswürdige KI entwickeln">Can We Trust This Model? Building Trustworthy AI</option><option value="Explain Yourself! Making Deep Reinforcement Learning Clear" data-en="Explain Yourself! Making Deep Reinforcement Learning Clear" data-de="Erklär dich! Deep Reinforcement Learning verständlich machen">Explain Yourself! Making Deep Reinforcement Learning Clear</option><option value="Learning Together, Keeping Data Private: Federated Learning" data-en="Learning Together, Keeping Data Private: Federated Learning" data-de="Gemeinsam lernen, Daten schützen: Föderiertes Lernen">Learning Together, Keeping Data Private: Federated Learning</option><option value="When AI Agents Become Study Partners" data-en="When AI Agents Become Study Partners" data-de="Wenn KI-Agenten zu Lernpartnern werden">When AI Agents Become Study Partners</option><option value="Who Charges First? Fair and Smart EV Charging with Reinforcement Learning" data-en="Who Charges First? Fair and Smart EV Charging with Reinforcement Learning" data-de="Wer lädt zuerst? Faires und intelligentes Laden mit Reinforcement Learning">Who Charges First? Fair and Smart EV Charging with Reinforcement Learning</option><option value="The Last Mile: Can AI Agents Run a Delivery Fleet?" data-en="The Last Mile: Can AI Agents Run a Delivery Fleet?" data-de="Die letzte Meile: Können KI-Agenten eine Lieferflotte steuern?">The Last Mile: Can AI Agents Run a Delivery Fleet?</option><option value="Listening to Traffic: What Can AI Hear on the Road?" data-en="Listening to Traffic: What Can AI Hear on the Road?" data-de="Dem Verkehr zuhören: Was hört KI auf der Straße?">Listening to Traffic: What Can AI Hear on the Road?</option><option value="From Laptop to Supercomputer: Automating Research Software" data-en="From Laptop to Supercomputer: Automating Research Software" data-de="Vom Laptop zum Supercomputer: Forschungssoftware automatisieren">From Laptop to Supercomputer: Automating Research Software</option><option value="Smart Roads: Bringing Data to a Traditional Industry" data-en="Smart Roads: Bringing Data to a Traditional Industry" data-de="Intelligente Straßen: Daten für eine traditionelle Branche">Smart Roads: Bringing Data to a Traditional Industry</option><option value="How to Write and Publish a Strong Article in a Few Pages" data-en="How to Write and Publish a Strong Article in a Few Pages" data-de="Wie man einen starken Artikel auf wenigen Seiten schreibt und veröffentlicht">How to Write and Publish a Strong Article in a Few Pages</option></optgroup><option value="Another topic" data-en="Another topic" data-de="Ein anderes Thema">Another topic</option></select></div>
@@ -3248,26 +3286,12 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
                     </div>
                     <p class="book-label" id="b-day" aria-live="polite"></p>
                     <div id="b-slots"></div>
+                    <p id="b-left"></p>
                     <div class="book-sum" id="b-box" hidden><p id="b-sum" aria-live="polite"></p><p id="b-local"></p></div>
                     <button type="button" id="b-go" disabled></button>
-                    <p class="contact-privacy"><span class="lang-en">This is a request, not yet a booking: it is agreed only when I confirm the time and price by email.</span><span class="lang-de" style="display:none;">Dies ist eine Anfrage, noch keine Buchung: Sie ist erst vereinbart, wenn ich Zeit und Preis per E-Mail bestätige.</span></p>
+                    <p class="contact-privacy"><span class="lang-en">The assistant holds the time for you. The booking becomes final when I confirm it, with the price, by email.</span><span class="lang-de" style="display:none;">Der Assistent hält die Zeit für Sie frei. Endgültig ist die Buchung, wenn ich sie mit dem Preis per E-Mail bestätige.</span></p>
                 </div>
             </div>
-        </div>
-
-        <!-- Visitors Tab -->
-        <div id="visitors" class="tab-content">
-            <h2><span class="lang-en">Visitor Ranking</span><span class="lang-de" style="display:none;">Besucher-Ranking</span></h2>
-            <dl class="visit-totals">
-                <div><dt><span class="lang-en">Anonymous visitors in total</span><span class="lang-de" style="display:none;">Anonyme Besucher insgesamt</span></dt><dd id="people-all">–</dd></div>
-                <div><dt><span class="lang-en">Anonymous visitors this month</span><span class="lang-de" style="display:none;">Anonyme Besucher in diesem Monat</span></dt><dd id="people-month">–</dd></div>
-                <div><dt><span class="lang-en">Visits in total</span><span class="lang-de" style="display:none;">Besuche insgesamt</span></dt><dd id="visits-all">–</dd></div>
-                <div><dt><span class="lang-en">Visits this month</span><span class="lang-de" style="display:none;">Besuche in diesem Monat</span></dt><dd id="visits-month">–</dd></div>
-            </dl>
-            <h3><span class="lang-en">Most visited sections</span><span class="lang-de" style="display:none;">Meistbesuchte Bereiche</span></h3>
-            <ol id="visit-rank"></ol>
-            <p id="visit-state" role="status"></p>
-            <p class="contact-privacy"><span class="lang-en">Visitors are counted anonymously: each browser counts once in total and once per month. For this, your browser remembers only the month of your last visit, with no name or ID. Every time the page is loaded counts as one visit, and each section counts once per visit when it is opened. The counter service Abacus (abacus.jasoncameron.dev) keeps the numbers. This website sets no cookies for it and sends no names; as with any web request, the service receives your IP address.</span><span class="lang-de" style="display:none;">Besucher werden anonym gezählt: Jeder Browser zählt einmal insgesamt und einmal pro Monat. Dafür merkt sich Ihr Browser nur den Monat Ihres letzten Besuchs, ohne Namen oder Kennung. Jedes Laden der Seite zählt als ein Besuch, und jeder Bereich zählt pro Besuch einmal, wenn er geöffnet wird. Der Zähldienst Abacus (abacus.jasoncameron.dev) speichert die Zahlen. Diese Website setzt dafür keine Cookies und übermittelt keine Namen; wie bei jeder Webanfrage erhält der Dienst Ihre IP-Adresse.</span></p>
         </div>
 
         <!-- Contact Tab -->
@@ -3287,7 +3311,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
                 </div>
                 <div class="field">
                     <label for="c-purpose"><span class="lang-en">Purpose of contact</span><span class="lang-de" style="display:none;">Grund der Kontaktaufnahme</span></label>
-                    <select id="c-purpose" name="purpose" aria-describedby="c-purpose-error"><option value="" data-en="Please choose" data-de="Bitte wählen">Please choose</option><option value="Job or position" data-en="Job or position" data-de="Stellenangebot">Job or position</option><option value="Research collaboration" data-en="Research collaboration" data-de="Forschungskooperation">Research collaboration</option><option value="Guest lecture or workshop" data-en="Guest lecture or workshop" data-de="Gastvortrag oder Workshop">Guest lecture or workshop</option><option value="Digital transformation consulting" data-en="Digital transformation consulting" data-de="Beratung zur digitalen Transformation">Digital transformation consulting</option><option value="Thesis supervision" data-en="Thesis supervision" data-de="Betreuung einer Abschlussarbeit">Thesis supervision</option><option value="Podcast: guest or topic" data-en="Podcast: guest or topic" data-de="Podcast: Gast oder Thema">Podcast: guest or topic</option><option value="One-to-one session" data-en="One-to-one session" data-de="Einzelgespräch">One-to-one session</option><option value="Other" data-en="Other" data-de="Sonstiges">Other</option></select>
+                    <select id="c-purpose" name="purpose" aria-describedby="c-purpose-error"><option value="" data-en="Please choose" data-de="Bitte wählen">Please choose</option><option value="Job or position" data-en="Job or position" data-de="Stellenangebot">Job or position</option><option value="Research collaboration" data-en="Research collaboration" data-de="Forschungskooperation">Research collaboration</option><option value="Guest lecture or workshop" data-en="Guest lecture or workshop" data-de="Gastvortrag oder Workshop">Guest lecture or workshop</option><option value="Digital transformation consulting" data-en="Digital transformation consulting" data-de="Beratung zur digitalen Transformation">Digital transformation consulting</option><option value="Thesis supervision" data-en="Thesis supervision" data-de="Betreuung einer Abschlussarbeit">Thesis supervision</option><option value="Podcast: guest or topic" data-en="Podcast: guest or topic" data-de="Podcast: Gast oder Thema">Podcast: guest or topic</option><option value="One-to-one session" data-en="One-to-one session" data-de="Einzelgespräch">One-to-one session</option><option value="Study abroad advice" data-en="Study abroad advice" data-de="Beratung zum Auslandsstudium">Study abroad advice</option><option value="Career guidance" data-en="Career guidance" data-de="Karriereberatung">Career guidance</option><option value="Other" data-en="Other" data-de="Sonstiges">Other</option></select>
                     <p class="field-error" id="c-purpose-error"></p>
                 </div>
                 <div class="field">
@@ -3314,7 +3338,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
             <p><span class="lang-en">© 2026 Muddsair Sharif. All rights reserved. The design, code, texts, pictures, animations, simulations and CV files of this website are protected by copyright, unless another owner is named.</span><span class="lang-de" style="display:none;">© 2026 Muddsair Sharif. Alle Rechte vorbehalten. Gestaltung, Code, Texte, Bilder, Animationen, Simulationen und Lebensläufe dieser Website sind urheberrechtlich geschützt, sofern kein anderer Rechteinhaber genannt ist.</span></p>
             <p><span class="lang-en">You may link to this website and quote from it if you name the source. Please ask for my written permission before you copy, change, publish or sell larger parts of it.</span><span class="lang-de" style="display:none;">Sie dürfen auf diese Website verlinken und daraus mit Quellenangabe zitieren. Bitte holen Sie meine schriftliche Erlaubnis ein, bevor Sie größere Teile kopieren, verändern, veröffentlichen oder verkaufen.</span></p>
             <p><span class="lang-en">Without my written permission, it is not permitted to copy this website or present it as your own, to collect its contents automatically in bulk, or to use them to train AI models. I reserve the right to use the contents for text and data mining (Section 44b(3) of the German Copyright Act, UrhG). Search engines may index the website.</span><span class="lang-de" style="display:none;">Ohne meine schriftliche Erlaubnis ist es nicht gestattet, diese Website zu kopieren oder als eigene auszugeben, ihre Inhalte automatisiert in großem Umfang zu sammeln oder zum Training von KI-Modellen zu verwenden. Die Nutzung der Inhalte für Text und Data Mining behalte ich mir vor (§ 44b Abs. 3 UrhG). Suchmaschinen dürfen die Website indexieren.</span></p>
-            <p><span class="lang-en">It is also not permitted to attack or manipulate this website, its contact form or its visitor counter, or to use them for spam.</span><span class="lang-de" style="display:none;">Ebenso ist es nicht gestattet, diese Website, ihr Kontaktformular oder ihren Besucherzähler anzugreifen, zu manipulieren oder für Spam zu verwenden.</span></p>
+            <p><span class="lang-en">It is also not permitted to attack or manipulate this website, its contact form or its booking calendar, or to use them for spam.</span><span class="lang-de" style="display:none;">Ebenso ist es nicht gestattet, diese Website, ihr Kontaktformular oder ihren Buchungskalender anzugreifen, zu manipulieren oder für Spam zu verwenden.</span></p>
             <p><span class="lang-en">Published articles are subject to the rights of their publishers, and code on GitHub to the licence of its repository. Names and logos of projects and organisations belong to their owners.</span><span class="lang-de" style="display:none;">Für veröffentlichte Artikel gelten die Rechte der Verlage, für Code auf GitHub die Lizenz des jeweiligen Repositorys. Namen und Logos von Projekten und Organisationen gehören ihren Inhabern.</span></p>
             <h3><span class="lang-en">Misuse and liability</span><span class="lang-de" style="display:none;">Missbrauch und Haftung</span></h3>
             <p><span class="lang-en">It is not permitted to use content from this website, my name, my CV or my photos to deceive others, to pretend to be me, or for unlawful purposes.</span><span class="lang-de" style="display:none;">Es ist nicht erlaubt, Inhalte dieser Website, meinen Namen, meinen Lebenslauf oder meine Fotos zu verwenden, um andere zu täuschen, sich als meine Person auszugeben oder rechtswidrige Zwecke zu verfolgen.</span></p>
@@ -3322,14 +3346,14 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
             <p><span class="lang-en">The content is for general information. The simulations are simplified and are not suitable for planning real systems. I do not guarantee that everything is complete, correct and up to date. The operators of linked websites are responsible for their own content.</span><span class="lang-de" style="display:none;">Die Inhalte dienen der allgemeinen Information. Die Simulationen sind vereinfacht und nicht für die Planung realer Systeme geeignet. Ich übernehme keine Gewähr für Vollständigkeit, Richtigkeit und Aktualität. Für verlinkte Websites sind deren Betreiber verantwortlich.</span></p>
             <p><span class="lang-en">These limits do not apply to intent or gross negligence, to injury to life, body or health, or where the law requires liability.</span><span class="lang-de" style="display:none;">Diese Beschränkungen gelten nicht bei Vorsatz oder grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit und soweit das Gesetz eine Haftung zwingend vorschreibt.</span></p>
             <h3><span class="lang-en">Your data</span><span class="lang-de" style="display:none;">Ihre Daten</span></h3>
-            <p><span class="lang-en">Muddsair Sharif is responsible for this website. It shows no advertising, sets no cookies and does not sell data. When you open it, these outside services receive your IP address:</span><span class="lang-de" style="display:none;">Verantwortlich für diese Website ist Muddsair Sharif. Sie zeigt keine Werbung, setzt keine Cookies und verkauft keine Daten. Wenn Sie sie öffnen, erhalten diese externen Dienste Ihre IP-Adresse:</span></p>
+            <p><span class="lang-en">Muddsair Sharif is responsible for this website. It shows no advertising, sets no cookies and does not sell data. These outside services receive your IP address when they are used:</span><span class="lang-de" style="display:none;">Verantwortlich für diese Website ist Muddsair Sharif. Sie zeigt keine Werbung, setzt keine Cookies und verkauft keine Daten. Diese externen Dienste erhalten Ihre IP-Adresse, wenn sie genutzt werden:</span></p>
             <ul>
                 <li><strong>GitHub Pages</strong> <span class="lang-en">delivers the website.</span><span class="lang-de" style="display:none;">stellt die Website bereit.</span></li>
                 <li><strong>Crossref</strong> <span class="lang-en">supplies the citation numbers.</span><span class="lang-de" style="display:none;">liefert die Zitationszahlen.</span></li>
-                <li><strong>Abacus</strong> <span class="lang-en">counts visits and opened sections. Your browser stores the month of your last visit, so that you are not counted twice.</span><span class="lang-de" style="display:none;">zählt Besuche und geöffnete Bereiche. Ihr Browser speichert den Monat Ihres letzten Besuchs, damit Sie nicht doppelt gezählt werden.</span></li>
-                <li><strong>FormSubmit</strong> <span class="lang-en">is used only when you send the contact form. It forwards your name, email address, purpose and message to me and stores them for up to 30 days.</span><span class="lang-de" style="display:none;">wird nur genutzt, wenn Sie das Kontaktformular absenden. Der Dienst leitet Name, E-Mail-Adresse, Grund und Nachricht an mich weiter und speichert sie bis zu 30 Tage.</span></li>
+                <li><strong>Abacus</strong> <span class="lang-en">is used only when you look for a time or reserve one. It marks reserved times as taken, without your name. After a student session is reserved, your browser stores the week, so that every student gets a fair share.</span><span class="lang-de" style="display:none;">wird nur genutzt, wenn Sie eine Zeit suchen oder reservieren. Der Dienst markiert reservierte Zeiten ohne Ihren Namen als vergeben. Nach der Reservierung eines Gesprächs für Studierende speichert Ihr Browser die Woche, damit alle Studierenden gleich berücksichtigt werden.</span></li>
+                <li><strong>FormSubmit</strong> <span class="lang-en">is used only when you send the contact form or confirm a reservation. It forwards your name, email address, purpose and message to me and stores them for up to 30 days.</span><span class="lang-de" style="display:none;">wird nur genutzt, wenn Sie das Kontaktformular absenden oder eine Reservierung bestätigen. Der Dienst leitet Name, E-Mail-Adresse, Grund und Nachricht an mich weiter und speichert sie bis zu 30 Tage.</span></li>
             </ul>
-            <p><span class="lang-en">The chat assistant works only in your browser. Your questions are not sent or stored.</span><span class="lang-de" style="display:none;">Der Chat-Assistent arbeitet nur in Ihrem Browser. Ihre Fragen werden nicht gesendet oder gespeichert.</span></p>
+            <p><span class="lang-en">Questions to the assistant stay in your browser and are not stored. Only when you confirm a reservation are your details sent to me, and Abacus marks the time as taken, without your name.</span><span class="lang-de" style="display:none;">Fragen an den Assistenten bleiben in Ihrem Browser und werden nicht gespeichert. Erst wenn Sie eine Reservierung bestätigen, werden Ihre Angaben an mich gesendet, und Abacus markiert die Zeit ohne Ihren Namen als vergeben.</span></p>
             <p><span class="lang-en">These services may process data outside the European Union. I use your message only to answer you, and delete it when it is no longer needed. The legal basis is my legitimate interest in answering messages and in running and improving this website (Art. 6(1)(f) GDPR).</span><span class="lang-de" style="display:none;">Diese Dienste können Daten außerhalb der Europäischen Union verarbeiten. Ich verwende Ihre Nachricht nur, um Ihnen zu antworten, und lösche sie, wenn sie nicht mehr benötigt wird. Rechtsgrundlage ist mein berechtigtes Interesse, Nachrichten zu beantworten und diese Website zu betreiben und zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).</span></p>
             <h3><span class="lang-en">Your rights</span><span class="lang-de" style="display:none;">Ihre Rechte</span></h3>
             <p><span class="lang-en">You can ask me which data I hold about you and have it corrected, deleted, restricted or transferred. You can also object to its use, and complain to a data protection authority. Please use the contact form.</span><span class="lang-de" style="display:none;">Sie können Auskunft über Ihre gespeicherten Daten verlangen und sie berichtigen, löschen, einschränken oder übertragen lassen. Sie können der Nutzung widersprechen und sich bei einer Datenschutzbehörde beschweren. Bitte nutzen Sie dafür das Kontaktformular.</span></p>
@@ -3347,13 +3371,13 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
         <button type="button" aria-label="Close / Schließen" onclick="this.parentNode.remove()">✕</button>
     </aside>
 
-    <!-- Chat assistant -->
+    <!-- Assistant -->
     <button type="button" id="chat-open" aria-expanded="false" aria-controls="chat"></button>
     <section id="chat" hidden aria-labelledby="chat-title">
         <div class="chat-head"><h2 id="chat-title"></h2><button type="button" id="chat-close">✕</button></div>
         <div id="chat-log" role="log" aria-live="polite" tabindex="0"></div>
         <div id="chat-chips"></div>
-        <form id="chat-form"><label for="chat-text" id="chat-label"></label><input id="chat-text" type="text" maxlength="200" autocomplete="off"><button type="submit" id="chat-send"></button></form>
+        <form id="chat-form"><label for="chat-text" id="chat-label"></label><input id="chat-text" type="text" maxlength="400" autocomplete="off"><button type="submit" id="chat-send"></button></form>
     </section>
 
     <script>
@@ -4121,26 +4145,38 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
     const s = 32, nx = Math.max(8, Math.floor((W < 769 ? W : W * .4) / s)), ny = Math.floor(H / s), wall = new Set();
     for (let x = 3; x < nx - 2; x += 4) { const gap = (x * 5 + 2) % ny; for (let y = 0; y < ny; y++) if (Math.abs(y - gap) > 1) wall.add(y * nx + x); }
     q = { s, nx, ny, wall, ox: W - nx * s - 4, oy: (H - ny * s) / 2, goal: (ny >> 1) * nx + nx - 1, Q: new Float32Array(nx * ny * 4), p: 0, e: 1, n: 0, acc: 0, trail: [] };
-    q.p = q.start = (ny >> 1) * nx;
+    q.p = q.start = q.at = q.from = (ny >> 1) * nx; q.moves = 0; q.rest = 0;
+    do step(true); while (q.n || q.e % 5 || !way() && q.e < 600); // learn until a way to the goal is known
+    q.path = way() || [q.start];
   }
   const best = p => { let b = 0; for (let a = 1; a < 4; a++) if (q.Q[p * 4 + a] > q.Q[p * 4 + b]) b = a; return b; };
+  const move = p => { const x = p % q.nx, y = (p / q.nx) | 0, a = best(p), X = x + [1, 0, -1, 0][a], Y = y + [0, 1, 0, -1][a], n = Y * q.nx + X; return X < 0 || Y < 0 || X >= q.nx || Y >= q.ny || q.wall.has(n) ? p : n; };
+  // the learned way from start to goal, or null while there is none
+  const way = () => { const w = [q.start]; while (w.length < 90) { const p = w[w.length - 1]; if (p === q.goal) return w; w.push(move(p)); } return null; };
   function step(train) {
     const eps = train ? Math.max(.08, .5 / (1 + q.e / 25)) : .02, r4 = Math.floor(Math.random() * 4), k = q.p * 4, flat = q.Q[k] === q.Q[k + 1] && q.Q[k] === q.Q[k + 2] && q.Q[k] === q.Q[k + 3];
     const a = Math.random() < eps || flat ? r4 : best(q.p), x = q.p % q.nx, y = (q.p / q.nx) | 0, X = x + [1, 0, -1, 0][a], Y = y + [0, 1, 0, -1][a];
     let p = Y * q.nx + X; if (X < 0 || Y < 0 || X >= q.nx || Y >= q.ny || q.wall.has(p)) p = q.p;
-    const win = p === q.goal; q.Q[k + a] += .4 * ((win ? 1 : -.002) + (win ? 0 : .96 * q.Q[p * 4 + best(p)]) - q.Q[k + a]); q.p = p; q.n++; q.trail.push(p); if (q.trail.length > 14) q.trail.shift();
-    if (win || q.n > 900) { q.e++; q.n = 0; q.p = q.start; q.trail = []; return true; }
+    const win = p === q.goal; q.Q[k + a] += .4 * ((win ? 1 : -.002) + (win ? 0 : .96 * q.Q[p * 4 + best(p)]) - q.Q[k + a]); q.p = p; q.n++;
+    if (win || q.n > 900) { q.e++; q.n = 0; q.p = q.start; return true; }
+  }
+  function walk() { // the agent on screen follows what has been learned so far
+    q.from = q.at; if (q.trail.push(q.at) > 14) q.trail.shift();
+    q.at = q.path[Math.min(++q.moves, q.path.length - 1)];
   }
   function learning(dt) {
     if (!q) world();
-    q.acc += dt * 26; while (q.acc > 1) { q.acc--; if (step(false)) for (let e = 0; e < 4;) if (step(true)) e++; if (q.e < 14) for (let i = 0; i < 25; i++) step(true); }
-    if (q.e > 160) world();
+    const SPEED = 3; // fields per second
+    if (q.rest > 0) { q.rest -= dt; if (q.rest <= 0) { q.at = q.from = q.start; q.moves = 0; q.trail = []; q.acc = 0; q.path = way() || q.path; } }
+    else { q.acc += dt * SPEED; if (q.acc >= 1) { q.acc -= 1; for (let i = 0; i < 25; i++) step(true); if (q.at === q.path[q.path.length - 1]) { q.rest = 1.2; q.from = q.at; } else walk(); } }
+    if (q.e > 2000) world();
     const { s, nx, ny } = q; for (let p = 0; p < nx * ny; p++) {
       const x = q.ox + p % nx * s, y = q.oy + ((p / nx) | 0) * s, v = Math.max(0, q.Q[p * 4 + best(p)]);
       c.fillStyle = q.wall.has(p) ? 'rgba(255,255,255,.17)' : p === q.goal ? '#f0b429' : `rgba(110,220,150,${.05 + .5 * Math.sqrt(v)})`; c.fillRect(x + 1, y + 1, s - 2, s - 2);
     }
     const dot = (p, r, o) => { c.fillStyle = `rgba(255,225,140,${o})`; c.beginPath(); c.arc(q.ox + (p % nx + .5) * s, q.oy + (((p / nx) | 0) + .5) * s, r, 0, 7); c.fill(); };
-    q.trail.forEach((p, i) => dot(p, 4, i / 30)); dot(q.p, 9, 1);
+    q.trail.forEach((p, i) => dot(p, 4, i / 30)); const f = q.rest > 0 ? 1 : Math.min(1, q.acc), mid = (g) => g(q.from) + (g(q.at) - g(q.from)) * f;
+    c.fillStyle = 'rgba(255,225,140,1)'; c.beginPath(); c.arc(q.ox + (mid(p => p % nx) + .5) * s, q.oy + (mid(p => (p / nx) | 0) + .5) * s, 9, 0, 7); c.fill();
   }
   function frame(now) {
     requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
@@ -4156,7 +4192,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
 })();
     </script>
 
-    <!-- Contact form and visitor ranking -->
+    <!-- Contact form, booking and assistant -->
     <script>
 (() => {
   const $ = id => document.getElementById(id), de = () => $('btn-de').classList.contains('active') ? 1 : 0;
@@ -4217,8 +4253,18 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
       : state === 'robot' ? ['This message was rejected because it looks automated. If you are a person, please wait a few seconds and press the button again.', 'Diese Nachricht wurde abgelehnt, weil sie automatisch erstellt wirkt. Wenn Sie ein Mensch sind, warten Sie bitte ein paar Sekunden und drücken Sie den Knopf erneut.'][de()]
       : state === 'wait' ? ['You have just sent a message. Please wait one minute before you send another.', 'Sie haben gerade eine Nachricht gesendet. Bitte warten Sie eine Minute, bevor Sie die nächste senden.'][de()]
       : state === 'failed' ? ['Your message could not be sent. Your text is still here. Please try again later.', 'Ihre Nachricht konnte nicht gesendet werden. Ihr Text ist noch da. Bitte versuchen Sie es später erneut.'][de()] : '';
-    lengths(); calendar(); countWords(); if (window.chatWords) chatWords();
-    if ($('visitors').classList.contains('active')) ranking();
+    lengths(); calendar(); countWords();
+  }
+  async function post(data) {                    // true if FormSubmit accepted the message
+    try {
+      const answer = await fetch('https://formsubmit.co/ajax/' + INBOX, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...data, _subject: 'Website: ' + data.purpose + ' - ' + data.name, _template: 'table' }),
+        signal: AbortSignal.timeout(20000)
+      });
+      return answer.ok && String((await answer.json()).success) === 'true';
+    } catch { return false; }
   }
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -4231,64 +4277,97 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
     if (Date.now() - lastSent < 60000) { state = 'wait'; return words(); }
     const v = n => box(n).value.trim();
     busy = send.disabled = true; words();
-    try {
-      const answer = await fetch('https://formsubmit.co/ajax/' + INBOX, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name: v('name'), email: v('email'), purpose: v('purpose'), message: v('message'), _subject: 'Website: ' + v('purpose') + ' - ' + v('name'), _template: 'table' }),
-        signal: AbortSignal.timeout(20000)
-      });
-      const result = await answer.json();
-      state = answer.ok && String(result.success) === 'true' ? 'sent' : 'failed';
-    } catch { state = 'failed'; }
+    state = await post({ name: v('name'), email: v('email'), purpose: v('purpose'), message: v('message') }) ? 'sent' : 'failed';
     busy = send.disabled = false;
     if (state === 'sent') { receipt = [v('name'), v('email')]; lastSent = Date.now(); begun = 0; human = false; form.reset(); ask(); names.forEach(n => box(n).removeAttribute('aria-invalid')); }
     words();
   });
   window.contactAbout = k => { state = ''; words(); switchTab('contact'); box('purpose').selectedIndex = k + 1; check('purpose'); scrollTo(0, 0); box('name').focus(); };
 
-  // ---- One-to-one sessions: change these settings to update the calendar ----
+  // ---- Bookings: change these settings to update the calendar and the assistant ----
   const BOOKING = {
-    opens: '2027-03-01',                         // booking requests start on this day
-    first: '2027-04-01',                         // first day with sessions
-    months: 6,                                   // number of months shown
     // weekday (1 = Monday ... 7 = Sunday): from, to
-    hours: { 2: ['17:00', '19:00'], 4: ['17:00', '19:00'] },                                       // sessions
-    talks: { 1: ['09:00', '17:00'], 2: ['09:00', '17:00'], 3: ['09:00', '17:00'], 4: ['09:00', '17:00'], 5: ['09:00', '17:00'] },   // university talks
+    students: { 2: ['17:00', '18:15'], 4: ['17:00', '18:15'] },                                    // 10 places of 15 minutes a week
+    others: { 1: ['09:00', '17:00'], 2: ['09:00', '17:00'], 3: ['09:00', '17:00'], 4: ['09:00', '17:00'], 5: ['09:00', '17:00'] },   // universities, companies, guests
+    first: '2027-04-01',                         // first day for university talks, companies and guests
+    last: '2027-09-30',                          // last day in the calendar
+    confirm: '2027-03-01',                       // from this day on, university and company bookings are confirmed
+    notice: 3,                                   // days between a booking and the session
+    freeUntil: '2027-03-31',                     // last day on which student sessions are free
+    studentPrice: 5,                             // euros for 15 minutes after that day
     closed: [],                                  // days off, for example '2027-04-15'
     booked: [],                                  // taken times, for example '2027-04-06 17:15'
-    studentPrice: 5                              // euros for 15 minutes
+    released: []                                 // times that are free again after a cancellation
   };
+  const COUNTER = 'https://abacus.jasoncameron.dev/', SITE = 'muddsairsharif.github.io', live = location.hostname === SITE;
   const two = n => String(n).padStart(2, '0'), key = (y, m, d) => y + '-' + two(m + 1) + '-' + two(d);
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date());
-  const utc = k => new Date(k + 'T12:00:00Z'), later = (k, n) => new Date(+utc(k) + n * 864e5).toISOString().slice(0, 10);
-  const firstDay = [BOOKING.first, later(today, 1)].sort()[1], startMonth = +firstDay.slice(0, 4) * 12 + +firstDay.slice(5, 7) - 1;
+  const utc = k => new Date(k + 'T12:00:00Z'), later = (k, n) => new Date(+utc(k) + n * 864e5).toISOString().slice(0, 10), monthOf = k => +k.slice(0, 4) * 12 + +k.slice(5, 7) - 1;
+  const firstDay = kind => [kind === 'student' ? today : BOOKING.first, later(today, BOOKING.notice)].sort()[1];
   const minutes = t => +t.slice(0, 2) * 60 + +t.slice(3), clock = n => two(Math.floor(n / 60)) + ':' + two(n % 60);
-  let shown = startMonth, day = null, time = null, sent = '', uniChecked = false;
+  const LENGTHS = kind => kind === 'student' ? [15] : kind === 'uni' ? [45, 90, 180] : [30, 60, 90];
+  let shown = 0, day = null, time = null, uniChecked = false, askedFirst = false;
   function holiday(k) {                          // public holidays in Baden-Wuerttemberg
     const y = +k.slice(0, 4), a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
     const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
     const easter = key(y, Math.floor(n / 31) - 1, n % 31 + 1);
     return ['01-01', '01-06', '05-01', '10-03', '11-01', '12-24', '12-25', '12-26', '12-31'].includes(k.slice(5)) || [-2, 1, 39, 50, 60].some(d => later(easter, d) === k);
   }
-  const picked = n => document.querySelector('input[name=' + n + ']:checked').value;
-  const isUni = () => picked('b-who') === 'uni';
-  function lengths() {                           // minutes offered for each kind of booking
-    const list = isUni() ? [45, 90, 180] : [15, 30, 45, 60], keep = document.querySelector('input[name=b-len]:checked'), chosen = keep && list.includes(+keep.value) ? +keep.value : isUni() ? 90 : 15;
-    $('b-lens').innerHTML = list.map(n => '<label><input type="radio" name="b-len" value="' + n + '"' + (n === chosen ? ' checked' : '') + '><span>' + (n === 180 ? ['3 hours', '3 Stunden'][de()] : n + [' min', ' Min.'][de()]) + '</span></label>').join('');
-    $('b-uni').hidden = !isUni();
+  // Reserved times are shared between all visitors: a reservation marks each part of its time at the counter service
+  const held = {}, unit = kind => kind === 'student' ? 15 : 60, hours = (k, kind) => (kind === 'student' ? BOOKING.students : BOOKING.others)[utc(k).getUTCDay() || 7];
+  const weekOf = k => later(k, -((utc(k).getUTCDay() + 6) % 7));                                   // Monday of that week
+  let myWeeks = []; try { myWeeks = JSON.parse(localStorage.getItem('student-weeks')) || []; } catch {}
+  const slotKey = (k, t) => 'slot-' + k + '-' + clock(t).replace(':', '');
+  async function refresh(k, kind) {
+    const h = hours(k, kind), list = [];
+    if (!h) return;
+    for (let t = minutes(h[0]); t < minutes(h[1]); t += unit(kind)) list.push(t);
+    await Promise.all(list.map(async t => { try { const r = await fetch(COUNTER + 'get/' + SITE + '/' + slotKey(k, t)); if (r.ok) held[slotKey(k, t)] = (await r.json()).value > 0; } catch {} }));
   }
-  function times(k) {
-    const h = (isUni() ? BOOKING.talks : BOOKING.hours)[utc(k).getUTCDay() || 7], step = isUni() ? 60 : 15, len = +picked('b-len');
-    if (!h || k < firstDay || BOOKING.closed.includes(k) || holiday(k)) return [];
-    const taken = BOOKING.booked.filter(x => x.startsWith(k)).map(x => minutes(x.slice(11))), list = [];
-    for (let t = minutes(h[0]); t + len <= minutes(h[1]); t += step) if (!taken.some(x => x >= t && x < t + len)) list.push(clock(t));
+  async function refreshWeek(k, kind) {          // students see how many of the weekly places are left
+    if (kind !== 'student') return refresh(k, kind);
+    await Promise.all([0, 1, 2, 3, 4, 5, 6].map(n => refresh(later(weekOf(k), n), kind)));
+  }
+  const placesLeft = k => [0, 1, 2, 3, 4, 5, 6].reduce((n, d) => n + times(later(weekOf(k), d), 'student', 15).length, 0);
+  async function hold(b) {
+    if (b.kind === 'student') { myWeeks.push(weekOf(b.day)); try { localStorage.setItem('student-weeks', JSON.stringify(myWeeks.slice(-8))); } catch {} }
+    for (let t = minutes(b.time); t < minutes(b.time) + b.len; t += unit(b.kind)) {
+      held[slotKey(b.day, t)] = true;
+      if (live) await fetch(COUNTER + 'hit/' + SITE + '/' + slotKey(b.day, t)).catch(() => {});
+    }
+  }
+  function times(k, kind, len) {
+    const h = hours(k, kind), list = [];
+    if (kind === 'student' && myWeeks.includes(weekOf(k))) return list;                            // one session per student and week
+    if (!h || k < firstDay(kind) || k > BOOKING.last || BOOKING.closed.includes(k) || holiday(k)) return list;
+    const taken = BOOKING.booked.filter(x => x.startsWith(k)).map(x => minutes(x.slice(11)));
+    const gone = t => held[slotKey(k, t)] && !BOOKING.released.includes(k + ' ' + clock(t));
+    for (let t = minutes(h[0]); t + len <= minutes(h[1]); t += unit(kind)) {
+      let free = !taken.some(x => x >= t && x < t + len);
+      for (let u = t; u < t + len; u += unit(kind)) if (gone(u)) free = false;
+      if (free) list.push(clock(t));
+    }
     return list;
+  }
+  function days(kind, len, count, skip = 0) {
+    const list = [];
+    for (let k = firstDay(kind); k <= BOOKING.last && list.length < skip + count; k = later(k, 1)) if (times(k, kind, len).length) list.push(k);
+    return list.slice(skip);
   }
   const say = (k, o) => new Intl.DateTimeFormat(de() ? 'de-DE' : 'en-GB', { timeZone: 'UTC', ...o }).format(utc(k));
   const long = k => say(k, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  const cost = () => picked('b-who') === 'student' ? +picked('b-len') / 15 * BOOKING.studentPrice + ' €' : ['on request', 'auf Anfrage'][de()];
-  const span = () => time + '–' + clock(minutes(time) + +picked('b-len'));
+  const cost = (kind, len, k) => kind !== 'student' ? ['on request', 'auf Anfrage'][de()] : k <= BOOKING.freeUntil ? ['free', 'kostenlos'][de()] : len / 15 * BOOKING.studentPrice + ' €';
+  const span = (t, len) => t + '–' + clock(minutes(t) + len) + (de() ? ' Uhr' : '');
+  const duration = n => n === 180 ? ['3 hours', '3 Stunden'][de()] : n + [' min', ' Min.'][de()];
+
+  // ---- Booking calendar ----
+  const picked = n => document.querySelector('input[name=' + n + ']:checked').value;
+  const kindNow = () => picked('b-who'), isUni = () => kindNow() === 'uni', lenNow = () => +picked('b-len');
+  function lengths() {
+    const list = LENGTHS(kindNow()), keep = document.querySelector('input[name=b-len]:checked'), chosen = keep && list.includes(+keep.value) ? +keep.value : list[Math.min(1, list.length - 1)];
+    $('b-lens').innerHTML = list.map(n => '<label><input type="radio" name="b-len" value="' + n + '"' + (n === chosen ? ' checked' : '') + '><span>' + duration(n) + '</span></label>').join('');
+    $('b-uni').hidden = !isUni(); $('b-student').hidden = kindNow() !== 'student';
+  }
   function localTime() {                         // the visitor's own time, if it differs from German time
     const guess = new Date(day + 'T' + time + ':00Z'), berlin = new Date(guess.toLocaleString('en-US', { timeZone: 'Europe/Berlin' }) + ' UTC'), real = new Date(2 * guess - berlin);
     const f = z => new Intl.DateTimeFormat(de() ? 'de-DE' : 'en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit', timeZone: z }).format(real);
@@ -4301,21 +4380,23 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
     return ok;
   }
   function calendar() {
-    const y = Math.floor(shown / 12), m = shown % 12, one = key(y, m, 1), open = today >= BOOKING.opens;
+    const kind = kindNow(), len = lenNow(), start = monthOf(days(kind, len, 1)[0] || firstDay(kind)), end = monthOf(BOOKING.last);
+    shown = Math.min(end, Math.max(start, shown));
+    const y = Math.floor(shown / 12), m = shown % 12, one = key(y, m, 1);
     $('b-month').textContent = say(one, { month: 'long', year: 'numeric' });
-    $('b-prev').disabled = shown <= startMonth; $('b-next').disabled = shown >= startMonth + BOOKING.months - 1;
+    $('b-prev').disabled = shown <= start; $('b-next').disabled = shown >= end;
     $('b-prev').setAttribute('aria-label', ['Previous month', 'Vorheriger Monat'][de()]); $('b-next').setAttribute('aria-label', ['Next month', 'Nächster Monat'][de()]);
     $('b-week').replaceChildren(...[5, 6, 7, 8, 9, 10, 11].map(d => { const s = document.createElement('span'); s.textContent = say(key(2026, 0, d), { weekday: 'short' }); return s; }));
     const cells = Array.from({ length: (utc(one).getUTCDay() + 6) % 7 }, () => document.createElement('span'));
+    if (day && !times(day, kind, len).length) day = null;
     for (let d = 1; d <= new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); d++) {
-      const k = key(y, m, d), b = document.createElement('button');
-      const n = times(k).length;
+      const k = key(y, m, d), b = document.createElement('button'), n = times(k, kind, len).length;
       b.type = 'button'; b.textContent = d; b.disabled = !n; b.setAttribute('aria-label', long(k) + (n ? ', ' + n + [' times', ' Zeiten'][de()] : '')); b.setAttribute('aria-pressed', k === day);
-      b.addEventListener('click', () => { day = k; time = null; calendar(); [...$('b-days').querySelectorAll('button')][d - 1].focus(); });
+      b.addEventListener('click', () => { choose(k, null); [...$('b-days').querySelectorAll('button')][d - 1].focus(); });
       cells.push(b);
     }
     $('b-days').replaceChildren(...cells);
-    const free = day ? times(day) : [];
+    const free = day ? times(day, kind, len) : [];
     if (!free.includes(time)) time = null;
     $('b-day').textContent = day ? long(day) : ['Choose a day in the calendar.', 'Wählen Sie einen Tag im Kalender.'][de()];
     $('b-slots').replaceChildren(...free.map(t => {
@@ -4325,41 +4406,45 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
       return b;
     }));
     $('b-box').hidden = !time;
-    if (time) { $('b-sum').textContent = span() + (de() ? ' Uhr, Preis: ' : ', price: ') + cost(); $('b-local').textContent = localTime(); }
+    if (time) { $('b-sum').textContent = span(time, len) + [', price: ', ', Preis: '][de()] + cost(kind, len, day); $('b-local').textContent = localTime(); }
+    $('b-left').textContent = kind === 'student' && day ? ['Free student places this week: ' + placesLeft(day) + ' of 10', 'Freie Plätze für Studierende in dieser Woche: ' + placesLeft(day) + ' von 10'][de()] : '';
     $('b-soon').textContent = ['Next available time', 'Nächste freie Zeit'][de()];
     $('booking').querySelectorAll('option').forEach(o => o.textContent = de() ? o.dataset.de : o.dataset.en);
     $('booking').querySelectorAll('optgroup').forEach(o => o.label = de() ? o.dataset.de : o.dataset.en);
     uniName();
-    $('b-go').disabled = !time;
-    $('b-go').textContent = open ? ['Request this time', 'Diese Zeit anfragen'][de()] : ['Notify me when booking opens', 'Benachrichtigen, sobald Buchungen möglich sind'][de()];
-    $('book-open').textContent = open ? ['Booking requests are open.', 'Buchungsanfragen sind möglich.'][de()]
-      : ['Booking opens in March 2027. You can already choose a preferred time and ask to be notified.', 'Buchungen sind ab März 2027 möglich. Sie können schon jetzt Ihre Wunschzeit wählen und sich benachrichtigen lassen.'][de()];
+    $('b-hint').textContent = { abroad: ['Dr. Sharif has studied or worked in Pakistan, Sweden, the UK, Belgium and Germany. He shares experience, not legal or visa advice.', 'Dr. Sharif hat in Pakistan, Schweden, Großbritannien, Belgien und Deutschland studiert oder gearbeitet. Er gibt Erfahrungen weiter, keine Rechts- oder Visaberatung.'][de()],
+      career: ['For example: research or industry, PhD positions, CV and interviews.', 'Zum Beispiel: Forschung oder Industrie, Promotionsstellen, Lebenslauf und Vorstellungsgespräche.'][de()] }[$('b-area').value] || '';
+    const first = kind === 'student' && !askedFirst;
+    $('b-go').disabled = !time && !first;
+    $('b-go').textContent = first ? ['Ask the assistant first', 'Zuerst den Assistenten fragen'][de()] : ['Reserve with the assistant', 'Mit dem Assistenten reservieren'][de()];
+    const offer = today <= BOOKING.freeUntil;
+    $('b-offer').hidden = !offer; $('b-normal').hidden = offer;
+    $('book-open').textContent = kind === 'student' && !offer ? ['Ask the assistant your question first. If you still need help, it reserves a personal session for you.', 'Stellen Sie Ihre Frage zuerst dem Assistenten. Wenn Sie danach noch Hilfe brauchen, reserviert er ein persönliches Gespräch für Sie.'][de()]
+      : kind === 'student' ? ['Free for students until 31 March 2027: 10 places of 15 minutes every week, one per student and week. Ask the assistant your question first. If you still need help, it reserves a personal session for you.', 'Für Studierende kostenlos bis 31. März 2027: jede Woche 10 Plätze zu 15 Minuten, einer pro Person und Woche. Stellen Sie Ihre Frage zuerst dem Assistenten. Wenn Sie danach noch Hilfe brauchen, reserviert er ein persönliches Gespräch für Sie.'][de()]
+      : ['The assistant reserves your time automatically.', 'Der Assistent reserviert Ihre Zeit automatisch.'][de()] + (today < BOOKING.confirm ? [' Reservations are confirmed from March 2027.', ' Reservierungen werden ab März 2027 bestätigt.'][de()] : '');
+  }
+  function choose(k, t) {
+    day = k; time = t; shown = monthOf(k); calendar();
+    refreshWeek(k, kindNow()).then(() => { if (day === k) { const at = document.activeElement, slot = $('b-slots').contains(at) ? at.textContent : null, d = $('b-days').contains(at) ? at.textContent : null; calendar(); const back = [...$(slot ? 'b-slots' : 'b-days').querySelectorAll('button')].find(b => b.textContent === (slot || d)); if (back) back.focus(); } });
   }
   $('b-prev').addEventListener('click', () => { shown--; calendar(); });
   $('b-next').addEventListener('click', () => { shown++; calendar(); });
   $('booking').addEventListener('change', x => { if (x.target.name === 'b-who') lengths(); calendar(); });
   $('b-name').addEventListener('input', uniName);
-  $('b-soon').addEventListener('click', () => {
-    for (let n = 0; n < BOOKING.months * 31; n++) {
-      const k = later(firstDay, n), free = times(k);
-      if (!free.length) continue;
-      day = k; time = free[0]; shown = +k.slice(0, 4) * 12 + +k.slice(5, 7) - 1;
-      return calendar();
-    }
-  });
+  $('b-soon').addEventListener('click', () => { const k = days(kindNow(), lenNow(), 1)[0]; if (k) choose(k, times(k, kindNow(), lenNow())[0]); });
   $('b-go').addEventListener('click', () => {
+    if (kindNow() === 'student' && !askedFirst) return chatStudent($('b-area').value, time && { day, time });
     uniChecked = true;
     if (isUni() && !uniName()) return $('b-name').focus();
-    const open = today >= BOOKING.opens, kind = picked('b-who'), len = +picked('b-len'), old = box('message').value, line = (a, b, v) => [a, b][de()] + ': ' + v + '\n';
-    const text = (open ? isUni() ? ['I would like to reserve a university talk.', 'Ich möchte einen Vortrag an einer Hochschule reservieren.'] : ['I would like to request a one-to-one session.', 'Ich möchte ein Einzelgespräch anfragen.'] : ['Please notify me when booking opens.', 'Bitte benachrichtigen Sie mich, sobald Buchungen möglich sind.'])[de()] + '\n'
-      + line('Preferred time', 'Wunschzeit', long(day) + ', ' + span() + [' (German time)', ' Uhr (deutsche Zeit)'][de()])
-      + (isUni() ? line('University', 'Hochschule', $('b-name').value.trim()) + line('Topic', 'Thema', $('b-topic').selectedOptions[0].textContent) + line('Place', 'Ort', picked('b-place') === 'online' ? 'Online' : ['At the university', 'An der Hochschule'][de()])
-        : line('I am', 'Ich bin', kind === 'student' ? ['a student', 'Student/in'][de()] : ['a company or other guest', 'Unternehmen oder anderer Gast'][de()]))
-      + line('Price', 'Preis', cost()) + '\n' + (isUni() ? ['Audience and wishes: ', 'Publikum und Wünsche: '] : ['My topic: ', 'Mein Thema: '])[de()];
-    const own = sent && old.startsWith(sent) ? old.slice(sent.length) : old;
-    contactAbout(isUni() ? 2 : 6);
-    box('message').value = text + own; sent = text; check('message'); countWords();
+    chatBook({ kind: kindNow(), len: lenNow(), day, time, ...(isUni() ? {} : kindNow() === 'student' ? { area: $('b-area').value } : {}), ...(isUni() ? { org: $('b-name').value.trim(), topic: $('b-topic').selectedOptions[0].textContent, place: picked('b-place') } : {}) });
   });
+  // What the assistant may use
+  window.site = {
+    times, days, refresh: refreshWeek, hold, placesLeft, long, span, cost, duration, LENGTHS, BOOKING, today, checks,
+    asked: () => { askedFirst = true; calendar(); }, redraw: () => calendar(),
+    bot: () => !!navigator.webdriver,
+    mail: data => post(data)
+  };
 
   // ---- Podcast banners ----
   const slides = [...document.querySelectorAll('.pod-slide')], dots = [...document.querySelectorAll('.pod-dots button:not(.pod-pause)')], pause = document.querySelector('.pod-pause');
@@ -4371,99 +4456,74 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
   mode(playing);
   setInterval(() => { if (playing && !document.hidden && $('podcast').classList.contains('active')) show((slide + 1) % slides.length); }, 7000);
 
-  // ---- Visitor ranking ----
-  const COUNTER = 'https://abacus.jasoncameron.dev/', SITE = 'muddsairsharif.github.io';
-  const live = location.hostname === SITE, opened = new Set();       // only the real website counts visits
-  const month = 'visits-' + new Date().toISOString().slice(0, 7);
-  const add = key => live ? fetch(COUNTER + 'hit/' + SITE + '/' + key).catch(() => {}) : Promise.resolve();
-  // Anonymous visitors: the browser remembers only the month of the last visit
-  async function visitor() {
-    if (!live) return;
-    try {
-      const now = month.slice(7), before = localStorage.getItem('last-visit-month');
-      if (before === now) return;
-      localStorage.setItem('last-visit-month', now);
-      await Promise.all([before ? null : add('visitors'), add('visitors-' + now)]);
-    } catch {}                                  // storage switched off: counted as a visit only
-  }
-  const read = async key => {
-    const r = await fetch(COUNTER + 'get/' + SITE + '/' + key);
-    if (r.status === 404) return 0;
-    if (!r.ok) throw r.status;
-    return (await r.json()).value;
-  };
-  const sections = [...document.querySelectorAll('.tab-btn')].map(b => [b.getAttribute('onclick').match(/'(.+?)'/)[1], ['en', 'de'].map(l => b.querySelector('.lang-' + l).textContent)]).filter(s => s[0] !== 'visitors');
-  let counts = null, numbers = null, failed = false, last = Promise.all([add('visits'), add(month), visitor()]);
-  function ranking() {
-    const f = n => n.toLocaleString(de() ? 'de-DE' : 'en-GB'), list = $('visit-rank');
-    $('visit-state').textContent = failed ? ['The counter cannot be reached at the moment. Please try again later.', 'Der Zähler ist im Moment nicht erreichbar. Bitte versuchen Sie es später erneut.'][de()]
-      : !live ? ['This is a preview. Visits are counted only on ', 'Dies ist eine Vorschau. Besuche werden nur gezählt auf '][de()] + SITE + '.'
-      : counts ? (counts.some(c => c) ? '' : ['No sections have been counted yet.', 'Es wurden noch keine Bereiche gezählt.'][de()]) : ['Loading …', 'Wird geladen …'][de()];
-    if (!counts) return;
-    $('visits-all').textContent = f(numbers[0]); $('visits-month').textContent = f(numbers[1]);
-    $('people-all').textContent = f(numbers[2]); $('people-month').textContent = f(numbers[3]);
-    const top = Math.max(...counts), rows = sections.map((s, i) => [s[1][de()], counts[i]]).filter(r => r[1]).sort((a, b) => b[1] - a[1]);
-    list.replaceChildren(...rows.map(([label, n]) => {
-      const li = document.createElement('li');
-      [['place', rows.findIndex(r => r[1] === n) + 1], ['label', label], ['track', ''], ['views', f(n)]].forEach(([c, t]) => { const x = document.createElement('span'); x.className = c; x.textContent = t; li.append(x); });
-      const bar = document.createElement('div'); bar.className = 'bar'; bar.style.width = Math.max(2, n / top * 100) + '%'; li.children[2].append(bar);
-      return li;
-    }));
-  }
-  async function load() {
-    failed = false; ranking();
-    try {
-      await last;
-      const all = await Promise.all(['visits', month, 'visitors', 'visitors-' + month.slice(7), ...sections.map(s => 'tab-' + s[0])].map(read));
-      numbers = all.slice(0, 4); counts = all.slice(4);
-    } catch { failed = true; }
-    ranking();
-  }
-  window.sectionOpened = id => {
-    if (id === 'visitors') return load();
-    if (sections.some(s => s[0] === id) && !opened.has(id)) { opened.add(id); last = Promise.all([last, add('tab-' + id)]); }
-  };
   window.chatAsk = t => { switchTab('contact'); if (!box('message').value.trim()) box('message').value = t; countWords(); scrollTo(0, 0); box('name').focus({ preventScroll: true }); };
-  window.contactWords = words;
+  window.contactWords = () => { words(); if (window.chatWords) chatWords(); };
   words();
 })();
 
-// ---- Chat assistant: short prepared answers, runs only in the browser ----
+// ---- Assistant: answers questions, helps students first and reserves times ----
 (() => {
+  // Address of the AI connector. Empty: prepared answers only, nothing leaves the browser.
+  const AI_URL = "";
   const ANSWERS = [["hello hi hey hallo moin servus guten salam","Hello! Ask me about research, publications, talks, booking or contact.","Hallo! Fragen Sie mich nach Forschung, Publikationen, Vorträgen, Terminen oder Kontakt.",null],
     ["thank thanks danke dank","You are welcome!","Gern geschehen!",null],
     ["bye goodbye tschuss wiedersehen","Goodbye, and thank you for your visit!","Auf Wiedersehen und danke für Ihren Besuch!",null],
-    ["bot robot chatbot human real mensch roboter automated","I am an automatic assistant. I give short prepared answers from this website. For anything else, please write to Dr. Sharif.","Ich bin ein automatischer Assistent und gebe kurze, vorbereitete Antworten aus dieser Website. Für alles andere schreiben Sie bitte Dr. Sharif.","contact"],
+    ["bot robot chatbot human real mensch roboter automated","I am the automatic assistant of this website, not a person. I answer questions and reserve times. For anything else, please write to Dr. Sharif.","Ich bin der automatische Assistent dieser Website, kein Mensch. Ich beantworte Fragen und reserviere Zeiten. Für alles andere schreiben Sie bitte Dr. Sharif.","contact"],
     ["who about muddsair sharif profile wer uber person vorstellen background yourself","Dr. Muddsair Sharif is an applied AI researcher and digital transformation consultant in Germany. He works on deep reinforcement learning and multi-agent systems.","Dr. Muddsair Sharif ist Forscher für angewandte KI und Berater für digitale Transformation in Deutschland. Er arbeitet an Deep Reinforcement Learning und Multi-Agenten-Systemen.","experience"],
-    ["research forsch interest reinforcement drl multi agent agentic learning focus schwerpunkt","His research is on context-aware multi-agent systems and deep reinforcement learning, mainly for EV charging, delivery and personalised education.","Er forscht zu kontextbewussten Multi-Agenten-Systemen und Deep Reinforcement Learning, vor allem für das Laden von E-Fahrzeugen, Lieferverkehr und personalisierte Bildung.","projects"],
-    ["project projekt knight smart2charge araas coaas cama cypats tetra imobilakou m4 charging laden","The website shows 11 projects, for example KNIGHT for education, Smart2Charge for EV charging and Agentic CAMA-DRL for delivery fleets.","Die Website zeigt 11 Projekte, zum Beispiel KNIGHT für Bildung, Smart2Charge für das Laden von E-Fahrzeugen und Agentic CAMA-DRL für Lieferflotten.","projects"],
+    ["research forsch interest drl multi agent agentic focus schwerpunkt","His research is on context-aware multi-agent systems and deep reinforcement learning, mainly for EV charging, delivery and personalised education.","Er forscht zu kontextbewussten Multi-Agenten-Systemen und Deep Reinforcement Learning, vor allem für das Laden von E-Fahrzeugen, Lieferverkehr und personalisierte Bildung.","projects"],
+    ["project projekt","The website shows 11 projects, for example KNIGHT for education, Smart2Charge for EV charging and Agentic CAMA-DRL for delivery fleets.","Die Website zeigt 11 Projekte, zum Beispiel KNIGHT für Bildung, Smart2Charge für das Laden von E-Fahrzeugen und Agentic CAMA-DRL für Lieferflotten.","projects"],
     ["simulation simulat demo animation","Every project has a short interactive simulation with two variants. Choose one and press start.","Jedes Projekt hat eine kurze interaktive Simulation mit zwei Varianten. Wählen Sie eine aus und starten Sie sie.","simulations"],
     ["publication publi paper article artikel journal konferenzbeitrag veroffentlich citation zitat scholar scopus index doi","He has published 8 journal and 17 conference papers. The Publications tab shows their status, links and citations.","Er hat 8 Zeitschriften- und 17 Konferenzbeiträge. Der Bereich Publikationen zeigt Status, Links und Zitationen.","publications"],
     ["phd doctor doktor promotion education study studied degree master bachelor bildung abschluss studiert studium","He holds a PhD in Computing from Birmingham City University (2025) and an MSc from Linnaeus University in Sweden, and completed post-doctoral research in 2026.","Er hat einen PhD in Computing der Birmingham City University (2025) und einen MSc der Linnaeus University in Schweden. 2026 schloss er seine Post-Doc-Forschung ab.","education"],
-    ["experience work job employer career erfahrung arbeit beruf stelle hft imec antwerp","He has worked at the Hochschule für Technik Stuttgart since 2018, and before that at the University of Antwerp and IMEC in Belgium.","Er arbeitet seit 2018 an der Hochschule für Technik Stuttgart, davor an der Universität Antwerpen und bei IMEC in Belgien.","experience"],
-    ["hire hiring recruit vacancy position offer einstellen stellenangebot bewerb","For job offers, please use the contact form and choose \"Job or position\". The CV can be downloaded at the top of the page.","Für Stellenangebote nutzen Sie bitte das Kontaktformular mit dem Grund „Stellenangebot“. Den Lebenslauf können Sie oben auf der Seite herunterladen.","contact"],
+    ["experience work job employer erfahrung arbeit beruf stelle hft imec antwerp","He has worked at the Hochschule für Technik Stuttgart since 2018, and before that at the University of Antwerp and IMEC in Belgium.","Er arbeitet seit 2018 an der Hochschule für Technik Stuttgart, davor an der Universität Antwerpen und bei IMEC in Belgien.","experience"],
+    ["hire hiring recruit vacancy position einstellen stellenangebot bewerb","For job offers, please use the contact form and choose \"Job or position\". The CV can be downloaded at the top of the page.","Für Stellenangebote nutzen Sie bitte das Kontaktformular mit dem Grund „Stellenangebot“. Den Lebenslauf können Sie oben auf der Seite herunterladen.","contact"],
     ["cv resume lebenslauf download pdf herunterladen","Use the white \"Download CV (PDF)\" button at the top of the page. The CV follows the language you choose.","Nutzen Sie oben auf der Seite den weißen Knopf „Lebenslauf herunterladen (PDF)“. Der Lebenslauf folgt der gewählten Sprache.",null],
     ["teach course lecture lehre kurs vorlesung unterricht modul","He teaches machine learning, reinforcement learning, distributed computing, IoT, DevOps, high-performance computing and digital maturity assessment.","Er lehrt maschinelles Lernen, Reinforcement Learning, verteiltes Rechnen, IoT, DevOps, Hochleistungsrechnen und digitale Reifegradbewertung.","teaching"],
-    ["talk workshop guest vortrag gastvortrag university universitat hochschule invite einlad speaker seminar","Universities can reserve a talk, lecture or workshop of 45 minutes to 3 hours, online or on site, from April 2027. Choose \"University talk or workshop\" in the calendar.","Hochschulen können ab April 2027 Vorträge oder Workshops von 45 Minuten bis 3 Stunden reservieren, online oder vor Ort. Wählen Sie im Kalender „Vortrag oder Workshop für Hochschulen“.","booking"],
-    ["book booking session appointment calendar slot reserve termin buchen gesprach kalender reservier meeting available free frei","Booking opens in March 2027, and sessions start in April 2027. You can already choose a preferred time in the calendar and ask to be notified.","Buchungen sind ab März 2027 möglich, Gespräche beginnen im April 2027. Sie können schon jetzt im Kalender eine Wunschzeit wählen und sich benachrichtigen lassen.","booking"],
-    ["price cost charge fee euro much pay preis kosten kostet gebuhr zahl bezahl","Students pay 5 € for 15 minutes from April 2027. For universities, companies and other guests the price is on request.","Studierende zahlen ab April 2027 5 € für 15 Minuten. Für Hochschulen, Unternehmen und andere Gäste ist der Preis auf Anfrage.","booking"],
-    ["thesis supervis abschlussarbeit masterarbeit bachelorarbeit betreu","He has supervised 8 Master's and 3 Bachelor's theses. For a question about your thesis, please use the contact form.","Er hat 8 Master- und 3 Bachelorarbeiten betreut. Für Fragen zu Ihrer Abschlussarbeit nutzen Sie bitte das Kontaktformular.","supervision"],
+    ["talk workshop guest vortrag gastvortrag university universitat hochschule invite einlad speaker seminar","Dr. Sharif gives talks and workshops of 45 minutes to 3 hours at universities, online or on site, from April 2027. I can reserve a time for you.","Dr. Sharif hält ab April 2027 Vorträge und Workshops von 45 Minuten bis 3 Stunden an Hochschulen, online oder vor Ort. Ich kann eine Zeit für Sie reservieren.","book-uni"],
+    ["book booking monday tuesday wednesday thursday friday montag dienstag mittwoch donnerstag freitag session appointment calendar slot reserve termin buchen gesprach kalender reservier meeting available free frei","I can reserve a time for you now. Who are you?","Ich kann jetzt eine Zeit für Sie reservieren. Wer sind Sie?","book"],
+    ["price cost charge fee euro much pay preis kosten kostet gebuhr zahl bezahl","%STUDENT_EN% For universities, companies and other guests the price is on request and depends on demand.","%STUDENT_DE% Für Hochschulen, Unternehmen und andere Gäste ist der Preis auf Anfrage und richtet sich nach der Nachfrage.","book"],
+    ["thesis supervis abschlussarbeit masterarbeit bachelorarbeit betreu","He has supervised 8 Master's and 3 Bachelor's theses. If you have a question about your own thesis, choose \"I am a student\" here.","Er hat 8 Master- und 3 Bachelorarbeiten betreut. Bei einer Frage zu Ihrer eigenen Abschlussarbeit wählen Sie hier „Ich bin Student/in“.","supervision"],
     ["award prize honour honor auszeichnung preisgekront ehrung","He received the Best Researcher Award of the HFT Stuttgart in 2025, and best researcher awards for his PhD and post-doctoral research in 2026.","Er wurde 2025 von der HFT Stuttgart als bester Forscher ausgezeichnet und 2026 für seine PhD- und Post-Doc-Forschung.","awards"],
     ["podcast episode folge trustworthy vertrauen","The podcast is coming soon. You can already see the proposed topics, for example trustworthy AI and how to write a strong article.","Der Podcast startet demnächst. Die vorgeschlagenen Themen sehen Sie schon jetzt, zum Beispiel vertrauenswürdige KI und das Schreiben starker Artikel.","podcast"],
     ["certificate zertifikat training","The Courses tab lists his professional certificates and courses.","Der Bereich Kurse zeigt seine beruflichen Zertifikate und Kurse.","courses"],
     ["language sprache german deutsch english englisch","He works in German (C1.1) and English (C1). You can change the language of this website at the top.","Er arbeitet auf Deutsch (C1.1) und Englisch (C1). Die Sprache dieser Website können Sie oben ändern.",null],
-    ["contact email mail message write reach kontakt nachricht schreiben erreich anfrage","Please use the contact form. Your message goes directly to his inbox and can have up to 150 words.","Bitte nutzen Sie das Kontaktformular. Ihre Nachricht geht direkt in sein Postfach und darf bis zu 150 Wörter haben.","contact"],
+    ["contact email mail message reach kontakt nachricht erreich anfrage","Please use the contact form. Your message goes directly to his inbox and can have up to 150 words.","Bitte nutzen Sie das Kontaktformular. Ihre Nachricht geht direkt in sein Postfach und darf bis zu 150 Wörter haben.","contact"],
     ["phone telephone number address live private family age telefon nummer adresse wohn lebt privat familie alter","I do not share private details. Please use the contact form.","Private Angaben gebe ich nicht weiter. Bitte nutzen Sie das Kontaktformular.","contact"],
     ["privacy data cookie rights copyright misuse datenschutz daten rechte urheber missbrauch impressum","The website sets no cookies. The notice explains which services are used, your rights and the copyright rules.","Die Website setzt keine Cookies. Der Hinweis erklärt die genutzten Dienste, Ihre Rechte und das Urheberrecht.","legal"],
-    ["visitor counter visits besucher zahler","The Visitors tab shows anonymous visitor numbers and the most visited sections.","Der Bereich Besucher zeigt anonyme Besucherzahlen und die meistbesuchten Bereiche.","visitors"],
-    ["github code repository software","His open-source code is on GitHub, for example CAMADRL and CAMAC-DRA. You find the links in the Projects tab.","Sein offener Code liegt auf GitHub, zum Beispiel CAMADRL und CAMAC-DRA. Die Links finden Sie im Bereich Projekte.","projects"]];
-  const CHIPS = [["What is his research about?", "Woran forscht er?"], ["How can I book a session?", "Wie buche ich ein Gespräch?"], ["How much does a session cost?", "Was kostet ein Gespräch?"], ["Can he give a talk at our university?", "Kann er einen Vortrag an unserer Hochschule halten?"], ["How can I contact him?", "Wie kann ich Kontakt aufnehmen?"]];
-  const $ = id => document.getElementById(id), de = () => $('btn-de').classList.contains('active') ? 1 : 0;
-  const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').match(/[a-z0-9]+/g) || [];
-  const log = $('chat-log'), panel = $('chat'), small = new Set(['hi', 'hey', 'cv', 'm4', 'age', 'who', 'wer', 'bot', 'pay', 'fee', 'job', 'bye', 'uber', 'drl', 'phd', 'pdf', 'hft', 'doi', 'real', 'live', 'free', 'frei', 'data', 'code', 'work', 'mail', 'demo', 'book', 'talk', 'much', 'index', 'alter', 'human', 'focus', 'offer', 'study', 'reach', 'write', 'number', 'person']);
-  // a greeting, "who" or "write" gives way to a more specific topic in the same question
-  const weak = new Set(['hello', 'hi', 'hey', 'hallo', 'guten', 'who', 'about', 'wer', 'uber', 'muddsair', 'sharif', 'work', 'arbeit', 'write', 'schreiben', 'learning', 'much', 'thank', 'thanks', 'danke', 'dank', 'free', 'frei', 'available', 'number', 'real', 'university', 'universitat', 'hochschule', 'german', 'deutsch', 'english', 'study', 'message', 'nachricht']);
-  const strong = new Set(['price', 'cost', 'charge', 'preis', 'kosten', 'kostet', 'phone', 'telefon', 'address', 'adresse', 'trustworthy', 'podcast']);
+    ["github code repository software","His open-source code is on GitHub, for example CAMADRL and CAMAC-DRA. You find the links in the Projects tab.","Sein offener Code liegt auf GitHub, zum Beispiel CAMADRL und CAMAC-DRA. Die Links finden Sie im Bereich Projekte.","projects"],
+    ["company firma unternehmen consult beratung business geschaft industry industrie maturity reifegrad","Dr. Sharif advises companies on AI, digital maturity and digital transformation. I can reserve a meeting for you.","Dr. Sharif berät Unternehmen zu KI, digitaler Reife und digitaler Transformation. Ich kann einen Termin für Sie reservieren.","book-other"],
+    ["abroad ausland auslandsstudium overseas foreign international","To study abroad, choose the programme first. Then check its entry requirements, language certificate, deadlines and costs, and start about a year ahead. For Germany, good starting points are daad.de and, for many universities, uni-assist.de.","Für ein Studium im Ausland wählen Sie zuerst das Programm. Prüfen Sie dann Voraussetzungen, Sprachnachweis, Fristen und Kosten, und beginnen Sie etwa ein Jahr vorher. Für Deutschland sind daad.de und bei vielen Hochschulen uni-assist.de gute Startpunkte.",null],
+    ["visa visum residence aufenthalt immigration","Visa rules change, so please use the official pages of the embassy and the international office of your university. Dr. Sharif can share his experience of studying and working abroad, but not legal advice.","Visaregeln ändern sich. Nutzen Sie bitte die offiziellen Seiten der Botschaft und das International Office Ihrer Hochschule. Dr. Sharif kann Erfahrungen vom Studieren und Arbeiten im Ausland weitergeben, aber keine Rechtsberatung.",null],
+    ["scholarship stipendi funding finanzier daad","For funding, search the DAAD scholarship database, ask the university about its own scholarships and look for paid PhD positions. Check early whether you may apply before you have an admission.","Für die Finanzierung suchen Sie in der Stipendiendatenbank des DAAD, fragen die Hochschule nach eigenen Stipendien und achten auf bezahlte Promotionsstellen. Klären Sie früh, ob Sie sich schon vor der Zulassung bewerben dürfen.",null],
+    ["motivation motivationsschreiben statement sop","A good motivation letter answers three questions on one page: why this programme, what you have already done that fits, and what you want to do afterwards. Use concrete examples instead of general praise.","Ein gutes Motivationsschreiben beantwortet auf einer Seite drei Fragen: Warum dieses Programm, was haben Sie schon getan, das dazu passt, und was wollen Sie danach machen? Nennen Sie konkrete Beispiele statt allgemeinem Lob.",null],
+    ["career karriere berufseinstieg berufswahl berufsweg","For your next career step, collect five job adverts that you like, note the skills that appear again and again, and close one gap with a small project that you can show publicly. This also shows whether research or industry suits you better.","Für den nächsten Karriereschritt sammeln Sie fünf Stellenanzeigen, die Ihnen gefallen, notieren die Fähigkeiten, die immer wieder vorkommen, und schließen eine Lücke mit einem kleinen Projekt, das Sie öffentlich zeigen können. So sehen Sie auch, ob Forschung oder Industrie besser passt.",null],
+    ["promotionsstelle doktorandenstelle candidate doctoral","To find a PhD position, look for groups whose recent papers interest you, read two or three of them and write a short email that connects your work to theirs. In Germany, many positions are also advertised as paid jobs.","Für eine Promotionsstelle suchen Sie Gruppen, deren aktuelle Artikel Sie interessieren, lesen zwei oder drei davon und schreiben eine kurze E-Mail, die Ihre Arbeit mit deren Arbeit verbindet. In Deutschland sind viele Stellen auch als bezahlte Jobs ausgeschrieben.",null],
+    ["interview vorstellungsgesprach improve verbesser","For a stronger CV, put results before tasks, for example what you built and what it changed, and fit it to each job. For an interview, prepare three short project stories: problem, what you did, result.","Für einen stärkeren Lebenslauf nennen Sie Ergebnisse vor Aufgaben, zum Beispiel was Sie gebaut haben und was es bewirkt hat, und passen ihn an jede Stelle an. Für ein Vorstellungsgespräch bereiten Sie drei kurze Projektgeschichten vor: Problem, Ihr Beitrag, Ergebnis.",null],
+    ["topic thema themenfindung idea idee proposal expose","To find a thesis topic, start with one problem that interests you, read five to ten recent papers on it and note what they could not solve. A good topic fits in one question that you can answer in your time.","Für ein Thema beginnen Sie mit einem Problem, das Sie interessiert, lesen fünf bis zehn aktuelle Artikel dazu und notieren, was offen bleibt. Ein gutes Thema passt in eine Frage, die Sie in Ihrer Zeit beantworten können.",null],
+    ["structure aufbau gliederung chapter kapitel outline","A common thesis structure is: introduction with research question, related work, method, results, discussion with limits, conclusion. Check the rules of your university as well.","Ein üblicher Aufbau ist: Einleitung mit Forschungsfrage, Stand der Forschung, Methode, Ergebnisse, Diskussion mit Grenzen, Fazit. Beachten Sie auch die Vorgaben Ihrer Hochschule.",null],
+    ["abstract introduction einleitung reviewer gutachter submit einreich write schreib writing verfassen","For a short, strong article: say in one sentence what is new, choose the two or three figures that prove it, then write problem, gap, method, results and limits. Write the abstract last.","Für einen kurzen, starken Artikel: Sagen Sie in einem Satz, was neu ist, wählen Sie die zwei oder drei Abbildungen, die es belegen, und schreiben Sie dann Problem, Lücke, Methode, Ergebnisse und Grenzen. Das Abstract kommt zuletzt.","podcast"],
+    ["start begin beginner fange anfang anfanger einstieg roadmap lernen learn","To start with deep reinforcement learning: learn Python and basic probability, then Q-learning on a small grid world, then a DQN in PyTorch. After that, try policy methods such as PPO.","Für den Einstieg in Deep Reinforcement Learning: Python und Grundlagen der Wahrscheinlichkeit, dann Q-Learning in einer kleinen Gitterwelt, dann ein DQN mit PyTorch. Danach folgen Policy-Methoden wie PPO.","simulations"],
+    ["qlearning dqn network netz difference unterschied","Q-learning stores one value for each state and action in a table. A deep Q-network (DQN) replaces the table with a neural network, so it can handle many more states. It needs a replay memory and a target network to stay stable.","Q-Learning speichert für jeden Zustand und jede Aktion einen Wert in einer Tabelle. Ein Deep Q-Network (DQN) ersetzt die Tabelle durch ein neuronales Netz und kommt mit viel mehr Zuständen zurecht. Für Stabilität braucht es einen Replay-Speicher und ein Zielnetz.",null],
+    ["policy ppo actor critic gradient","Policy methods learn directly which action to take. Actor-critic methods such as PPO combine this with a second network that rates the actions. They suit continuous actions, for example a charging power.","Policy-Methoden lernen direkt, welche Aktion zu wählen ist. Actor-Critic-Methoden wie PPO kombinieren das mit einem zweiten Netz, das die Aktionen bewertet. Sie eignen sich für stetige Aktionen, zum Beispiel eine Ladeleistung.",null],
+    ["reward belohnung convergence converge konvergier stable stabil hyperparameter training","If an agent does not learn, check the reward first: it should be small in scale and point to the real goal. Then lower the learning rate, test on a simpler task and compare several random seeds.","Wenn ein Agent nicht lernt, prüfen Sie zuerst die Belohnung: Sie sollte klein skaliert sein und das echte Ziel abbilden. Senken Sie dann die Lernrate, testen Sie eine einfachere Aufgabe und vergleichen Sie mehrere Zufallsstartwerte.",null],
+    ["dataset datensatz evaluate evaluation auswertung baseline metric metrik compare vergleich","For a fair evaluation, compare with a strong baseline, use the same data for all methods, repeat the experiments with several random seeds and report the spread, not only the best result.","Für eine faire Auswertung vergleichen Sie mit einer starken Methode, nutzen für alle dieselben Daten, wiederholen die Experimente mit mehreren Zufallsstartwerten und berichten die Streuung, nicht nur das beste Ergebnis.",null],
+    ["federated foderiert","In federated learning, the model travels to the data: each place trains on its own data and shares only model updates. This protects privacy better, but the updates can still leak information.","Beim föderierten Lernen kommt das Modell zu den Daten: Jeder Ort trainiert mit eigenen Daten und teilt nur Modell-Updates. Das schützt die Privatsphäre besser, aber auch Updates können Informationen verraten.","podcast"]];
+  const CHIPS = [["What is his research about?","Woran forscht er?"],
+    ["How can I contact him?","Wie kann ich Kontakt aufnehmen?"]];
+  const TOPICS = [["From Q-Learning to Multi-Agent Deep Reinforcement Learning","Von Q-Learning zu Multi-Agenten-Deep-Reinforcement-Learning"],
+    ["Context-Aware Agents for Smart EV and E-Bike Charging","Kontextbewusste Agenten für das intelligente Laden von E-Fahrzeugen und E-Bikes"],
+    ["AI for Personalised Education","KI für personalisierte Bildung"],
+    ["Deep Reinforcement Learning with Python and PyTorch","Deep Reinforcement Learning mit Python und PyTorch"],
+    ["Building Agentic AI Systems with CrewAI","Agentische KI-Systeme mit CrewAI entwickeln"],
+    ["Digital Maturity and AI-Driven Business Models","Digitale Reife und KI-getriebene Geschäftsmodelle"]];
+  const $ = id => document.getElementById(id), de = () => $('btn-de').classList.contains('active') ? 1 : 0, L = (en, d) => de() ? d : en;
+  const plain = t => t.toLowerCase().replace(/ph\.?d\.? (position|job|place|vacanc)/g, 'doctoral ').replace(/how much\b/g, 'price').replace(/wie ?viel\b/g, 'preis').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/q-learning/g, 'qlearning').match(/[a-z0-9]+/g) || [];
+  const log = $('chat-log'), panel = $('chat');
+  const small = new Set('hi hey cv m4 age who wer bot pay fee job bye uber drl phd pdf hft doi real live free frei data code work mail demo book talk much index alter human focus offer study reach number person topic thema start learn write idea idee netz firma abschluss'.split(' '));
+  const weak = new Set('hello hi hey hallo guten who about wer uber muddsair sharif work arbeit much free frei available number real university universitat hochschule german deutsch english study message nachricht thesis abschlussarbeit masterarbeit bachelorarbeit paper article artikel lernen learn research data daten network netz training course kurs company firma unternehmen master bachelor'.split(' '));
+  const strong = new Set('price cost charge preis kosten kostet phone telefon address adresse trustworthy podcast abroad ausland auslandsstudium visa visum scholarship stipendi motivation motivationsschreiben career karriere promotionsstelle doktorandenstelle doctoral interview vorstellungsgesprach improve verbesser federated foderiert qlearning dqn ppo reward belohnung book booking reserve reservier buchen termin appointment'.split(' '));
+  const offer = site.today <= site.BOOKING.freeUntil;
+  const fill = t => t.replace('%STUDENT_EN%', offer ? 'Sessions for students are free until 31 March 2027, with 10 places of 15 minutes every week. From April 2027 a session costs 5 €.' : 'Students pay 5 € for 15 minutes.').replace('%STUDENT_DE%', offer ? 'Gespräche für Studierende sind bis 31. März 2027 kostenlos, mit 10 Plätzen zu 15 Minuten pro Woche. Ab April 2027 kostet ein Gespräch 5 €.' : 'Studierende zahlen 5 € für 15 Minuten.');
   function find(question) {
     const words = plain(question); let best = null, top = 0;
     for (const a of ANSWERS) {
@@ -4471,39 +4531,270 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
       for (const k of a[0].split(' ')) if (words.some(w => w === k || !small.has(k) && k.length > 3 && w.startsWith(k))) score += weak.has(k) ? 1 : strong.has(k) ? 5 : 3;
       if (score > top) { top = score; best = a; }
     }
-    return best;
+    return best && { answer: best, score: top };
   }
+
+  // ---- Search in the text of this website ----
+  const STOP = new Set(('the a an is are was were be been do does did has have had he she it his her him they them you your yours i me my we us our what which when where why how can could will would should may of in on at to for from with by and or not about as this that these those there any some all tell show give know please explain describe mean many more most into '
+    + 'der die das den dem des ein eine einen einem einer ist sind war waren sein seine seinen seiner er sie es ihr ihm ihn ich mir mich wir uns was welche welcher welches wann wo warum wie kann konnen wird werden soll von im in am an auf zu zur zum fur mit bei und oder nicht uber als dies diese dieser gibt es bitte sagen erklaren zeigen viele mehr hat haben habe macht gemacht like make made use used using his know kennt kennen kenn cover inhalt covers won so talk talks lecture vortrag vortrage work works working arbeitet good best guten gute gut great course kurs just also auch very sehr').split(' '));
+  let passages = null;
+  function index() {
+    passages = [];
+    const items = '.experience-item,.education-item,.teaching-item,.publication-item,.project-item,.course-item,.award-item,.supervision-item,.talk-card,.episode';
+    document.querySelectorAll('.tab-content:not(#cover-letter)').forEach(tab => tab.querySelectorAll(items).forEach(item => [0, 1].forEach(g => {
+      const section = item.closest('.lang-section');
+      if (section && !section.classList.contains(g ? 'lang-de' : 'lang-en')) return;
+      const copy = item.cloneNode(true);
+      copy.querySelectorAll('svg,button,.sim-link,.project-links,.pub-meta,.taught,span.' + (g ? 'lang-en' : 'lang-de')).forEach(x => x.remove());
+      const clean = x => x ? x.textContent.replace(/\s+/g, ' ').trim() : '', head = copy.querySelector('.item-title,.episode-title'), title = clean(head) || name(tab.id, g), extra = [clean(copy.querySelector('.item-subtitle')), clean(copy.querySelector('.item-date'))].filter(Boolean).join(', ');
+      const parts = [...copy.querySelectorAll('p,li')].filter(x => x !== head && !x.querySelector('p,li')).map(clean).filter(x => x.length > 20);
+      (parts.length ? parts : [extra || clean(copy)]).forEach(text => passages.push({ g, tab: tab.id, title, text, extra, words: new Set(plain(title + ' ' + extra + ' ' + text)), head: new Set(plain(title)) }));
+    })));
+  }
+  const same = (a, b) => a === b || a.length > 4 && b.length > 4 && (a.startsWith(b) || b.startsWith(a)) || a.length > 6 && b.length > 6 && a.slice(0, 6) === b.slice(0, 6);
+  // start the excerpt at the first sentence that fits the question
+  function from(text, ask, has) {
+    const parts = text.match(/[^.!?]+[.!?]*(\s|$)/g) || [text], i = text.length < 330 ? 0 : parts.findIndex(p => ask.some(w => has(plain(p), w)));
+    return i > 0 ? parts.slice(i).join('').trim() : text;
+  }
+  function search(question) {
+    if (!passages) index();
+    const ask = [...new Set(plain(question))].filter(w => w.length > 1 && !STOP.has(w) && !['muddsair', 'sharif', 'dr'].includes(w));
+    if (!ask.length) return null;
+    for (const g of [de(), 1 - de()]) {
+      const pool = passages.filter(p => p.g === g), has = (set, w) => { for (const x of set) if (same(x, w)) return true; return false; };
+      const weight = ask.map(w => Math.log((pool.length + 1) / (pool.filter(p => has(p.words, w)).length + .5))), total = weight.reduce((a, b) => a + b, 0);
+      const boost = { projects: 1.5, podcast: .8, publications: .95 };
+      let hit = null, top = 0, share = 0;
+      for (const p of pool) {
+        let score = 0, found = 0; ask.forEach((w, i) => { if (has(p.words, w)) { found += weight[i]; score += weight[i] * (has(p.head, w) ? 1.3 : 1); } });
+        if (found / total < (ask.length < 3 ? .99 : .7)) continue;
+        score *= boost[p.tab] || 1;
+        if (score > top) { top = score; hit = p; share = found / total; }
+      }
+      if (hit) return { ...hit, text: from(hit.text, ask, has), sure: share, rare: Math.max(...weight) };
+    }
+    return null;
+  }
+  const cut = (t, n) => t.length <= n ? t : t.slice(0, n).replace(/\s\S*$/, '') + ' …';
+
+  // ---- Window ----
+  let mode = '', booking = null, step = '', skip = 0, question = '', area = '', wish = null, busy = false, opened = 0, human = false, reservations = 0;
+  const memory = [];                             // the last messages, only used with the AI connector
   function add(who, text, action) {
     const row = document.createElement('div'), p = document.createElement('p');
     row.className = 'chat-' + who; p.textContent = text; row.append(p);
     if (action) { const b = document.createElement('button'); b.type = 'button'; b.textContent = action[0]; b.addEventListener('click', action[1]); row.append(b); }
     log.append(row); log.scrollTop = log.scrollHeight;
+    return row;
   }
-  const name = id => { const b = [...document.querySelectorAll('.tab-btn')].find(x => x.getAttribute('onclick').includes("'" + id + "'")); return b ? b.querySelector(de() ? '.lang-de' : '.lang-en').textContent : ['Rights and data protection', 'Rechte und Datenschutz'][de()]; };
+  const bot = (en, d, action) => add('bot', L(en, d), action);
+  let options = [];
+  function chips(list) {                         // [label, what happens]
+    options = list;
+    $('chat-chips').replaceChildren(...list.map(([t, f]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', () => { if (busy) return; add('me', t); f(); }); return b; }));
+    log.scrollTop = log.scrollHeight;
+  }
+  const name = (id, g = de()) => { const b = [...document.querySelectorAll('.tab-btn')].find(x => x.getAttribute('onclick').includes("'" + id + "'")); return b ? b.querySelector(g ? '.lang-de' : '.lang-en').textContent : L('Rights and data protection', 'Rechte und Datenschutz'); };
   function go(id) { switchTab(id); scrollTo(0, 0); show(false); }
-  function reply(question) {
-    add('me', question);
-    const a = find(question);
-    if (!a) return add('bot', ['I do not have an answer to that. You can send your question to Dr. Sharif.', 'Darauf habe ich keine Antwort. Sie können Ihre Frage an Dr. Sharif senden.'][de()], [['Send this question', 'Diese Frage senden'][de()], () => { show(false); chatAsk(question); }]);
-    add('bot', a[1 + de()], a[3] && [['Open: ', 'Öffnen: '][de()] + name(a[3]), () => go(a[3])]);
+  function home() {
+    mode = ''; booking = null; step = '';
+    chips([[L('I am a student', 'Ich bin Student/in'), () => student()], [L('Study abroad or career advice', 'Auslandsstudium oder Karriere'), () => advice()], [L('Reserve a university talk', 'Vortrag für eine Hochschule reservieren'), () => book({ kind: 'uni' })], [L('Reserve a company meeting', 'Firmentermin reservieren'), () => book({ kind: 'other' })],
+      ...CHIPS.map(c => [c[de()], () => answer(c[de()])])]);
   }
   function show(on) {
     panel.hidden = !on; $('chat-open').hidden = on; $('chat-open').setAttribute('aria-expanded', on);
-    if (on && !log.children.length) add('bot', ['Hello! I am the automatic assistant of this website and give short answers. What would you like to know?', 'Hallo! Ich bin der automatische Assistent dieser Website und gebe kurze Antworten. Was möchten Sie wissen?'][de()]);
+    if (on && !opened) opened = Date.now();
+    if (on && !log.children.length) { bot('Hello! I am the ' + (AI_URL ? 'AI' : 'automatic') + ' assistant of this website. I answer questions and reserve times with Dr. Sharif.' + (AI_URL ? ' AI answers can be wrong.' : ''), 'Hallo! Ich bin der ' + (AI_URL ? 'KI-Assistent' : 'automatische Assistent') + ' dieser Website. Ich beantworte Fragen und reserviere Zeiten bei Dr. Sharif.' + (AI_URL ? ' KI-Antworten können falsch sein.' : '')); home(); }
     (on ? $('chat-text') : $('chat-open')).focus({ preventScroll: true });
   }
+
+  // ---- Answers ----
+  function act(action) {
+    if (action === 'book') return chips([[L('Student', 'Student/in'), () => student()], [L('University', 'Hochschule'), () => book({ kind: 'uni' })], [L('Company or other guest', 'Unternehmen oder anderer Gast'), () => book({ kind: 'other' })], [L('Not now', 'Jetzt nicht'), home]]);
+    if (action === 'book-uni') return chips([[L('Reserve a talk', 'Vortrag reservieren'), () => book({ kind: 'uni' })], [L('Not now', 'Jetzt nicht'), home]]);
+    if (action === 'book-other') return chips([[L('Reserve a meeting', 'Termin reservieren'), () => book({ kind: 'other' })], [L('Not now', 'Jetzt nicht'), home]]);
+  }
+  async function connector(text) {               // real AI, through the owner's private connector
+    memory.push({ role: 'user', content: text });
+    const wait = bot('One moment …', 'Einen Moment …'); busy = true;
+    try {
+      const r = await fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: memory.slice(-9), language: L('English', 'German'), student: mode === 'student' }), signal: AbortSignal.timeout(25000) });
+      if (!r.ok) throw r.status;
+      const a = await r.json();
+      if (!a.text && !a.action) throw 0;
+      if (a.text) memory.push({ role: 'assistant', content: a.text }); else memory.pop();
+      return a;
+    } catch { memory.pop(); return null; } finally { wait.remove(); busy = false; }
+  }
+  // true if the prepared answer covers every important word of the question
+  const explained = (text, a) => { const keys = a[0].split(' '); return plain(text).filter(w => w.length > 1 && !STOP.has(w) && !['muddsair', 'sharif', 'dr'].includes(w)).every(w => keys.some(k => same(k, w) || k.length > 3 && w.startsWith(k))); };
+  async function answer(text) {
+    let found = true;
+    const a = AI_URL && await connector(text);
+    if (a) {
+      const act2 = a.action || {};
+      if (a.text) add('bot', a.text, act2.type === 'open' ? [L('Open: ', 'Öffnen: ') + name(act2.section), () => go(act2.section)] : null);
+      if (act2.type === 'open' && !a.text) bot('You find this here.', 'Das finden Sie hier.', [L('Open: ', 'Öffnen: ') + name(act2.section), () => go(act2.section)]);
+      if (act2.type === 'book' && (act2.kind !== 'student' || mode === 'student')) return book({ kind: act2.kind, org: act2.organisation, topic: act2.topic });
+      if (act2.type === 'book') return student();
+    } else {
+      // 1. prepared answer, 2. text of this website, 3. a meeting
+      let f = find(text), hit = search(text);
+      if (f && f.score < 3 && !explained(text, f.answer)) f = null;
+      if (f && hit && f.score < 5 && hit.rare > 2.5 && !explained(text, f.answer)) f = null;
+      f = f && f.answer; if (f) hit = null;
+      const action = f && f[3], booked = action && action.startsWith('book');
+      found = !!(f || hit);
+      if (hit) add('bot', hit.title + (hit.extra && hit.text !== hit.extra ? '\n' + cut(hit.extra, 110) : '') + '\n\n' + cut(hit.text, 330), [L('Open: ', 'Öffnen: ') + name(hit.tab), () => go(hit.tab)]);
+      else if (f) add('bot', fill(f[1 + de()]), action && !booked ? [L('Open: ', 'Öffnen: ') + name(action), () => go(action)] : null);
+      else if (mode === 'student') bot('I found no answer to that on this website. Dr. Sharif can help you in a personal session.', 'Dazu habe ich auf dieser Website keine Antwort gefunden. Dr. Sharif kann Ihnen in einem persönlichen Gespräch helfen.');
+      else {
+        bot('I found no answer to that on this website. Would you like to book a meeting with Dr. Sharif?', 'Dazu habe ich auf dieser Website keine Antwort gefunden. Möchten Sie einen Termin mit Dr. Sharif buchen?');
+        return chips([[L('Yes, I am a student', 'Ja, ich bin Student/in'), () => { mode = 'student'; question = text; site.asked(); book({ kind: 'student' }); }], [L('Yes, for a university', 'Ja, für eine Hochschule'), () => book({ kind: 'uni', topic: text })], [L('Yes, for a company or other', 'Ja, für ein Unternehmen oder andere'), () => book({ kind: 'other', topic: text })],
+          [L('Only send this question', 'Nur diese Frage senden'), () => { home(); show(false); chatAsk(text); }], [L('No, thank you', 'Nein, danke'), home]]);
+      }
+      if (booked && mode !== 'student') return act(action);
+    }
+    if (mode === 'student') { question = text; site.asked(); helped(found); }
+  }
+
+  // ---- Students: the assistant helps first ----
+  const AREAS = { thesis: ['Thesis or research article', 'Abschlussarbeit oder Forschungsartikel'], ai: ['AI and reinforcement learning', 'KI und Reinforcement Learning'], abroad: ['Study abroad advice', 'Beratung zum Auslandsstudium'], career: ['Career guidance', 'Karriereberatung'] };
+  function student(k = '') {
+    mode = 'student'; booking = null; step = ''; area = AREAS[k] ? k : '';
+    if (area) bot('What would you like to know? Choose a question or write your own.', 'Was möchten Sie wissen? Wählen Sie eine Frage oder schreiben Sie eine eigene.');
+    else bot(offer ? 'This is free for you until 31 March 2027. What is it about? You can also write your question below.' : 'What is it about? You can also write your question below.',
+      offer ? 'Das ist für Sie bis 31. März 2027 kostenlos. Worum geht es? Sie können Ihre Frage auch unten schreiben.' : 'Worum geht es? Sie können Ihre Frage auch unten schreiben.');
+    const all = {
+      thesis: [['How do I find a thesis topic?', 'Wie finde ich ein Thema für meine Abschlussarbeit?'], ['How do I write a good article?', 'Wie schreibe ich einen guten Artikel?']],
+      ai: [['How do I start with reinforcement learning?', 'Wie fange ich mit Reinforcement Learning an?'], ['What is federated learning?', 'Was ist föderiertes Lernen?']],
+      abroad: [['How can I study abroad?', 'Wie kann ich im Ausland studieren?'], ['How do I find a scholarship?', 'Wie finde ich ein Stipendium?'], ['How do I write a motivation letter?', 'Wie schreibe ich ein Motivationsschreiben?']],
+      career: [['How do I plan my career?', 'Wie plane ich meine Karriere?'], ['How do I find a doctoral position?', 'Wie finde ich eine Promotionsstelle?'], ['How can I improve my CV?', 'Wie kann ich meinen Lebenslauf verbessern?']]
+    };
+    const q = all[area];
+    chips(!q ? [...Object.keys(AREAS).map(k => [AREAS[k][de()], () => student(k)]), [L('Back', 'Zurück'), home]] : [...q.map(c => [c[de()], () => answer(c[de()])]), [L('Back', 'Zurück'), () => student('')]]);
+    $('chat-text').focus({ preventScroll: true });
+  }
+  function advice() {
+    bot('What would you like advice on?', 'Wozu möchten Sie Rat?');
+    chips([[AREAS.abroad[de()], () => student('abroad')], [AREAS.career[de()], () => student('career')], [L('Back', 'Zurück'), home]]);
+  }
+  function helped(found) {
+    if (found) bot('Did this answer your question?', 'Hat das Ihre Frage beantwortet?');
+    chips([...(found ? [[L('Yes, thank you', 'Ja, danke'), () => { bot('You are welcome. Good luck with your work!', 'Gern geschehen. Viel Erfolg bei Ihrer Arbeit!'); home(); }]] : []),
+      [L('Ask another question', 'Weitere Frage stellen'), () => student(area)], [offer ? L('Book a free session', 'Kostenloses Gespräch buchen') : L('Book a session', 'Gespräch buchen'), () => book({ kind: 'student', topic: question })]]);
+  }
+
+  // ---- Booking ----
+  const place = p => p === 'online' ? 'Online' : L('At the university', 'An der Hochschule');
+  async function book(start) {
+    if (start.kind === 'student' && !question) return student();
+    if (start.kind === 'student' && !site.days('student', 15, 1).length) { bot('No student places are free at the moment. Please try again next week.', 'Zurzeit sind keine Plätze für Studierende frei. Bitte versuchen Sie es nächste Woche erneut.'); return home(); }
+    if (reservations >= 2) { bot('You have already made two reservations. For more, please use the contact form.', 'Sie haben schon zwei Reservierungen gemacht. Für weitere nutzen Sie bitte das Kontaktformular.', [L('Open: ', 'Öffnen: ') + name('contact'), () => go('contact')]); return home(); }
+    mode = 'book'; skip = 0; booking = { ...start };
+    if (booking.kind === 'student') { booking.topic = question; booking.len = 15; booking.area = booking.area || area; if (wish && !booking.time) { booking.day = wish.day; booking.time = wish.time; } wish = null; }
+    if (booking.time) await still();
+    next();
+  }
+  async function still() {                       // is the chosen time still free?
+    const b = booking;
+    busy = true; await site.refresh(b.day, b.kind); busy = false; site.redraw();
+    if (site.times(b.day, b.kind, b.len).includes(b.time)) return true;
+    b.time = null; bot('This time has just been taken. Please choose another one.', 'Diese Zeit wurde gerade vergeben. Bitte wählen Sie eine andere.');
+    return false;
+  }
+  const short = k => new Intl.DateTimeFormat(de() ? 'de-DE' : 'en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(k + 'T12:00:00Z'));
+  const set = (k, v) => () => { booking[k] = v; next(); }, cancel = () => [L('Cancel', 'Abbrechen'), () => { bot('The reservation was cancelled. Nothing was sent.', 'Die Reservierung wurde abgebrochen. Es wurde nichts gesendet.'); home(); }];
+  function next() {
+    const b = booking;
+    step = !b.org && b.kind !== 'student' ? 'org' : !b.topic ? 'topic' : !b.len ? 'len' : !b.place && b.kind === 'uni' ? 'place' : !b.day ? 'day' : !b.time ? 'time' : !b.name ? 'name' : !b.email ? 'email' : 'confirm';
+    if (step === 'org') { b.kind === 'uni' ? bot('Which university and department is the talk for?', 'Für welche Hochschule und Fakultät ist der Vortrag?') : bot('Which company or organisation are you from? Write "private" if none.', 'Von welchem Unternehmen oder welcher Organisation kommen Sie? Schreiben Sie „privat“, wenn keine zutrifft.'); chips([cancel()]); }
+    if (step === 'topic') { bot('What is the topic? Choose one or write your own.', 'Was ist das Thema? Wählen Sie eines oder schreiben Sie ein eigenes.'); chips([...(b.kind === 'uni' ? TOPICS : [['AI strategy', 'KI-Strategie'], ['Digital maturity assessment', 'Digitale Reifegradbewertung'], ['Multi-agent systems', 'Multi-Agenten-Systeme']]).map(t => [t[de()], set('topic', t[de()])]), cancel()]); }
+    if (step === 'len') { bot('How long should it be?', 'Wie lange soll es dauern?'); chips([...site.LENGTHS(b.kind).map(n => [site.duration(n), set('len', n)]), cancel()]); }
+    if (step === 'place') { bot('Online or at the university?', 'Online oder an der Hochschule?'); chips([['Online', set('place', 'online')], [place('site'), set('place', 'site')], cancel()]); }
+    if (step === 'day') {
+      const list = site.days(b.kind, b.len, 6, skip);
+      bot('These days are available. You can also write a date, for example 15.04.2027.', 'Diese Tage sind verfügbar. Sie können auch ein Datum schreiben, zum Beispiel 15.04.2027.');
+      chips([...list.map(k => [short(k), () => day(k)]), ...(list.length === 6 ? [[L('Later days', 'Spätere Tage'), () => { skip += 6; next(); }]] : []), ...(skip ? [[L('Earlier days', 'Frühere Tage'), () => { skip -= 6; next(); }]] : []), cancel()]);
+    }
+    if (step === 'time') { bot(site.long(b.day) + '. Which time? (German time)', site.long(b.day) + '. Welche Uhrzeit? (deutsche Zeit)'); chips([...site.times(b.day, b.kind, b.len).map(t => [site.span(t, b.len), set('time', t)]), [L('Another day', 'Anderer Tag'), set('day', null)], cancel()]); }
+    if (step === 'name') { bot('What is your name?', 'Wie heißen Sie?'); chips([cancel()]); }
+    if (step === 'email') { bot('What is your email address? Dr. Sharif will answer there.', 'Wie lautet Ihre E-Mail-Adresse? Dr. Sharif antwortet dorthin.'); chips([cancel()]); }
+    if (step === 'confirm') {
+      bot('Please check your reservation:\n' + summary() + '\n\nWhen you confirm, these details are sent to Dr. Sharif through the service FormSubmit.', 'Bitte prüfen Sie Ihre Reservierung:\n' + summary() + '\n\nWenn Sie bestätigen, werden diese Angaben über den Dienst FormSubmit an Dr. Sharif gesendet.');
+      chips([[L('Confirm reservation', 'Reservierung bestätigen'), confirm], [L('Change the time', 'Zeit ändern'), () => { booking.day = booking.time = null; next(); }], cancel()]);
+    }
+  }
+  async function day(k) {
+    booking.day = k; busy = true; await site.refresh(k, booking.kind); busy = false; site.redraw();
+    if (!site.times(k, booking.kind, booking.len).length) { booking.day = null; bot('This day is already full.', 'Dieser Tag ist schon voll.'); }
+    next();
+  }
+  function summary() {
+    const b = booking, line = (en, d, v) => v ? L(en, d) + ': ' + v + '\n' : '';
+    return (line('Booking', 'Buchung', b.kind === 'uni' ? L('University talk or workshop', 'Vortrag oder Workshop an einer Hochschule') : b.kind === 'student' ? L('Student session', 'Gespräch für Studierende') : L('Company or other guest', 'Unternehmen oder anderer Gast'))
+      + line('Organisation', 'Organisation', b.org) + line('About', 'Bereich', b.area && AREAS[b.area][de()]) + line(b.kind === 'student' ? 'Question' : 'Topic', b.kind === 'student' ? 'Frage' : 'Thema', b.topic) + line('Place', 'Ort', b.kind === 'uni' && place(b.place))
+      + line('Time', 'Zeit', site.long(b.day) + ', ' + site.span(b.time, b.len) + L(' (German time)', ' (deutsche Zeit)')) + line('Price', 'Preis', site.cost(b.kind, b.len, b.day)) + line('Name', 'Name', b.name) + line('Email', 'E-Mail', b.email)).trim();
+  }
+  async function confirm() {
+    const b = booking;
+    if (site.bot() || !human || Date.now() - opened < 8000) { bot('This looks automated. If you are a person, please wait a few seconds and confirm again.', 'Das wirkt automatisch. Wenn Sie ein Mensch sind, warten Sie bitte ein paar Sekunden und bestätigen Sie erneut.'); return chips(options); }
+    if (!await still()) return next();
+    busy = true; $('chat-chips').replaceChildren(); const wait = bot('Sending your reservation …', 'Ihre Reservierung wird gesendet …');
+    const ok = await site.mail({ name: b.name, email: b.email, purpose: b.kind === 'uni' ? 'Reservation: university talk' : b.kind === 'student' ? 'Reservation: student session' : 'Reservation: company or guest', message: summary(), slot: b.day + ' ' + b.time + ' (' + b.len + ' min)' });
+    if (ok) await site.hold(b);
+    wait.remove(); busy = false;
+    if (!ok) { bot('The reservation could not be sent, so the time is not reserved. Please try again later.', 'Die Reservierung konnte nicht gesendet werden, daher ist die Zeit nicht reserviert. Bitte versuchen Sie es später erneut.'); return chips([[L('Try again', 'Erneut versuchen'), confirm], cancel()]); }
+    reservations++; site.redraw();
+    const when = site.long(b.day) + ', ' + site.span(b.time, b.len), wait4 = b.kind !== 'student' && site.today < site.BOOKING.confirm;
+    bot('Thank you, ' + b.name + '. Your time is reserved: ' + when + '. Dr. Sharif will confirm it' + (b.kind === 'student' ? '' : ' with the price') + ' by email to ' + b.email + (wait4 ? ', from March 2027.' : '.'),
+      'Vielen Dank, ' + b.name + '. Ihre Zeit ist reserviert: ' + when + '. Dr. Sharif bestätigt sie' + (b.kind === 'student' ? '' : ' mit dem Preis') + ' per E-Mail an ' + b.email + (wait4 ? ', ab März 2027.' : '.'));
+    home();
+  }
+  function date(t) {                             // 15.04.2027, 15.4., 2027-04-15, 15 April 2027
+    const y0 = +site.today.slice(0, 4), pad = n => String(n).padStart(2, '0'); let m = t.match(/(\d{4})-(\d\d?)-(\d\d?)/), r = null;
+    if (m) r = [m[1], m[2], m[3]];
+    else if (m = t.match(/(\d\d?)[./]\s?(\d\d?)(?:[./]\s?(\d{4}))?/)) r = [m[3], m[2], m[1]];
+    else if (m = t.toLowerCase().match(/(\d\d?)\.?\s*(jan|feb|mar|mär|apr|may|mai|jun|jul|aug|sep)\p{L}*\.?\s*(\d{4})?/u)) r = [m[3], { jan: 1, feb: 2, mar: 3, 'mär': 3, apr: 4, may: 5, mai: 5, jun: 6, jul: 7, aug: 8, sep: 9 }[m[2]], m[1]];
+    if (!r) return null;
+    const k = y => y + '-' + pad(r[1]) + '-' + pad(r[2]);
+    return r[0] ? k(r[0]) : k(y0) > site.today ? k(y0) : k(y0 + 1);
+  }
+  async function typed(t) {
+    const b = booking, hit = options.find(o => plain(o[0]).join(' ') === plain(t).join(' '));
+    if (hit) return hit[1]();
+    if (/^(cancel|stop|abbrechen|stopp)\b/i.test(t)) return cancel()[1]();
+    if (t.endsWith('?') && step !== 'topic') { let f = find(t); if (f && f.score < 3 && !explained(t, f.answer)) f = null; const s = !f && search(t); f ? add('bot', fill(f.answer[1 + de()])) : s ? add('bot', s.title + '\n\n' + cut(s.text, 330)) : bot('I can answer that after the reservation, or you can use the contact form.', 'Das kann ich nach der Reservierung beantworten, oder Sie nutzen das Kontaktformular.'); return next(); }
+    if (step === 'org') { if (t.length < 3) return next(); b.org = t.slice(0, 90); return next(); }
+    if (step === 'topic') { b.topic = t.slice(0, 200); return next(); }
+    if (step === 'name' || step === 'email') { const bad = site.checks[step](t); if (bad) return add('bot', bad[de()]); b[step] = t.slice(0, 120); return next(); }
+    if (step === 'day') { const k = date(t); if (k && site.times(k, b.kind, b.len).length) return day(k); bot(k ? 'This day is not available.' : 'I did not understand the date.', k ? 'Dieser Tag ist nicht verfügbar.' : 'Das Datum habe ich nicht verstanden.'); return next(); }
+    if (step === 'time') { const m = t.match(/(\d\d?)(?:[:.](\d\d))?/), c = m && m[1].padStart(2, '0') + ':' + (m[2] || '00'); if (site.times(b.day, b.kind, b.len).includes(c)) { b.time = c; return next(); } }
+    if (step === 'len') { const n = parseInt(t), v = /hour|stund/i.test(t) ? n * 60 : n; if (site.LENGTHS(b.kind).includes(v)) { b.len = v; return next(); } }
+    bot('Please choose one of the options.', 'Bitte wählen Sie eine der Möglichkeiten.');
+  }
+
+  window.chatStudent = (k, slot) => { wish = slot; show(true); student(k); };
+  window.chatBook = b => { show(true); book(b); };
   window.chatWords = () => {
-    $('chat-open').textContent = ['💬 Ask a question', '💬 Frage stellen'][de()];
-    $('chat-title').textContent = ['Automatic assistant', 'Automatischer Assistent'][de()];
-    $('chat-close').setAttribute('aria-label', ['Close chat', 'Chat schließen'][de()]);
-    $('chat-label').textContent = ['Your question', 'Ihre Frage'][de()];
-    $('chat-send').textContent = ['Ask', 'Fragen'][de()];
-    $('chat-chips').replaceChildren(...CHIPS.map(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c[de()]; b.addEventListener('click', () => reply(c[de()])); return b; }));
+    $('chat-open').textContent = L('💬 Ask or book', '💬 Fragen oder buchen');
+    $('chat-title').textContent = AI_URL ? L('AI assistant', 'KI-Assistent') : L('Assistant', 'Assistent');
+    $('chat-close').setAttribute('aria-label', L('Close chat', 'Chat schließen'));
+    $('chat-label').textContent = L('Your message', 'Ihre Nachricht');
+    $('chat-send').textContent = L('Send', 'Senden');
+    if (log.children.length && !busy) { if (mode === 'book' && booking) next(); else if (!mode) home(); }
   };
   $('chat-open').addEventListener('click', () => show(true));
   $('chat-close').addEventListener('click', () => show(false));
-  panel.addEventListener('keydown', x => { if (x.key === 'Escape') show(false); });
-  $('chat-form').addEventListener('submit', x => { x.preventDefault(); const t = $('chat-text').value.trim(); if (t) { $('chat-text').value = ''; reply(t); } });
+  ['keydown', 'pointerdown', 'input'].forEach(t => panel.addEventListener(t, x => { if (x.isTrusted) human = true; if (x.key === 'Escape') show(false); }));
+  $('chat-form').addEventListener('submit', x => {
+    x.preventDefault();
+    const t = $('chat-text').value.trim();
+    if (!t || busy) return;
+    $('chat-text').value = ''; add('me', t);
+    mode === 'book' ? typed(t) : answer(t);
+  });
   chatWords();
 })();
     </script>

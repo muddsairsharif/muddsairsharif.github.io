@@ -1177,6 +1177,37 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
         #b-student[hidden] { display: none; }
         #b-hint { margin: 0.35rem 0 0; font-size: 0.9rem; line-height: 1.45; color: #4a5265; }
         #b-hint:empty { display: none; }
+
+        /* Phones and small tablets */
+        #menu { display: none; }
+        @media (max-width: 900px) {
+            body[data-theme] nav { position: sticky; top: 0; z-index: 100; padding: 0; }
+            body[data-theme] nav #menu { display: block; width: 100%; min-height: 50px; padding: 0 20px; border-radius: 0; background: white; color: #1d3f8f; font-size: 1.05rem; font-weight: 500; text-align: left; }
+            #menu:focus-visible { outline: 3px solid #f0b429; outline-offset: -3px; }
+            nav ul { display: none; }
+            nav.open ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow-y: auto; padding: 4px 12px 14px; }
+            nav ul button.tab-btn { width: 100%; min-height: 46px; padding: 8px 10px; font-size: 1rem; text-align: left; }
+            .field :is(input, select, textarea) { scroll-margin-top: 100px; }
+        }
+        @media (max-width: 768px) {
+            header .header-info h1 { margin: 0 0 0.3rem; font-size: clamp(1.45rem, 7.4vw, 2rem) !important; line-height: 1.2; }
+            header p { font-size: 1rem !important; line-height: 1.45; }
+            header { padding-top: 1.2rem !important; padding-bottom: 1.2rem !important; }
+            header .contact-info { gap: 0.35rem; font-size: 0.95rem; }
+            header .contact-info a { display: inline-block; padding: 5px 0; }
+            #banner { opacity: 0.5; }
+            .pub-filter button, .bubble-bar button { min-height: 40px; }
+            .pod-dots button { min-width: 40px; height: 40px; }
+            .build-note { padding: 7px 12px; font-size: 0.86rem; }
+            .build-note button { width: 40px; height: 36px; }
+            #chat-open { padding: 10px 15px; }
+            #chat-chips button, #chat-log button { min-height: 40px; }
+            #chat-close { width: 42px; height: 40px; }
+            .site-foot a { display: inline-block; padding: 8px 4px; }
+        }
+        @media (max-width: 380px) { .book-grid { gap: 3px; } #b-days button { height: 42px; } }
+        @media (max-width: 900px) { body:has(nav.open) :is(#chat-open, .build-note) { display: none; } #sim-player button, .sim-picker button, #simulations button { min-height: 40px; } }
+        @media (max-width: 768px) { .tab-content, .tab-content * { text-align: left !important; } .pod-slide *, .book-grid, .book-grid *, .book-head h3, .bubbles text { text-align: center !important; } }
     </style>
 </head>
 <body data-theme="changing">
@@ -4253,14 +4284,14 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
       : state === 'robot' ? ['This message was rejected because it looks automated. If you are a person, please wait a few seconds and press the button again.', 'Diese Nachricht wurde abgelehnt, weil sie automatisch erstellt wirkt. Wenn Sie ein Mensch sind, warten Sie bitte ein paar Sekunden und drücken Sie den Knopf erneut.'][de()]
       : state === 'wait' ? ['You have just sent a message. Please wait one minute before you send another.', 'Sie haben gerade eine Nachricht gesendet. Bitte warten Sie eine Minute, bevor Sie die nächste senden.'][de()]
       : state === 'failed' ? ['Your message could not be sent. Your text is still here. Please try again later.', 'Ihre Nachricht konnte nicht gesendet werden. Ihr Text ist noch da. Bitte versuchen Sie es später erneut.'][de()] : '';
-    lengths(); calendar(); countWords();
+    lengths(); calendar(); countWords(); menuWords();
   }
   async function post(data) {                    // true if FormSubmit accepted the message
     try {
       const answer = await fetch('https://formsubmit.co/ajax/' + INBOX, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...data, _subject: 'Website: ' + data.purpose + ' - ' + data.name, _template: 'table' }),
+        body: JSON.stringify({ ...data, _replyto: data.email, _subject: 'Website: ' + data.purpose + ' - ' + data.name, _template: 'table' }),
         signal: AbortSignal.timeout(20000)
       });
       return answer.ok && String((await answer.json()).success) === 'true';
@@ -4446,6 +4477,23 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
     mail: data => post(data)
   };
 
+  // ---- Menu on phones and small tablets ----
+  const nav = document.querySelector('nav'), menu = document.createElement('button'), phone = matchMedia('(max-width: 900px)');
+  menu.type = 'button'; menu.id = 'menu'; menu.setAttribute('aria-controls', 'menu-list'); nav.querySelector('ul').id = 'menu-list'; nav.prepend(menu);
+  const openMenu = on => { nav.classList.toggle('open', on); menu.setAttribute('aria-expanded', on); };
+  function menuWords() {
+    const tab = document.querySelector('.tab-content.active'), b = tab && [...document.querySelectorAll('.tab-btn')].find(x => x.getAttribute('onclick').includes("'" + tab.id + "'"));
+    menu.textContent = '☰ ' + ['Menu', 'Menü'][de()] + (b ? ': ' + b.querySelector('.lang-' + ['en', 'de'][de()]).textContent : '');
+  }
+  menu.addEventListener('click', () => { openMenu(!nav.classList.contains('open')); if (nav.classList.contains('open')) scrollTo(0, document.querySelector('header').offsetHeight); });
+  nav.addEventListener('keydown', x => { if (x.key === 'Escape') { openMenu(false); menu.focus(); } });
+  document.addEventListener('click', x => { if (!nav.contains(x.target)) openMenu(false); });
+  window.sectionOpened = () => {
+    openMenu(false); menuWords();
+    if (phone.matches) setTimeout(() => { if (!$('contact').contains(document.activeElement)) scrollTo(0, document.querySelector('header').offsetHeight); });
+  };
+  openMenu(false);
+
   // ---- Podcast banners ----
   const slides = [...document.querySelectorAll('.pod-slide')], dots = [...document.querySelectorAll('.pod-dots button:not(.pod-pause)')], pause = document.querySelector('.pod-pause');
   let slide = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4606,7 +4654,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
     panel.hidden = !on; $('chat-open').hidden = on; $('chat-open').setAttribute('aria-expanded', on);
     if (on && !opened) opened = Date.now();
     if (on && !log.children.length) { bot('Hello! I am the ' + (AI_URL ? 'AI' : 'automatic') + ' assistant of this website. I answer questions and reserve times with Dr. Sharif.' + (AI_URL ? ' AI answers can be wrong.' : ''), 'Hallo! Ich bin der ' + (AI_URL ? 'KI-Assistent' : 'automatische Assistent') + ' dieser Website. Ich beantworte Fragen und reserviere Zeiten bei Dr. Sharif.' + (AI_URL ? ' KI-Antworten können falsch sein.' : '')); home(); }
-    (on ? $('chat-text') : $('chat-open')).focus({ preventScroll: true });
+    (on ? matchMedia('(pointer: coarse)').matches ? $('chat-close') : $('chat-text') : $('chat-open')).focus({ preventScroll: true });
   }
 
   // ---- Answers ----
@@ -4674,7 +4722,7 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
     };
     const q = all[area];
     chips(!q ? [...Object.keys(AREAS).map(k => [AREAS[k][de()], () => student(k)]), [L('Back', 'Zurück'), home]] : [...q.map(c => [c[de()], () => answer(c[de()])]), [L('Back', 'Zurück'), () => student('')]]);
-    $('chat-text').focus({ preventScroll: true });
+    if (!matchMedia('(pointer: coarse)').matches) $('chat-text').focus({ preventScroll: true });
   }
   function advice() {
     bot('What would you like advice on?', 'Wozu möchten Sie Rat?');
@@ -4737,19 +4785,25 @@ body[data-theme=changing]{--a:#1d3f8f;--b:#3a5a9c;--line:#b9c8e6;--card:#f4f6fb;
       + line('Organisation', 'Organisation', b.org) + line('About', 'Bereich', b.area && AREAS[b.area][de()]) + line(b.kind === 'student' ? 'Question' : 'Topic', b.kind === 'student' ? 'Frage' : 'Thema', b.topic) + line('Place', 'Ort', b.kind === 'uni' && place(b.place))
       + line('Time', 'Zeit', site.long(b.day) + ', ' + site.span(b.time, b.len) + L(' (German time)', ' (deutsche Zeit)')) + line('Price', 'Preis', site.cost(b.kind, b.len, b.day)) + line('Name', 'Name', b.name) + line('Email', 'E-Mail', b.email)).trim();
   }
+  // link in the owner's email: opens a ready calendar entry that invites the visitor
+  function invite(b, ref) {
+    const at = m => b.day.replace(/-/g, '') + 'T' + String(Math.floor(m / 60)).padStart(2, '0') + String(m % 60).padStart(2, '0') + '00', m = +b.time.slice(0, 2) * 60 + +b.time.slice(3);
+    return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: (b.kind === 'uni' ? L('University talk', 'Vortrag') : L('Meeting', 'Gespräch')) + ' - Dr. Muddsair Sharif, ' + b.name, dates: at(m) + '/' + at(m + b.len), ctz: 'Europe/Berlin', details: L('Reference: ', 'Referenz: ') + ref + (b.topic ? '\n' + L('Topic: ', 'Thema: ') + b.topic : ''), add: b.email });
+  }
   async function confirm() {
     const b = booking;
     if (site.bot() || !human || Date.now() - opened < 8000) { bot('This looks automated. If you are a person, please wait a few seconds and confirm again.', 'Das wirkt automatisch. Wenn Sie ein Mensch sind, warten Sie bitte ein paar Sekunden und bestätigen Sie erneut.'); return chips(options); }
     if (!await still()) return next();
     busy = true; $('chat-chips').replaceChildren(); const wait = bot('Sending your reservation …', 'Ihre Reservierung wird gesendet …');
-    const ok = await site.mail({ name: b.name, email: b.email, purpose: b.kind === 'uni' ? 'Reservation: university talk' : b.kind === 'student' ? 'Reservation: student session' : 'Reservation: company or guest', message: summary(), slot: b.day + ' ' + b.time + ' (' + b.len + ' min)' });
+    const ref = 'MS-' + b.day.slice(2).replace(/-/g, '') + '-' + b.time.replace(':', '');
+    const ok = await site.mail({ name: b.name, email: b.email, purpose: b.kind === 'uni' ? 'Reservation: university talk' : b.kind === 'student' ? 'Reservation: student session' : 'Reservation: company or guest', message: summary(), reference: ref, slot: b.day + ' ' + b.time + ' (' + b.len + ' min)', confirm_with_google_calendar: invite(b, ref) });
     if (ok) await site.hold(b);
     wait.remove(); busy = false;
     if (!ok) { bot('The reservation could not be sent, so the time is not reserved. Please try again later.', 'Die Reservierung konnte nicht gesendet werden, daher ist die Zeit nicht reserviert. Bitte versuchen Sie es später erneut.'); return chips([[L('Try again', 'Erneut versuchen'), confirm], cancel()]); }
     reservations++; site.redraw();
     const when = site.long(b.day) + ', ' + site.span(b.time, b.len), wait4 = b.kind !== 'student' && site.today < site.BOOKING.confirm;
-    bot('Thank you, ' + b.name + '. Your time is reserved: ' + when + '. Dr. Sharif will confirm it' + (b.kind === 'student' ? '' : ' with the price') + ' by email to ' + b.email + (wait4 ? ', from March 2027.' : '.'),
-      'Vielen Dank, ' + b.name + '. Ihre Zeit ist reserviert: ' + when + '. Dr. Sharif bestätigt sie' + (b.kind === 'student' ? '' : ' mit dem Preis') + ' per E-Mail an ' + b.email + (wait4 ? ', ab März 2027.' : '.'));
+    bot('Thank you, ' + b.name + '. Your time is reserved: ' + when + '. Dr. Sharif will confirm it' + (b.kind === 'student' ? '' : ' with the price') + ' by email to ' + b.email + (wait4 ? ', from March 2027.' : '.') + ' Your reference: ' + ref + '. To change or cancel, send this reference through the contact form.',
+      'Vielen Dank, ' + b.name + '. Ihre Zeit ist reserviert: ' + when + '. Dr. Sharif bestätigt sie' + (b.kind === 'student' ? '' : ' mit dem Preis') + ' per E-Mail an ' + b.email + (wait4 ? ', ab März 2027.' : '.') + ' Ihre Referenz: ' + ref + '. Für Änderungen oder eine Absage senden Sie diese Referenz über das Kontaktformular.');
     home();
   }
   function date(t) {                             // 15.04.2027, 15.4., 2027-04-15, 15 April 2027
